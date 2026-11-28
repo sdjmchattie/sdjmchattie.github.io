@@ -44,12 +44,12 @@ That way, I still get the full mental workout of working out the algorithms myse
 
 For the AI side of the experiment, I'm using a three-tier escalation strategy rather than jumping straight to the heaviest frontier model on day one.
 Every day, the first model in the hot seat will be [Google Gemini](https://deepmind.google/technologies/gemini/) 4 Hydrogen on Medium effort.
-Lightweight reasoning models have made huge leaps in speed and coding accuracy this year, so I'm keen to see how many Advent of Code puzzles a fast model can clear on its own.
+I expect Hydrogen won't even break a sweat for the first few days, though it'll likely start getting stuck once the later puzzles ramp up in complexity.
 
 If Gemini 4 Hydrogen gets stuck, hallucinates an invalid approach, or fails to produce the right star on either part, I'll step up to Gemini 4 Neon.
 If Neon also falls short, I'll escalate once more to Gemini 4 Carbon.
-Testing a lighter model first and keeping heavier tiers in reserve mirrors how I use AI tools in day-to-day development.
 
+In day-to-day development, I like to right-size the model by using lighter models where I believe they can achieve the task, and defaulting to larger models when the problem is clearly hard.
 In each daily post, I'll report how effective Gemini was on every model I tried until I reach the one that solves the problem.
 That progression should reveal exactly which puzzle mechanics trip up smaller models as the difficulty ramps up across the twelve days.
 
