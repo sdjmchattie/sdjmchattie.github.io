@@ -26,7 +26,7 @@
 
 ### Workflow & Planning
 
-- When drafting and creating new blog posts, agents must load and execute the instructions in [write_blog_post.md](file:///Users/stuart/Source/personal-website/skills/write_blog_post.md) as a Skill File (`IsSkillFile: true`).
+- When drafting and creating new blog posts, agents must load and execute the `write-blog-post` skill in [.agents/skills/write-blog-post/SKILL.md](.agents/skills/write-blog-post/SKILL.md) (or the `aoc-blog-post` skill in [.agents/skills/aoc-blog-post/SKILL.md](.agents/skills/aoc-blog-post/SKILL.md) for Advent of Code 2026 posts).
 
 ### Front Matter Requirements
 
