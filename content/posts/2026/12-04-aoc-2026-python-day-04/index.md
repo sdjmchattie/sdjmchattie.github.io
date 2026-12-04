@@ -173,7 +173,10 @@ In Part 1, Gemini has to verify every residue class for hundreds of valid per-li
 
 On readability, though, there's a clear trade-off.
 My `chr_map` and `i % seq_length` check reads straight down the page and maps naturally to how you picture characters wrapping into a repeating buffer, whereas Gemini's triple-nested loop with `valid = False` and cascading `break` flags takes much more mental effort to unpack.
-Simply swapping my eager list comprehension for a [generator expression](https://docs.python.org/3/glossary.html#term-generator-expression) (or a plain `for` loop with an early `return`) would have recovered a huge chunk of that runtime without sacrificing clarity.
+
+To test how much of the gap came from eager evaluation alone, I temporarily swapped the list comprehension for an early return (which you can do with a [generator expression](https://docs.python.org/3/glossary.html#term-generator-expression) or a plain `for` loop).
+That single change dropped Part 1 from `6.217 ms` to `2.465 ms` and slashed Part 2 from `4407.712 ms` to `38.055 ms`, cutting total runtime by over 99% (roughly 109x faster) without sacrificing clarity.
+The remaining 41x gap on Part 2 (`38.055 ms` versus `0.922 ms`) neatly isolates the advantage of Gemini's residue-first striding and zero per-candidate list allocations.
 
 Gemini's code could easily be made much clearer by splitting `_min_period` into smaller helpers (for example, a dedicated `_is_valid_period` function) to eliminate the `valid` flag and paired `break` statements in favour of plain early returns.
 Left to its own devices on an open-ended prompt, an agentic coding tool naturally optimises for correctness and raw speed rather than human understanding.
