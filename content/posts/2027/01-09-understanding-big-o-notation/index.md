@@ -29,7 +29,10 @@ The hardware didn't get slower; the algorithm hit a scaling curve.
 [Big-O notation](https://en.wikipedia.org/wiki/Big_O_notation) gives you the vocabulary to predict that curve before your code ever reaches production.
 Rather than measuring execution in milliseconds (which varies by CPU, language, and background load), Big-O measures how the number of operations grows relative to the input size, $N$.
 
-In recent posts on [Implementing a Cache from Scratch]({{< ref "../2026/11-07-implementing-a-cache-from-scratch-to-lru-cache" >}}) and [Rate Limiting and Throttling]({{< ref "../2026/11-14-rate-limiting-and-throttling-beyond-simple-counters" >}}), I emphasised keeping hot-path operations at $O(1)$.
+In recent [Advent of Code]({{< ref "/tags/advent-of-code" >}}) posts, I've been declaring the performance of the algorithms in use with Big-O notation, just as I emphasised keeping hot-path operations at $O(1)$ when [Implementing a Cache from Scratch]({{< ref "../2026/11-07-implementing-a-cache-from-scratch-to-lru-cache" >}}) and exploring [Rate Limiting and Throttling]({{< ref "../2026/11-14-rate-limiting-and-throttling-beyond-simple-counters" >}}).
+I want to be upfront before going any further: I'm still fairly new to Big-O analysis myself, and I'm certainly no Big-O genius.
+
+Even so, having a practical grasp of how these complexity classes compare makes a huge difference when you're choosing between approaches or reading performance notes.
 In this shorter guide, I break down the five core complexity classes you'll encounter in everyday software engineering, show what each looks like in [Python](https://www.python.org/), and provide a benchmark script so you can watch the scaling curves diverge firsthand.
 
 ## Why Should You Care About Big-O?
