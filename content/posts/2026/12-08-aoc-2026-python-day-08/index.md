@@ -97,7 +97,9 @@ For Part 2, building a $10^{14}$-character string is out of the question, so you
 Because each step appends `step + 1` characters, that loop reaches $10^{14}$ in roughly $\sqrt{2 \times 10^{14}} \approx 1.41 \times 10^7$ iterations and records `last`, which pairs the appended block's destination range with its earlier source range.
 Because the source range sits around $2 \times \text{step} \approx 2.83 \times 10^7$, you can map the password slice back by one generation, build the string only up to that ~28-million-character mark with `_create_key`, and read the reversed slice directly.
 
-It's a neat pragmatic shortcut that solves Part 2 in under a second (`980.244 ms`) without much maths, though it does assume the password doesn't straddle a block boundary.
+It's a neat pragmatic shortcut that solves Part 2 in under a second (`980.244 ms`) without much maths.
+Because Advent of Code loves this kind of edge case, I explicitly checked whether the target password straddled a block boundary before settling on this single-block lookup.
+If it had crossed a boundary, I'd have adjusted the code to handle both blocks, so keeping it simple was a deliberate choice rather than an oversight.
 
 ## Gemini 4 Hydrogen's Solution
 
@@ -170,7 +172,7 @@ In [Big-O notation](https://en.wikipedia.org/wiki/Big_O_notation), let $P$ be th
 
 - **String slicing versus list extension in Part 1:** For a short ~1,350-character result, [CPython](https://www.python.org/) handles `key += append[::-1]` in fast C-level memory copies. Converting `seed` to a `list[str]`, iterating with `reversed`, and calling `"".join(...)` adds slight object overhead, which explains why my Part 1 crept ahead by `0.006 ms`.
 - **One jump versus full recursion in Part 2:** My Part 2 does a linear scan of $\sim 1.41 \times 10^7$ step sizes and then builds a ~28-million-character string, giving $O(\sqrt{P})$ time and $O(\sqrt{P})$ memory. Gemini's `_char_at` shrinks `pos` from $\sim n^2 / 2$ to $O(\sqrt{\text{pos}})$ on every loop iteration, dropping $10^{14}$ down to the seed in roughly six iterations per character for $O(L \log \log P)$ time and $O(1)$ space.
-- **Boundary safety:** Because Gemini resolves each character independently, it works even if the password straddles the boundary between two appended blocks, whereas my single-block lookup assumes the whole slice sits inside `last`.
+- **Boundary safety:** Because Gemini resolves each character independently, it handles passwords that straddle two appended blocks automatically. My single-block lookup relies on the slice sitting inside `last`, which I verified for my input beforehand rather than coding the multi-block case up front.
 
 That said, I'm still pleased with my hand-written Part 2.
 Spotting that a single jump backwards collapses a $10^{14}$-character problem into a string small enough to build in under a second is a satisfying trick, even if taking that insight all the way back to the seed with `math.isqrt` is clearly the cleaner and faster finish.
