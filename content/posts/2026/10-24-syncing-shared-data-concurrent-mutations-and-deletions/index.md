@@ -5,7 +5,7 @@ description: |-
   Discover why overwriting collections breaks distributed synchronisation, foreign keys, and user interfaces.
   Learn how tombstones, delta-based replication, and logical clocks prevent silent data loss in collaborative applications.
 slug: syncing-shared-data-concurrent-mutations-and-deletions
-image: /images/posts/2026/10-24-syncing-shared-data-concurrent-mutations-and-deletions.png
+image: /images/posts/2026/10-24-syncing-shared-data-concurrent-mutations-and-deletions.jpg
 tags:
   - Software Pitfalls
   - Software Architecture

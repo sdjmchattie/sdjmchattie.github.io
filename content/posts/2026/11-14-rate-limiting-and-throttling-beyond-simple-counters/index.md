@@ -5,7 +5,7 @@ description: |-
   Discover why simple in-memory request counters fail under boundary burst spikes and multi-instance concurrency.
   Explore Token Buckets, O(1) Sliding Window Counters, atomic Redis Lua scripts, and standard HTTP 429 retry semantics.
 slug: rate-limiting-and-throttling-beyond-simple-counters
-image: /images/posts/2026/11-14-rate-limiting-and-throttling-beyond-simple-counters.png
+image: /images/posts/2026/11-14-rate-limiting-and-throttling-beyond-simple-counters.jpg
 tags:
   - Software Pitfalls
   - Python

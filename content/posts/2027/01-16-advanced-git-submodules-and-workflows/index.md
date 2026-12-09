@@ -5,7 +5,7 @@ description: |-
   Once you're comfortable with commits, branches, and rebasing, Git offers powerful tools for modular repositories and complex histories.
   Learn how to assemble multi-repository packages with Git submodules, switch contexts instantly with worktrees, hunt down bugs with bisect, and recover lost commits with reflog.
 slug: advanced-git-submodules-and-workflows
-image: /images/posts/2027/01-16-advanced-git-submodules-and-workflows.png
+image: /images/posts/2027/01-16-advanced-git-submodules-and-workflows.jpg
 tags:
   - Developer Tools
   - Software Architecture

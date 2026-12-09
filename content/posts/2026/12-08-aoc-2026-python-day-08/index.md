@@ -5,7 +5,7 @@ description: |-
   Day 8 of Advent of Code 2026 asks you to extract a password from a self-extending string that scales to 10^14 characters in Python.
   See how a single backward jump solves Part 2 in under a second, and how Google Gemini 4 Hydrogen's triangular-number inversion cuts that to 0.233 ms.
 slug: aoc-2026-python-day-08
-image: /images/posts/2026/12-08-aoc-2026-python-day-08.png
+image: /images/posts/2026/12-08-aoc-2026-python-day-08.jpg
 tags:
   - Python
   - Advent of Code

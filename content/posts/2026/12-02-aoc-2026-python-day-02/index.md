@@ -5,7 +5,7 @@ description: |-
   Day 2 of Advent of Code 2026 explores cyclic waypoint distances and greedy instruction ordering in Python, pitting my hand-written solution against Gemini 4 Hydrogen on Medium effort.
   See how dictionary lookups and inline modular arithmetic edge out a cleaner reversed-sequence shortcut on speed.
 slug: aoc-2026-python-day-02
-image: /images/posts/2026/12-02-aoc-2026-python-day-02.png
+image: /images/posts/2026/12-02-aoc-2026-python-day-02.jpg
 tags:
   - Python
   - Advent of Code

@@ -5,7 +5,7 @@ description: |-
   Discover why building a reliable in-memory cache is far more complex than wrapping a dictionary.
   Explore memory exhaustion, O(1) doubly-linked list eviction, hash collisions, concurrency locks, and how Python's functools.lru_cache solves them all.
 slug: implementing-a-cache-from-scratch-to-lru-cache
-image: /images/posts/2026/11-07-implementing-a-cache-from-scratch-to-lru-cache.png
+image: /images/posts/2026/11-07-implementing-a-cache-from-scratch-to-lru-cache.jpg
 tags:
   - Software Pitfalls
   - Python

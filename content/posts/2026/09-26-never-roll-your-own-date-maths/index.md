@@ -5,7 +5,7 @@ description: |-
   Explore why calculating dates and times from scratch is a classic trap in software engineering.
   Uncover the cascading edge cases of daylight saving time, the famous Excel 1900 leap year bug, leap seconds, and why you must store Unix timestamps on disk.
 slug: never-roll-your-own-date-maths
-image: /images/posts/2026/09-26-never-roll-your-own-date-maths.png
+image: /images/posts/2026/09-26-never-roll-your-own-date-maths.jpg
 tags:
   - Software Pitfalls
   - Python

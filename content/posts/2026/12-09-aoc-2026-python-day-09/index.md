@@ -5,7 +5,7 @@ description: |-
   Day 9 of Advent of Code 2026 turns a damaged circuit board into a tough loop-deduction puzzle in Python.
   See how switching from cell symbols to edge states unlocked both parts, and how Google Gemini 4 Hydrogen's worklist and disjoint-set union ran over 200x faster despite messy code.
 slug: aoc-2026-python-day-09
-image: /images/posts/2026/12-09-aoc-2026-python-day-09.png
+image: /images/posts/2026/12-09-aoc-2026-python-day-09.jpg
 tags:
   - Python
   - Advent of Code

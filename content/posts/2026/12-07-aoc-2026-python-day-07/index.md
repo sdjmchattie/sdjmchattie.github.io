@@ -5,7 +5,7 @@ description: |-
   Day 7 of Advent of Code 2026 turns a list of volcanic coordinate clues into a system of linear equations in Python.
   See how Gauss-Jordan elimination solves Part 2, and why Google Gemini 4 Hydrogen's sparse constraint propagation ran over 320x faster than my dense matrix solver.
 slug: aoc-2026-python-day-07
-image: /images/posts/2026/12-07-aoc-2026-python-day-07.png
+image: /images/posts/2026/12-07-aoc-2026-python-day-07.jpg
 tags:
   - Python
   - Advent of Code

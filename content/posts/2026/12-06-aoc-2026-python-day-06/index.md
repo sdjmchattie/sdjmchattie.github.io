@@ -5,7 +5,7 @@ description: |-
   Day 6 of Advent of Code 2026 untangles a square grid of airfield lights in Python, where my hand-written solution outperformed Google Gemini 4 Hydrogen on both parts.
   See how a depth-limited breadth-first search beats Gemini on speed, while Gemini's grid embedding and affine solver deliver a definitive Part 2 answer with no manual work.
 slug: aoc-2026-python-day-06
-image: /images/posts/2026/12-06-aoc-2026-python-day-06.png
+image: /images/posts/2026/12-06-aoc-2026-python-day-06.jpg
 tags:
   - Python
   - Advent of Code

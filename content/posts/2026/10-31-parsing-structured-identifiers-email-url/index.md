@@ -5,7 +5,7 @@ description: |-
   Discover why regular expressions consistently fail to validate email addresses and URLs safely.
   Explore the hidden complexities of RFC 5322, internationalised domains, path traversal sanitisation, and SSRF bypasses.
 slug: parsing-structured-identifiers-email-url
-image: /images/posts/2026/10-31-parsing-structured-identifiers-email-url.png
+image: /images/posts/2026/10-31-parsing-structured-identifiers-email-url.jpg
 tags:
   - Software Pitfalls
   - Python

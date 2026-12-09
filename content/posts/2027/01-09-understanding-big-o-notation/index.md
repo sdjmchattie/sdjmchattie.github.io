@@ -5,7 +5,7 @@ description: |-
   Learn what O(1), O(log N), O(N), O(N log N), and O(N²) actually mean in everyday code.
   Explore practical Python examples and run a benchmark script to see how scaling data size impacts performance.
 slug: understanding-big-o-notation
-image: /images/posts/2027/01-09-understanding-big-o-notation.png
+image: /images/posts/2027/01-09-understanding-big-o-notation.jpg
 tags:
   - Python
   - Software Architecture

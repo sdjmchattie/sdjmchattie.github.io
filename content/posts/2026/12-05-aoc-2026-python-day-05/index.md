@@ -5,7 +5,7 @@ description: |-
   Day 5 of Advent of Code 2026 explores reachable states on a quirky North Pole microwave in Python, where my hand-written queue solution nearly matched Google Gemini 4 Hydrogen on Medium effort.
   See how both approaches converge on the same state-space search and why integer state representation shaves off just under two milliseconds in Part 2.
 slug: aoc-2026-python-day-05
-image: /images/posts/2026/12-05-aoc-2026-python-day-05.png
+image: /images/posts/2026/12-05-aoc-2026-python-day-05.jpg
 tags:
   - Python
   - Advent of Code

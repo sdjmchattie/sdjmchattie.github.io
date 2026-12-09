@@ -5,7 +5,7 @@ description: |-
   Relational SQL databases are a brilliant default, but they aren't the best match for every kind of application data.
   See through everyday examples when document, key-value, wide-column, and time-series databases make life easier, and weigh the pros and cons of the leading options.
 slug: choosing-the-right-database-for-application-data
-image: /images/posts/2026/11-21-choosing-the-right-database-for-application-data.png
+image: /images/posts/2026/11-21-choosing-the-right-database-for-application-data.jpg
 tags:
   - Databases
   - Software Architecture

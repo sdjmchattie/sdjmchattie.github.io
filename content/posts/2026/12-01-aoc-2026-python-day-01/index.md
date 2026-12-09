@@ -5,7 +5,7 @@ description: |-
   Day 1 of Advent of Code 2026 kicks off with frequency counting in Python, comparing my hand-written solution against Gemini 4 Hydrogen on Medium effort.
   Discover how Counter and heapq edge out a classic defaultdict sort on speed, and why readability still matters.
 slug: aoc-2026-python-day-01
-image: /images/posts/2026/12-01-aoc-2026-python-day-01.png
+image: /images/posts/2026/12-01-aoc-2026-python-day-01.jpg
 tags:
   - Python
   - Advent of Code

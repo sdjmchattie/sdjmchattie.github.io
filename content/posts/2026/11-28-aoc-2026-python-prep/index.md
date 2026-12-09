@@ -5,7 +5,7 @@ description: |-
   December is almost here, kicking off another 12 days of Advent of Code puzzles in Python.
   This year I'm adding a twist: solving each puzzle myself before testing Gemini 4 Hydrogen, Neon, and Carbon against the exact same challenge.
 slug: aoc-2026-python-prep
-image: /images/posts/2026/11-28-aoc-2026-python-prep.png
+image: /images/posts/2026/11-28-aoc-2026-python-prep.jpg
 tags:
   - Python
   - Advent of Code

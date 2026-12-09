@@ -5,7 +5,7 @@ description: |-
   Day 3 of Advent of Code 2026 tackles geometric square counting on a 2D tree grid in Python, pitting my hand-written Grid2D scan against Gemini 4 Hydrogen on Medium effort.
   See how precomputing tree coordinates and avoiding exception-driven bounds checks makes Gemini over 210x faster.
 slug: aoc-2026-python-day-03
-image: /images/posts/2026/12-03-aoc-2026-python-day-03.png
+image: /images/posts/2026/12-03-aoc-2026-python-day-03.jpg
 tags:
   - Python
   - Advent of Code
