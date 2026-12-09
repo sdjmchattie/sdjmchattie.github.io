@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ensure Homebrew binaries are available when invoked from GUI Git clients.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+MAX_WIDTH=1440
+TARGET_ASPECT_W=16
+TARGET_ASPECT_H=10
+TARGET_SIZE="300k"
+
+format_kb() {
+  local bytes="$1"
+  awk -v b="$bytes" 'BEGIN { printf "%.0fKB", b / 1024 }'
+}
+
+file_size() {
+  stat -f%z "$1" 2>/dev/null || stat -c%s "$1"
+}
+
+errors=0
+
+while IFS= read -r -d '' file; do
+  [[ "$file" == static/images/posts/* ]] || continue
+  [[ -f "$file" ]] || continue
+
+  ext="${file##*.}"
+  ext_lower="$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')"
+  mime="$(file -b --mime-type "$file")"
+
+  case "$ext_lower" in
+    jpg|jpeg)
+      if [[ "$mime" != "image/jpeg" ]]; then
+        echo "ERROR: $file has .$ext extension but is actually $mime." >&2
+        errors=1
+        continue
+      fi
+
+      if ! command -v jpegoptim >/dev/null 2>&1; then
+        echo "ERROR: jpegoptim is required to optimise $file (install with: brew install jpegoptim)." >&2
+        errors=1
+        continue
+      fi
+
+      before_bytes="$(file_size "$file")"
+      modified=0
+
+      if command -v sips >/dev/null 2>&1; then
+        width="$(sips -g pixelWidth "$file" 2>/dev/null | awk '/pixelWidth:/ { print $2 }')"
+        height="$(sips -g pixelHeight "$file" 2>/dev/null | awk '/pixelHeight:/ { print $2 }')"
+
+        # Centre-crop to 16:10 aspect ratio if off by more than 2 pixels.
+        if [[ -n "$width" && -n "$height" ]]; then
+          if (( width * TARGET_ASPECT_H > height * TARGET_ASPECT_W )); then
+            target_w=$(( (height * TARGET_ASPECT_W + TARGET_ASPECT_H / 2) / TARGET_ASPECT_H ))
+            target_h="$height"
+          else
+            target_w="$width"
+            target_h=$(( (width * TARGET_ASPECT_H + TARGET_ASPECT_W / 2) / TARGET_ASPECT_W ))
+          fi
+
+          diff_w=$(( width > target_w ? width - target_w : target_w - width ))
+          diff_h=$(( height > target_h ? height - target_h : target_h - height ))
+
+          if (( diff_w > 2 || diff_h > 2 )); then
+            sips --cropToHeightWidth "$target_h" "$target_w" -s formatOptions 95 "$file" >/dev/null
+            width="$target_w"
+            height="$target_h"
+            modified=1
+          fi
+
+          # Downscale to max 1440px wide (preserving 16:10 -> 1440x900).
+          if (( width > MAX_WIDTH )); then
+            sips --resampleWidth "$MAX_WIDTH" -s formatOptions 95 "$file" >/dev/null
+            modified=1
+          fi
+        fi
+      fi
+
+      jpegoptim --size="$TARGET_SIZE" --strip-all --all-progressive --quiet "$file"
+
+      after_bytes="$(file_size "$file")"
+      if [[ "$modified" -eq 1 || "$after_bytes" -ne "$before_bytes" ]]; then
+        git add -- "$file"
+        final_dims="$(sips -g pixelWidth -g pixelHeight "$file" 2>/dev/null | awk '/pixelWidth:/ { w=$2 } /pixelHeight:/ { h=$2 } END { printf "%sx%s", w, h }')"
+        echo "pre-commit: optimised $file (${final_dims}, $(format_kb "$before_bytes") -> $(format_kb "$after_bytes"))"
+      fi
+      ;;
+    png)
+      if [[ "$mime" != "image/png" ]]; then
+        echo "ERROR: $file has .$ext extension but is actually $mime. Rename it to match its actual format." >&2
+        errors=1
+        continue
+      fi
+      ;;
+  esac
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+if [[ "$errors" -ne 0 ]]; then
+  echo "pre-commit: fix the image issues above before committing." >&2
+  exit 1
+fi

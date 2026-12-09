@@ -96,4 +96,4 @@ Follow the exact section flow established in Day 1 and Day 2:
 - Run `hugo --gc --minify` and confirm the build completes with zero warnings or errors.
 - In your final reply to the user, include:
   - Clickable links to the new post and placeholder image.
-  - A tailored external image-generation prompt inspired by the day's story (16:10 landscape, 1200–1440px wide, JPEG ≤ 512KB).
+  - A tailored external image-generation prompt inspired by the day's story (16:10 landscape, 1200–1440px wide, JPEG ≤ 300KB).
