@@ -35,7 +35,7 @@ This skill guides the agent through the complete lifecycle of drafting, research
 ## Phase 4: Image Placeholder
 
 1. **DO NOT** attempt to generate a post-specific featured image.
-2. Copy the pre-existing repository placeholder image from `static/images/placeholder.png` to the post-specific featured image path: `static/images/posts/YYYY/MM-DD-slug.png`.
+2. Copy the pre-existing repository placeholder image from `static/images/placeholder.jpg` to the post-specific featured image path: `static/images/posts/YYYY/MM-DD-slug.jpg`.
 3. If inline images are used, save them directly in the post's directory and reference them using relative paths (e.g., `![Alt text](image-name.png)`). Always include descriptive alt text.
 
 ## Phase 5: Drafting & Formatting

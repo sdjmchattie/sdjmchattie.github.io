@@ -12,14 +12,14 @@
 ## Build, Test, and Development Commands
 
 - `hugo server --renderToMemory` spins up a local server; keep an eye on the command output for warnings and confirm the site renders before pushing.
-- `pngquant --quality 65-80 --speed 1 --strip --force --ext .png <path-to-image.png>` compresses PNG assets in place to around 512KB or smaller with imperceptible visual loss (fallback to `--quality 60-80` if min quality check fails).
 - `jpegoptim --max=85 --strip-all <path-to-image.jpg>` compresses JPEG assets in place to well under 512KB with imperceptible visual loss.
+- `pngquant --quality 65-80 --speed 1 --strip --force --ext .png <path-to-image.png>` compresses PNG assets in place to around 512KB or smaller with imperceptible visual loss (fallback to `--quality 60-80` if min quality check fails).
 
 ## Coding Style & Naming Conventions
 
 - Markdown files use YAML front matter with two-space indentation and keys like `title`, `description`, `date`, `tags`, `slug`, and `image`. Keep values concise and wrap multi-line content in `|-` blocks.
 - Post directories follow `YYYY/MM-DD-slug` inside `content/posts`; keep slugs lowercase, hyphenated, and free of spaces so Hugo resolves permalinks cleanly.
-- Use `static/images/posts/YYYY/MM-DD-slug.png` for featured art and reference it via `/images/posts/...` in front matter.
+- Use `static/images/posts/YYYY/MM-DD-slug.jpg` for featured art and reference it via `/images/posts/...` in front matter.
 - When targeting layout changes, prefer editing `layouts/partials` or overriding templates in `themes/hugo-profile` rather than forking the whole theme.
 
 ## Blog Post Writing Guide
@@ -36,7 +36,7 @@ Every post must have a complete YAML front matter block:
 - `title`: Concise, descriptive title. Use Title Case and keep to a reasonable length.
 - `description`: A brief 2-3 sentence summary of the post content, wrapped in `|-` for multi-line text. This appears in social shares and search results, so make it compelling and accurate.
 - `slug`: URL-friendly identifier matching the directory name (lowercase, hyphens only, no spaces)
-- `image`: Featured image path, format: `/images/posts/YYYY/MM-DD-slug.png`
+- `image`: Featured image path, format: `/images/posts/YYYY/MM-DD-slug.jpg`
 - `tags`: Array of relevant tags (e.g., `Python`, `Go`, `Software Architecture`). For series posts, include a dedicated series tag (e.g., `Go Series` or `Sudoku Series`).
 
 ### Heading Format & Styling
@@ -92,22 +92,22 @@ Every post must have a complete YAML front matter block:
   - State the prompt clearly in your response.
   - Include preferences for a 16:10 landscape aspect ratio.
   - Include preferences for a minimum width of 1200 pixels (1440 pixels preferred).
-- **Featured Image Placeholder**: Copy the pre-existing repository placeholder image from `static/images/placeholder.png` to the post-specific path: `static/images/posts/YYYY/MM-DD-slug.png`. This ensures that the Hugo build succeeds without breaking reference validations.
+- **Featured Image Placeholder**: Copy the pre-existing repository placeholder image from `static/images/placeholder.jpg` to the post-specific path: `static/images/posts/YYYY/MM-DD-slug.jpg`. This ensures that the Hugo build succeeds without breaking reference validations.
 - **Final Featured Image Specs**:
-  - Saved as a high-quality PNG to `static/images/posts/YYYY/MM-DD-slug.png`.
+  - Saved as a high-quality JPEG to `static/images/posts/YYYY/MM-DD-slug.jpg`.
   - Aspect ratio: Exactly 16:10 landscape.
   - Width: Minimum 1200 pixels, maximum 1440 pixels (do not upscale smaller images, which introduces blur).
   - Target file size: Around 512KB or smaller.
-- **Image Compression (`pngquant` & `jpegoptim`)**:
+- **Image Compression (`jpegoptim` & `pngquant`)**:
+  - For JPEGs exceeding ~512KB (or over 1MB), compress in place using `jpegoptim`:
+    ```bash
+    jpegoptim --max=85 --strip-all <path-to-image.jpg>
+    ```
   - For PNGs exceeding ~512KB (or over 1MB), compress in place using `pngquant` with an imperceptible quality setting:
     ```bash
     pngquant --quality 65-80 --speed 1 --strip --force --ext .png <path-to-image.png>
     ```
     *(If quantization fails due to quality falling below 65 with exit code 99, fallback to `--quality 60-80`)*
-  - For JPEGs exceeding ~512KB (or over 1MB), compress in place using `jpegoptim`:
-    ```bash
-    jpegoptim --max=85 --strip-all <path-to-image.jpg>
-    ```
 - **Inline Images**: If used, save in the post directory and reference with relative paths (e.g., `![Alt text](image-name.png)`).
 - **Accessibility**: Always include descriptive alt text for all images.
 
@@ -115,8 +115,8 @@ Every post must have a complete YAML front matter block:
 
 - [ ] Date, slug, and directory name match (e.g., `2026-02-28` in both front matter and directory).
 - [ ] TL;DR block (`{{< tldr >}}...{{< /tldr >}}`) is present at the start of the body before the opening paragraph with a summary and bulleted takeaways.
-- [ ] Featured image placeholder exists at `static/images/posts/YYYY/MM-DD-slug.png` (copied from `static/images/placeholder.png`).
-- [ ] Featured image is compressed to around 512KB or smaller (using `pngquant` or `jpegoptim` if needed).
+- [ ] Featured image placeholder exists at `static/images/posts/YYYY/MM-DD-slug.jpg` (copied from `static/images/placeholder.jpg`).
+- [ ] Featured image is compressed to around 512KB or smaller (using `jpegoptim` or `pngquant` if needed).
 - [ ] All cross-references and tag links use correct syntax and resolve properly (test with `hugo server --renderToMemory`).
 - [ ] Technical concepts, libraries, frameworks, protocols, and APIs are comprehensively hyperlinked on first mention to authoritative documentation or specifications.
 - [ ] Heading formatting follows conventions (Title Case for ##, Sentence case for ###/####) and hierarchy is flat.

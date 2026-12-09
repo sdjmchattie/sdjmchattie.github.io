@@ -39,9 +39,9 @@ Override the generic 7-day cadence in the `write-blog-post` skill and publish on
 - **Date:** `2026-12-{DD}`
 - **Slug:** `aoc-2026-python-day-{DD}`
 - **Post path:** `content/posts/2026/12-{DD}-aoc-2026-python-day-{DD}/index.md`
-- **Featured image path:** `static/images/posts/2026/12-{DD}-aoc-2026-python-day-{DD}.png`
+- **Featured image path:** `static/images/posts/2026/12-{DD}-aoc-2026-python-day-{DD}.jpg`
 
-Copy `static/images/placeholder.png` to the featured image path so Hugo builds cleanly without generating an image automatically.
+Copy `static/images/placeholder.jpg` to the featured image path so Hugo builds cleanly without generating an image automatically.
 
 ## 3. Front Matter
 
@@ -54,7 +54,7 @@ title: "Advent of Code 2026: Day {DD}"
 description: |-
   <2-3 concise sentences summarising the puzzle, the two approaches, and the key takeaway.>
 slug: aoc-2026-python-day-{DD}
-image: /images/posts/2026/12-{DD}-aoc-2026-python-day-{DD}.png
+image: /images/posts/2026/12-{DD}-aoc-2026-python-day-{DD}.jpg
 tags:
   - Python
   - Advent of Code
@@ -96,4 +96,4 @@ Follow the exact section flow established in Day 1 and Day 2:
 - Run `hugo --gc --minify` and confirm the build completes with zero warnings or errors.
 - In your final reply to the user, include:
   - Clickable links to the new post and placeholder image.
-  - A tailored external image-generation prompt inspired by the day's story (16:10 landscape, 1200–1440px wide, PNG ≤ 512KB).
+  - A tailored external image-generation prompt inspired by the day's story (16:10 landscape, 1200–1440px wide, JPEG ≤ 512KB).
