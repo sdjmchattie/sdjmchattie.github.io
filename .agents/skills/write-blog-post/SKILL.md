@@ -37,6 +37,7 @@ This skill guides the agent through the complete lifecycle of drafting, research
 1. **DO NOT** attempt to generate a post-specific featured image.
 2. Copy the pre-existing repository placeholder image from `static/images/placeholder.jpg` to the post-specific featured image path: `static/images/posts/YYYY/MM-DD-slug.jpg`.
 3. If inline images are used, save them directly in the post's directory and reference them using relative paths (e.g., `![Alt text](image-name.png)`). Always include descriptive alt text.
+4. In your final response, provide a copy-pasteable external image-generation prompt in a **Disney Pixar style**, avoiding cliché moody dark backgrounds and glowing artefacts (16:10 landscape, 1200–1440px wide), following the **Images** guidelines in [AGENTS.md](../../../AGENTS.md).
 
 ## Phase 5: Drafting & Formatting
 

@@ -91,6 +91,8 @@ Every post must have a complete YAML front matter block:
 - **No Agent Image Generation**: Agents must never attempt to automatically generate or produce the final featured image.
 - **Provide a Prompt for External Tools**: Instead, write a descriptive, creative prompt that the user can copy and paste into an external image generation tool.
   - State the prompt clearly in your response.
+  - Always specify a **Disney Pixar 3D animated style** (warm, expressive, richly textured, and cinematically lit).
+  - **Avoid cliché dark aesthetics**: Do not default to moody dark backgrounds, neon glow, or glowing artefacts. Favour bright, colourful, natural, or well-lit settings suited to the topic.
   - Include preferences for a 16:10 landscape aspect ratio.
   - Include preferences for a minimum width of 1200 pixels (1440 pixels preferred).
 - **Featured Image Placeholder**: Copy the pre-existing repository placeholder image from `static/images/placeholder.jpg` to the post-specific path: `static/images/posts/YYYY/MM-DD-slug.jpg`. This ensures that the Hugo build succeeds without breaking reference validations.
