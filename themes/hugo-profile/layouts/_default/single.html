@@ -141,5 +141,6 @@
 {{ if or (.Site.Params.singlePages.readTime.enable | default true) (.Params.enableReadingTime) }}
 <script src="{{.Site.Params.staticPath}}/js/readingTime.js"></script>
 {{end}}
+<script src="{{.Site.Params.staticPath}}/js/codeScrollFade.js"></script>
 
 {{ end }}
