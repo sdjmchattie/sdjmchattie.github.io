@@ -9,6 +9,7 @@ tags:
   - Python
   - Advent of Code
   - Puzzles
+  - Retrospective
 ---
 
 In software engineering, it's typically very good to have a retrospective after a sprint of work.

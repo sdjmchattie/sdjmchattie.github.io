@@ -7,7 +7,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 MAX_WIDTH=1440
 TARGET_ASPECT_W=16
 TARGET_ASPECT_H=10
-TARGET_SIZE="300k"
+TARGET_SIZE="300"
 
 format_kb() {
   local bytes="$1"

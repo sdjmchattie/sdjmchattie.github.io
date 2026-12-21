@@ -12,7 +12,7 @@
 ## Build, Test, and Development Commands
 
 - `hugo server --renderToMemory` spins up a local server; keep an eye on the command output for warnings and confirm the site renders before pushing.
-- `jpegoptim --size=300k --strip-all --all-progressive <path-to-image.jpg>` compresses JPEG assets in place to ~300KB with imperceptible visual loss.
+- `jpegoptim --size=300 --strip-all --all-progressive <path-to-image.jpg>` compresses JPEG assets in place to ~300KB with imperceptible visual loss.
 - `pngquant --quality 65-80 --speed 1 --strip --force --ext .png <path-to-image.png>` compresses PNG assets in place to around 512KB or smaller with imperceptible visual loss (fallback to `--quality 60-80` if min quality check fails).
 - `git config core.hooksPath .githooks` enables the repository's pre-commit hook (`.githooks/pre-commit`), which automatically centre-crops staged post JPEGs to 16:10, resizes images wider than 1440px, compresses them to ~300KB, and rejects misnamed image extensions.
 
@@ -104,7 +104,7 @@ Every post must have a complete YAML front matter block:
 - **Image Compression (`jpegoptim` & `pngquant`)**:
   - Staged JPEGs under `static/images/posts/` are automatically centre-cropped to 16:10, resized to a maximum width of 1440px, and compressed to ~300KB by `.githooks/pre-commit` on commit. To run manually:
     ```bash
-    jpegoptim --size=300k --strip-all --all-progressive <path-to-image.jpg>
+    jpegoptim --size=300 --strip-all --all-progressive <path-to-image.jpg>
     ```
   - For PNGs exceeding ~512KB (or over 1MB), compress in place using `pngquant` with an imperceptible quality setting:
     ```bash
