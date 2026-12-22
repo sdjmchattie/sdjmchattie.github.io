@@ -14,12 +14,13 @@ math: true
 ---
 
 {{< tldr >}}
-Before exploring advanced workflows, treat [Learn Git Branching](https://learngitbranching.js.org/) as your foundational benchmark for visualising commits and pointers.
-Once that mental model is solid, [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), [`git worktree`](https://git-scm.com/docs/git-worktree), [`git bisect`](https://git-scm.com/docs/git-bisect), and [`git reflog`](https://git-scm.com/docs/git-reflog) solve real problems that everyday branching cannot touch.
+Before exploring advanced workflows, treat [Learn Git Branching](https://learngitbranching.js.org/) as your foundational benchmark for visualising commits and pointers, and trade overloaded legacy commands like [`git checkout`](https://git-scm.com/docs/git-checkout) for clearer modern equivalents.
+Once that mental model is solid, [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), [`git worktree`](https://git-scm.com/docs/git-worktree), [`git bisect`](https://git-scm.com/docs/git-bisect), and [`git reflog`](https://git-scm.com/docs/git-reflog) solve real problems that everyday branching can't touch.
 
 - **Set your pointer benchmark first:** Play through [Learn Git Branching](https://learngitbranching.js.org/) to master `HEAD`, relative references, and rebasing before tackling multi-repository setups.
+- **Replace overloaded legacy commands:** Use [`git switch`](https://git-scm.com/docs/git-switch) for branches, [`git restore`](https://git-scm.com/docs/git-restore) for working-tree edits, and [`git revert`](https://git-scm.com/docs/git-revert) to undo shared commits safely.
 - **Assemble modular packages cleanly:** Use [`git submodule`](https://git-scm.com/docs/git-submodule) to combine independent module repositories into one parent package, and always push module commits before parent commits.
-- **Keep parallel branches open:** Spin up sibling folders with [`git worktree`](https://git-scm.com/docs/git-worktree) to handle urgent hotfixes or reviews without juggling stashes.
+- **Separate active workspaces on disk:** Spin up sibling folders with [`git worktree`](https://git-scm.com/docs/git-worktree) to isolate uncommitted changes for hotfixes, pull request reviews, or parallel tasks while sharing one `.git` history.
 - **Debug and recover with confidence:** Isolate regressions in $O(\log N)$ steps using [`git bisect`](https://git-scm.com/docs/git-bisect) and rescue overwritten history through [`git reflog`](https://git-scm.com/docs/git-reflog).
 {{< /tldr >}}
 
@@ -27,7 +28,7 @@ Most developers settle into a comfortable five-command [Git](https://git-scm.com
 That routine handles single-repository feature work smoothly until a codebase splits across repositories, an urgent hotfix interrupts an unfinished refactor, or a subtle bug slips into a release.
 
 I previously covered terminal workflows in my [Lazygit Series]({{< ref "/tags/lazygit-series" >}}), where visual panels take the friction out of daily staging and branch switching.
-In this guide, I focus on the command-line features that unlock Git's trickier edges, starting with an interactive readiness benchmark before walking through [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), [`git worktree`](https://git-scm.com/docs/git-worktree), [`git bisect`](https://git-scm.com/docs/git-bisect), and [`git reflog`](https://git-scm.com/docs/git-reflog).
+In this guide, I focus on the command-line features that unlock Git's trickier edges, starting with an interactive readiness benchmark and modern replacements for overloaded legacy commands before walking through [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), [`git worktree`](https://git-scm.com/docs/git-worktree), [`git bisect`](https://git-scm.com/docs/git-bisect), and [`git reflog`](https://git-scm.com/docs/git-reflog).
 
 ## Setting Your Benchmark with Learn Git Branching
 
@@ -47,6 +48,64 @@ Four concepts from those levels directly underpin every technique later in this 
 
 If terms like detached `HEAD` or rebasing still feel hazy, spend an hour working through those interactive puzzles first.
 Once the visual graph clicks, the commands below will make far more sense.
+
+## Moving Beyond Overloaded Git Commands
+
+Part of Git's reputation for being unforgiving comes from older commands that tried to do too many unrelated jobs at once.
+The classic culprit is [`git checkout`](https://git-scm.com/docs/git-checkout), which both switched or created branches and discarded uncommitted edits by restoring files in your working tree.
+
+Overloading one command with branch navigation and file restoration made simple typos dangerous, because a misplaced path could wipe out local edits instead of moving `HEAD`.
+To remove that ambiguity, Git introduced dedicated single-purpose commands for branches and working-tree files, alongside a safe option for undoing commits that have already been shared.
+
+### Switching branches with git switch
+
+Use [`git switch`](https://git-scm.com/docs/git-switch) whenever you want to move between branches or create a new one.
+Because `git switch` only operates on branches, it won't silently overwrite modified files in your working tree.
+
+To switch to an existing branch or spin up a new feature branch:
+
+```bash
+# Switch to an existing branch
+git switch main
+
+# Create and switch to a new feature branch
+git switch -c feat/invoice-export
+```
+
+If you have uncommitted edits that conflict with the target branch, Git stops and warns you rather than clobbering your work.
+
+### Discarding and unstaging edits with git restore
+
+Use [`git restore`](https://git-scm.com/docs/git-restore) when you want to undo uncommitted changes in your working tree or remove files from the staging area (also known as the index).
+It focuses exclusively on file contents, leaving `HEAD` and your branch pointers untouched.
+
+To discard local edits or unstage a file safely:
+
+```bash
+# Discard uncommitted edits in a working-tree file
+git restore src/billing.py
+
+# Unstage a file while keeping your local edits on disk
+git restore --staged src/billing.py
+```
+
+By default, `git restore` resets the file in your working directory to match the index, while adding `--staged` reverses `git add` without throwing away the edits you made on disk.
+
+### Undoing shared commits safely with git revert
+
+Once a change is committed and pushed to a shared branch, neither `git restore` nor [`git reset`](https://git-scm.com/docs/git-reset) is the right tool to undo it.
+`git restore` only touches uncommitted files in your working tree or index, whereas `git reset` moves a branch pointer backwards and rewrites history, which causes painful conflicts for teammates who already pulled those commits.
+
+Instead, use [`git revert`](https://git-scm.com/docs/git-revert) to cancel out an earlier commit by recording a brand-new commit containing its exact inverse.
+To reverse a faulty commit on a shared branch without rewriting history:
+
+```bash
+# Record a new commit that reverses a specific past commit
+git revert 9f2a8c1
+```
+
+Git opens your editor with a pre-filled revert commit message and appends the new commit to the tip of your branch.
+Because the original commit remains in the history alongside the revert, teammates can pull the fix cleanly with zero force-pushing.
 
 ## Assembling Modular Packages with Git Submodules
 
@@ -134,7 +193,7 @@ Remember the pointer model from [Learn Git Branching](https://learngitbranching.
 That detached `HEAD` state is the biggest trap when you need to fix a bug in `auth-module` while working inside `platform-package`.
 If you edit files and commit directly inside `modules/auth` without checking out a branch first, your new commit sits orphaned on a detached `HEAD` and disappears the next time someone runs `git submodule update`.
 
-Whenever you plan to modify a module, check out a real branch inside that module first using [`git switch`](https://git-scm.com/docs/git-switch).
+Whenever you plan to modify a module, check out a real branch inside that module first using `git switch`.
 Then follow a strict two-step push order: publish the module's commits to its own remote before pushing the updated pointer in `platform-package`.
 
 ```bash
@@ -165,8 +224,15 @@ Finally, keep an eye on coupling: if every single feature forces simultaneous co
 Imagine you're halfway through rewriting `billing-module` on a feature branch, with half-edited files scattered across your working tree, when an urgent production bug lands in your inbox.
 Reaching for [`git stash`](https://git-scm.com/docs/git-stash) works for small pauses, but stashing large edits, switching branches, rebuilding dependencies, and popping the stash later is slow and error-prone.
 
-[`git worktree`](https://git-scm.com/docs/git-worktree) eliminates that shuffle by letting you check out multiple branches of the same repository into separate directories at once.
-Every worktree shares the same underlying `.git` object database, so creating one takes a second and avoids maintaining duplicate clones on disk.
+It helps to distinguish clearly between **branches** and **worktrees**.
+A branch separates features and lines of commit history inside the repository itself, while a worktree separates uncommitted changes and active working copies on disk between parallel pieces of work.
+
+[`git worktree`](https://git-scm.com/docs/git-worktree) lets you check out multiple branches of the same repository into separate directories at once.
+Every linked worktree shares a single `.git` directory for commit history, branches, remotes, and objects, using a small `.git` file that points back to the main repository's `.git` directory.
+At the same time, each worktree maintains its own completely separate working copy and staging area on disk, so creating one takes a second and avoids maintaining duplicate clones.
+
+That isolation makes worktrees useful well beyond urgent hotfixes.
+You can keep one directory open for a long-running refactor, spin up a second to review a teammate's pull request, or let parallel tasks such as AI coding agents edit code in their own working trees without colliding on uncommitted files.
 
 To fix a bug without touching your unfinished feature work, spin up a sibling folder checked out to a new hotfix branch off `main`:
 
@@ -230,7 +296,7 @@ git bisect reset
 
 ## Recovering Lost History with Git Reflog
 
-Anyone who practises interactive rebasing or resets branches aggressively eventually hits a sinking feeling: you run [`git reset`](https://git-scm.com/docs/git-reset) `--hard HEAD~3` on the wrong branch, or drop a crucial commit during a rebase, and watch your work vanish from [`git log`](https://git-scm.com/docs/git-log).
+Anyone who practises interactive rebasing or resets branches aggressively eventually hits a sinking feeling: you run `git reset --hard HEAD~3` on the wrong branch, or drop a crucial commit during a rebase, and watch your work vanish from [`git log`](https://git-scm.com/docs/git-log).
 Fortunately, Git doesn't delete those snapshots immediately; it simply moved the branch label away from them, leaving the commits orphaned in its local object database.
 
 Every time `HEAD` or a local branch tip moves (through commits, branch switches, resets, or rebases), Git records the previous position in a local reference log called [`git reflog`](https://git-scm.com/docs/git-reflog).
@@ -268,7 +334,7 @@ Git also expires old unreachable entries during periodic garbage collection (aft
 ## Wrapping Up
 
 Git feels intimidating mostly when commands appear to mutate files mysteriously behind the scenes.
-Building your pointer intuition with [Learn Git Branching](https://learngitbranching.js.org/) removes that guesswork, turning submodules, worktrees, bisect, and reflog into predictable tools you can reach for whenever a project outgrows basic branching.
+Building your pointer intuition with [Learn Git Branching](https://learngitbranching.js.org/) and adopting focused commands like `git switch`, `git restore`, and `git revert` removes that guesswork, turning submodules, worktrees, bisect, and reflog into predictable tools you can reach for whenever a project outgrows basic branching.
 
 If you'd like to explore more workflow tips and visual tooling, browse the [Developer Tools]({{< ref "/tags/developer-tools" >}}), [Software Architecture]({{< ref "/tags/software-architecture" >}}), and [Git]({{< ref "/tags/git" >}}) tags, or check out my [Lazygit Series]({{< ref "/tags/lazygit-series" >}}) starting with [Managing Git Repositories with Lazygit]({{< ref "../2025/05-31-lazygit-repository-management" >}}).
 Pick one technique from this guide and test it in a scratch repository this week before you need it under release pressure.
