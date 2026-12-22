@@ -1,0 +1,28 @@
+/* Fix multi-paragraph hero links when markdownify emits nested <p> tags inside <p class="hero-content"> */
+#hero .hero-content a,
+#hero .content > p a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--text-link-color) !important;
+}
+
+#hero .hero-content a::after,
+#hero .content > p a::after {
+  content: "";
+  display: block;
+  width: 0px;
+  height: 2px;
+  bottom: 0.37em;
+  background-color: var(--primary-color);
+  transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+  opacity: 0.5;
+}
+
+#hero .hero-content a:hover::after,
+#hero .hero-content a:focus::after,
+#hero .hero-content a:active::after,
+#hero .content > p a:hover::after,
+#hero .content > p a:focus::after,
+#hero .content > p a:active::after {
+  width: 100%;
+}
