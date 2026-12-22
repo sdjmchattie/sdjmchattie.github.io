@@ -18,6 +18,69 @@ file_size() {
   stat -f%z "$1" 2>/dev/null || stat -c%s "$1"
 }
 
+image_dims() {
+  local file="$1"
+  if command -v sips >/dev/null 2>&1; then
+    sips -g pixelWidth -g pixelHeight "$file" 2>/dev/null | awk '/pixelWidth:/ { w=$2 } /pixelHeight:/ { h=$2 } END { if (w && h) printf "%s %s", w, h }'
+  elif command -v magick >/dev/null 2>&1; then
+    magick identify -format '%w %h' "$file" 2>/dev/null
+  elif command -v identify >/dev/null 2>&1; then
+    identify -format '%w %h' "$file" 2>/dev/null
+  elif command -v python3 >/dev/null 2>&1 && python3 -c "import PIL" 2>/dev/null; then
+    python3 -c "from PIL import Image; import sys; w, h = Image.open(sys.argv[1]).size; print(w, h)" "$file"
+  fi
+}
+
+crop_image() {
+  local file="$1" target_w="$2" target_h="$3"
+  if command -v sips >/dev/null 2>&1; then
+    sips --cropToHeightWidth "$target_h" "$target_w" -s formatOptions 95 "$file" >/dev/null
+  elif command -v magick >/dev/null 2>&1; then
+    magick "$file" -gravity center -crop "${target_w}x${target_h}+0+0" +repage -quality 95 "$file"
+  elif command -v convert >/dev/null 2>&1; then
+    convert "$file" -gravity center -crop "${target_w}x${target_h}+0+0" +repage -quality 95 "$file"
+  elif command -v python3 >/dev/null 2>&1 && python3 -c "import PIL" 2>/dev/null; then
+    python3 - "$file" "$target_w" "$target_h" <<'PY'
+import sys
+from PIL import Image
+path, tw, th = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+img = Image.open(path)
+w, h = img.size
+left = (w - tw) // 2
+top = (h - th) // 2
+img.crop((left, top, left + tw, top + th)).save(path, "JPEG", quality=95)
+PY
+  fi
+}
+
+resize_image_width() {
+  local file="$1" max_w="$2"
+  if command -v sips >/dev/null 2>&1; then
+    sips --resampleWidth "$max_w" -s formatOptions 95 "$file" >/dev/null
+  elif command -v magick >/dev/null 2>&1; then
+    magick "$file" -resize "${max_w}x" -quality 95 "$file"
+  elif command -v convert >/dev/null 2>&1; then
+    convert "$file" -resize "${max_w}x" -quality 95 "$file"
+  elif command -v python3 >/dev/null 2>&1 && python3 -c "import PIL" 2>/dev/null; then
+    python3 - "$file" "$max_w" <<'PY'
+import sys
+from PIL import Image
+path, max_w = sys.argv[1], int(sys.argv[2])
+img = Image.open(path)
+w, h = img.size
+new_h = round(h * max_w / w)
+img.resize((max_w, new_h), Image.Resampling.LANCZOS).save(path, "JPEG", quality=95)
+PY
+  fi
+}
+
+has_image_resizer() {
+  command -v sips >/dev/null 2>&1 ||
+    command -v magick >/dev/null 2>&1 ||
+    (command -v convert >/dev/null 2>&1 && command -v identify >/dev/null 2>&1) ||
+    (command -v python3 >/dev/null 2>&1 && python3 -c "import PIL" 2>/dev/null)
+}
+
 errors=0
 
 while IFS= read -r -d '' file; do
@@ -37,7 +100,7 @@ while IFS= read -r -d '' file; do
       fi
 
       if ! command -v jpegoptim >/dev/null 2>&1; then
-        echo "ERROR: jpegoptim is required to optimise $file (install with: brew install jpegoptim)." >&2
+        echo "ERROR: jpegoptim is required to optimise $file (install with: brew install jpegoptim or sudo apt install jpegoptim)." >&2
         errors=1
         continue
       fi
@@ -45,12 +108,11 @@ while IFS= read -r -d '' file; do
       before_bytes="$(file_size "$file")"
       modified=0
 
-      if command -v sips >/dev/null 2>&1; then
-        width="$(sips -g pixelWidth "$file" 2>/dev/null | awk '/pixelWidth:/ { print $2 }')"
-        height="$(sips -g pixelHeight "$file" 2>/dev/null | awk '/pixelHeight:/ { print $2 }')"
+      if has_image_resizer; then
+        read -r width height <<< "$(image_dims "$file")"
 
         # Centre-crop to 16:10 aspect ratio if off by more than 2 pixels.
-        if [[ -n "$width" && -n "$height" ]]; then
+        if [[ -n "${width:-}" && -n "${height:-}" ]]; then
           if (( width * TARGET_ASPECT_H > height * TARGET_ASPECT_W )); then
             target_w=$(( (height * TARGET_ASPECT_W + TARGET_ASPECT_H / 2) / TARGET_ASPECT_H ))
             target_h="$height"
@@ -63,7 +125,7 @@ while IFS= read -r -d '' file; do
           diff_h=$(( height > target_h ? height - target_h : target_h - height ))
 
           if (( diff_w > 2 || diff_h > 2 )); then
-            sips --cropToHeightWidth "$target_h" "$target_w" -s formatOptions 95 "$file" >/dev/null
+            crop_image "$file" "$target_w" "$target_h"
             width="$target_w"
             height="$target_h"
             modified=1
@@ -71,10 +133,12 @@ while IFS= read -r -d '' file; do
 
           # Downscale to max 1440px wide (preserving 16:10 -> 1440x900).
           if (( width > MAX_WIDTH )); then
-            sips --resampleWidth "$MAX_WIDTH" -s formatOptions 95 "$file" >/dev/null
+            resize_image_width "$file" "$MAX_WIDTH"
             modified=1
           fi
         fi
+      else
+        echo "WARNING: skipping crop/resize for $file (install ImageMagick with: sudo apt install imagemagick)." >&2
       fi
 
       jpegoptim --size="$TARGET_SIZE" --strip-all --all-progressive --quiet "$file"
@@ -82,8 +146,9 @@ while IFS= read -r -d '' file; do
       after_bytes="$(file_size "$file")"
       if [[ "$modified" -eq 1 || "$after_bytes" -ne "$before_bytes" ]]; then
         git add -- "$file"
-        final_dims="$(sips -g pixelWidth -g pixelHeight "$file" 2>/dev/null | awk '/pixelWidth:/ { w=$2 } /pixelHeight:/ { h=$2 } END { printf "%sx%s", w, h }')"
-        echo "pre-commit: optimised $file (${final_dims}, $(format_kb "$before_bytes") -> $(format_kb "$after_bytes"))"
+        read -r final_w final_h <<< "$(image_dims "$file")"
+        final_dims="${final_w:+${final_w}x${final_h}}"
+        echo "pre-commit: optimised $file (${final_dims:-unknown dims}, $(format_kb "$before_bytes") -> $(format_kb "$after_bytes"))"
       fi
       ;;
     png)
