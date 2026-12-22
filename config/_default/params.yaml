@@ -30,14 +30,14 @@ color:
   primaryColor: "#2b7f07"
   secondaryColor: "#f8f9fa"
 
-#   darkmode:
-#     textColor: "#e4e6eb"
-#     secondaryTextColor: "#b0b3b8"
-#     textLinkColor: "#ffffff"
-#     backgroundColor: "#18191a"
-#     secondaryBackgroundColor: "#212529"
-#     primaryColor: "#ffffff"
-#     secondaryColor: "#212529"
+  darkmode:
+    textColor: "#e4e6eb"
+    secondaryTextColor: "#b0b3b8"
+    textLinkColor: "#6ec277"
+    backgroundColor: "#18191a"
+    secondaryBackgroundColor: "#212529"
+    primaryColor: "#5eb568"
+    secondaryColor: "#212529"
 
 # If you want to customize the menu, you can change it here
 navbar:
