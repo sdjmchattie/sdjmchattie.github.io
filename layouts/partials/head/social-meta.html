@@ -1,0 +1,27 @@
+{{/*
+    Social preview meta tags: resolve featured image from .Params.image (singular)
+    or fall back to the configured hero image, ensuring og:image, twitter:image,
+    and a single twitter:card=summary_large_image tag with absolute URLs.
+    Replaces Hugo's _internal/twitter_cards.html, which only inspects .Params.images.
+*/}}
+{{- $image := .Params.image -}}
+{{- if and (not $image) .Params.images -}}
+  {{- $image = index .Params.images 0 -}}
+{{- end -}}
+{{- if not $image -}}
+  {{- $image = site.Params.hero.image | default "/images/avatar.jpg" -}}
+{{- end -}}
+{{- $imageURL := $image | absURL -}}
+
+{{- if not (or .Params.images site.Params.images) }}
+<meta property="og:image" content="{{ $imageURL }}">
+{{- end }}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $imageURL }}">
+{{- with or .Title site.Title }}
+<meta name="twitter:title" content="{{ . }}">
+{{- end }}
+{{- with or .Description .Summary site.Params.description | plainify | htmlUnescape | strings.TrimSpace }}
+<meta name="twitter:description" content="{{ . }}">
+{{- end }}
