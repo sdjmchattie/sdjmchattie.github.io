@@ -16,12 +16,12 @@ tags:
 
 {{< tldr >}}
 Google's Agent Development Kit (ADK) introduces a hierarchical, code-first approach to building multi-agent AI applications.
-By adopting an "agents all the way down" philosophy and providing a visual Dev UI, it offers a modular alternative to graph-based frameworks.
+By adopting an "agents all the way down" philosophy and providing a visual Dev UI, it offers a modular alternative to graph-based frameworks like LangGraph.
 
-- **Hierarchical modularity:** Structure complex workflows as trees of sub-agents rather than managing flat graph state dictionaries.
-- **Code-first architecture:** Define agent behaviour and tools cleanly in standard Python classes extending `BaseAgent`.
-- **Integrated Dev UI:** Inspect conversation histories, model prompts, and tool invocations visually using the built-in debugging interface.
-- **Gemini ecosystem fit:** Built from the ground up to capitalise on Gemini's massive context windows and function calling strengths.
+- **Hierarchical modularity:** Keep each agent in a self-contained Python module and delegate dynamically to sub-agents with `AgentTool` and `LlmAgent`.
+- **Deterministic workflow agents:** Orchestrate predictable pipelines without LLM routing using `SequentialAgent`, `ParallelAgent`, and `LoopAgent`.
+- **Integrated Dev UI:** Launch `adk web` during development to inspect the agent tree, live state, artefacts, and sub-agent input/output traces.
+- **Gemini ecosystem fit:** Model-agnostic in principle, yet heavily optimised for Gemini models, Vertex AI, and one-command Cloud deployment.
 {{< /tldr >}}
 
 If you've spent any time building agentic systems lately, you're likely familiar with LangGraph.

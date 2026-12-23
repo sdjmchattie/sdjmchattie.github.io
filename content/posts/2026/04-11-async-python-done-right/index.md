@@ -13,13 +13,14 @@ tags:
 ---
 
 {{< tldr >}}
-Sprinkling `async` and `await` keywords across Python code does not automatically guarantee high performance or concurrency.
-Avoiding common asynchronous pitfalls ensures your services handle heavy I/O loads without stalling event loops or swallowing exceptions.
+Sprinkling `async` and `await` across Python code doesn't automatically deliver high performance or concurrency.
+Avoiding common `asyncio` pitfalls keeps your event loop responsive, prevents swallowed exceptions, and helps you handle heavy I/O loads cleanly.
 
-- **Never block the event loop:** Offload synchronous file I/O or heavy computation to worker threads using `asyncio.to_thread()`.
-- **Handle gather exceptions:** Always pass `return_exceptions=True` to `asyncio.gather()` to prevent a single failure from unhandled crashes.
-- **Enforce task timeouts:** Wrap external network requests in `asyncio.timeout()` context managers to prevent hanging connections.
-- **Reuse connection pools:** Maintain shared `httpx.AsyncClient` or database connection pools rather than instantiating clients per request.
+- **Use async-native libraries:** Choose `aiohttp` and `asyncio.sleep()` over blocking calls like `requests` and `time.sleep()`, and share an `aiohttp.ClientSession` across concurrent requests.
+- **Offload blocking and CPU-bound work:** Move synchronous I/O to worker threads with `asyncio.to_thread()`, and use `ProcessPoolExecutor` for heavy CPU-bound computation.
+- **Run tasks concurrently and safely:** Combine `asyncio.gather(..., return_exceptions=True)` or Python 3.11's `asyncio.TaskGroup` so failures aren't silently lost.
+- **Throttle concurrency:** Cap simultaneous operations with `asyncio.Semaphore` to avoid overwhelming APIs or exhausting connection pools.
+- **Track every coroutine and task:** Always `await` coroutines, keep references to tasks created with `asyncio.create_task()`, or attach done callbacks so exceptions aren't swallowed.
 {{< /tldr >}}
 
 Adding `async` and `await` to a Python function feels like an easy win.

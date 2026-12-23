@@ -14,13 +14,13 @@ tags:
 ---
 
 {{< tldr >}}
-Choosing between MySQL, PostgreSQL, and Microsoft SQL Server requires matching database architectural strengths to organizational constraints.
-Evaluating concurrency models, JSON capabilities, and cloud ecosystems ensures long-term database stability.
+Choosing between MySQL, PostgreSQL, and SQL Server means matching each engine's strengths to your workload, team skills, and operational reality.
+Comparing JSON support, cloud services, backup strategies, and scalability helps you pick a relational database that ages well.
 
-- **PostgreSQL versatility:** The gold standard for modern development, featuring rock-solid JSONB querying, extensibility (`pgvector`), and ACID compliance.
-- **MySQL simplicity:** Exceptional read-heavy web performance, straightforward replication, and ubiquitous web hosting compatibility.
-- **SQL Server enterprise power:** Deep Microsoft ecosystem integration, enterprise tooling, and comprehensive commercial support contracts.
-- **Architectural trade-off:** Prefer PostgreSQL for general-purpose applications unless committed to an enterprise .NET stack or dedicated MySQL tooling.
+- **PostgreSQL versatility:** Standards-compliant and strict on data correctness, with indexed `jsonb` querying, built-in full-text search, and extensions like `PostGIS`, `pg_trgm`, and `TimescaleDB`.
+- **MySQL simplicity:** Fast for read-heavy web workloads with mature replication and wide adoption across platforms like WordPress, Laravel, and Ruby on Rails.
+- **SQL Server enterprise power:** Tight Microsoft and .NET integration with built-in reporting, ETL, analytics tooling, and enterprise support and SLAs.
+- **Default choice and managed cloud:** Prefer PostgreSQL as a versatile default unless your stack leans on MySQL or Microsoft, and weigh managed offerings like RDS, Aurora, and Azure SQL to offload routine operations.
 {{< /tldr >}}
 
 If you've been building software for any length of time, you've almost certainly worked with at least one relational database.

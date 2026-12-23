@@ -14,13 +14,13 @@ tags:
 ---
 
 {{< tldr >}}
-The Model Context Protocol (MCP) standardises how AI assistants connect to external tools, databases, and local system resources.
-FastMCP makes building and deploying custom Python MCP servers straightforward with decorator-driven syntax and built-in SSE transports.
+The Model Context Protocol (MCP) standardises how AI assistants connect to external tools, internal databases, and local system utilities.
+FastMCP lets you build Python MCP servers quickly using type hints, docstrings, and decorator-driven syntax instead of hand-crafted JSON schemas.
 
-- **Standardised tool exposure:** Expose custom Python functions to LLMs through standard MCP tool declarations.
-- **FastMCP simplicity:** Decorate standard Python functions with `@mcp.tool()` for effortless parameter validation.
-- **Transport options:** Run locally via `stdio` for desktop clients or deploy via Server-Sent Events (SSE) for remote services.
-- **Context augmentation:** Use resources and prompts to stream live domain data directly into agent context windows.
+- **Auto-generated schemas:** Decorate typed Python functions with `@mcp.tool()` so FastMCP derives the JSON-RPC schema from type hints and docstrings.
+- **Resources and prompts:** Expose readable data sources via `@mcp.resource()` URI schemes and reusable prompt templates with `@mcp.prompt()`.
+- **Async context utilities:** Inject `Context` into async tools to emit logs and send real-time progress updates to connected clients.
+- **Built-in developer tooling:** Launch the interactive MCP Inspector with `fastmcp dev` or audit registered capabilities with `fastmcp inspect`.
 {{< /tldr >}}
 
 If you have spent any time building agentic systems recently, you have likely encountered the integration bottleneck.
