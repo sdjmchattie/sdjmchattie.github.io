@@ -118,15 +118,16 @@ Does "one month" mean 28, 29, 30, or 31 days?
 Does it mean 2,419,200 seconds or 2,678,400 seconds?
 You cannot answer that question without knowing the specific starting date and calendar year.
 
-In fact, a week is the largest unit of time that possesses an unambiguous, fixed duration (exactly seven days, or 604,800 seconds).
-The moment you step higher into months or years, fixed durations cease to exist.
+In fixed elapsed-time conventions, a week is the largest unit treated as having a constant length (seven 24-hour days, or 604,800 seconds).
+On a civil calendar, however, a week spanning a Daylight Saving Time transition lasts 167 hours in spring or 169 hours in autumn.
+The moment you step higher into months or years, even that fixed-duration convention breaks down.
 
 This design reality explains why Python's standard `timedelta` tops out at `weeks`, deliberately omitting `months` and `years`:
 
 ```python
 from datetime import timedelta
 
-# A week is the largest unit supported by timedelta:
+# A week is the largest fixed elapsed-time unit supported by timedelta (7 * 86,400 seconds):
 delta = timedelta(weeks=2, days=3)
 
 # Python rejects this because a month has no fixed duration:

@@ -164,8 +164,10 @@ class TokenBucketLimiter:
         now = time.monotonic()
         b = self._buckets.get(client_id)
         if b is None:
+            if cost > self.capacity:
+                return False
             self._buckets[client_id] = Bucket(self.capacity - cost, now)
-            return cost <= self.capacity
+            return True
 
         b.tokens = min(self.capacity, b.tokens + (now - b.last_refill) * self.refill_rate)
         b.last_refill = now
