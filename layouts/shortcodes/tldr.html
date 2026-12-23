@@ -8,6 +8,6 @@
     </span>
   </summary>
   <div class="tldr-content">
-    {{ .Inner | markdownify }}
+    {{ .Inner | .Page.RenderString }}
   </div>
 </details>
