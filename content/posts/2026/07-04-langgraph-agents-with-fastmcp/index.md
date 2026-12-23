@@ -148,47 +148,12 @@ It keeps your code self-contained and avoids brittle dependency version mismatch
 You'll add this mapping helper to `agent.py`.
 
 ```python
-from typing import Any
-from pydantic import Field, create_model
 from langchain_core.tools import StructuredTool
-
-JSON_TYPE_MAP: dict[str, Any] = {
-    "string": str,
-    "integer": int,
-    "number": float,
-    "boolean": bool,
-    "object": dict[str, Any],
-}
-
-def _schema_to_type(prop: dict[str, Any]) -> Any:
-    """Convert a JSON Schema property definition to a Python type."""
-    if prop.get("type") == "array":
-        item_type = _schema_to_type(prop.get("items", {}))
-        return list[item_type]
-    return JSON_TYPE_MAP.get(prop.get("type", ""), Any)
 
 def make_langchain_tool(mcp_tool, session: ClientSession) -> StructuredTool:
     """Wrap an MCP tool into a LangChain StructuredTool dynamically."""
     name = mcp_tool.name
     description = mcp_tool.description or ""
-    schema = mcp_tool.inputSchema or {}
-    properties = schema.get("properties", {})
-    required = set(schema.get("required", []))
-
-    # Build a Pydantic model so the LLM receives the full parameter schema
-    fields: dict[str, Any] = {}
-    for field_name, prop in properties.items():
-        field_type = _schema_to_type(prop)
-        field_desc = prop.get("description", "")
-        if field_name in required:
-            fields[field_name] = (field_type, Field(..., description=field_desc))
-        else:
-            fields[field_name] = (
-                field_type | None,
-                Field(default=prop.get("default"), description=field_desc),
-            )
-
-    args_schema = create_model(f"{name}_Input", **fields)
 
     # Define an async coroutine wrapper to execute the RPC call
     async def _coroutine(**kwargs):
@@ -203,16 +168,16 @@ def make_langchain_tool(mcp_tool, session: ClientSession) -> StructuredTool:
         ]
         return "\n".join(parts)
 
-    return StructuredTool.from_function(
+    return StructuredTool(
         name=name,
         description=description,
+        args_schema=mcp_tool.inputSchema,
         coroutine=_coroutine,
-        args_schema=args_schema,
     )
 ```
 
-This helper inspects each MCP tool's JSON Schema and builds a matching [Pydantic](https://docs.pydantic.dev/) `args_schema` dynamically.
-Passing that schema to `StructuredTool.from_function` ensures the LLM can see every parameter name and type when binding tools, while the coroutine safely handles empty or multi-part responses.
+This helper passes each MCP tool's JSON Schema directly to `StructuredTool` via `args_schema`.
+That ensures the LLM sees every parameter name, type, and constraint when binding tools without duplicating schema translation in Python, while the coroutine safely handles empty or multi-part responses.
 
 ## Part 4: Designing the Custom LangGraph State Machine
 
@@ -360,11 +325,10 @@ This consolidates all the import statements and modules into a single, runnable 
 ```python
 import asyncio
 import operator
-from typing import Annotated, Any, Sequence, TypedDict
+from typing import Annotated, Sequence, TypedDict
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-from pydantic import Field, create_model
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import StructuredTool
@@ -377,43 +341,10 @@ server_params = StdioServerParameters(
     env=None
 )
 
-JSON_TYPE_MAP: dict[str, Any] = {
-    "string": str,
-    "integer": int,
-    "number": float,
-    "boolean": bool,
-    "object": dict[str, Any],
-}
-
-def _schema_to_type(prop: dict[str, Any]) -> Any:
-    """Convert a JSON Schema property definition to a Python type."""
-    if prop.get("type") == "array":
-        item_type = _schema_to_type(prop.get("items", {}))
-        return list[item_type]
-    return JSON_TYPE_MAP.get(prop.get("type", ""), Any)
-
 def make_langchain_tool(mcp_tool, session: ClientSession) -> StructuredTool:
     """Wrap an MCP tool into a LangChain StructuredTool dynamically."""
     name = mcp_tool.name
     description = mcp_tool.description or ""
-    schema = mcp_tool.inputSchema or {}
-    properties = schema.get("properties", {})
-    required = set(schema.get("required", []))
-
-    # Build a Pydantic model so the LLM receives the full parameter schema
-    fields: dict[str, Any] = {}
-    for field_name, prop in properties.items():
-        field_type = _schema_to_type(prop)
-        field_desc = prop.get("description", "")
-        if field_name in required:
-            fields[field_name] = (field_type, Field(..., description=field_desc))
-        else:
-            fields[field_name] = (
-                field_type | None,
-                Field(default=prop.get("default"), description=field_desc),
-            )
-
-    args_schema = create_model(f"{name}_Input", **fields)
 
     # Define an async coroutine wrapper to execute the RPC call
     async def _coroutine(**kwargs):
@@ -428,11 +359,11 @@ def make_langchain_tool(mcp_tool, session: ClientSession) -> StructuredTool:
         ]
         return "\n".join(parts)
 
-    return StructuredTool.from_function(
+    return StructuredTool(
         name=name,
         description=description,
+        args_schema=mcp_tool.inputSchema,
         coroutine=_coroutine,
-        args_schema=args_schema,
     )
 
 # Define our agent state structure
