@@ -1,7 +1,7 @@
 <a href="{{ .Destination | safeURL }}">
   <img src="{{ .Destination | safeURL }}"
     {{- with .PlainText }} alt="{{ . }}"{{ end -}}
-    {{- with .Title }} title="{{ . }}"{{ end -}}
+    {{- with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async"
   >
 </a>
 {{- /* chomp trailing newline */ -}}
