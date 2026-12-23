@@ -41,6 +41,8 @@ preserveTaxonomyNames: true
 services:
   googleAnalytics:
     id: G-34WM07R68F
+  rss:
+    limit: 20
 taxonomies:
   tag: tags
 theme: hugo-profile
