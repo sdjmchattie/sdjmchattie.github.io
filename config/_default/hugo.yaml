@@ -1,6 +1,7 @@
 baseURL: https://stuart.mchattie.net/
 locale: en-gb
 enableGitInfo: true
+enableRobotsTXT: true
 markup:
   highlight:
     guessSyntax: true

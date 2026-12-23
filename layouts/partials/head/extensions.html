@@ -1,6 +1,7 @@
 {{/*
-    Custom head extensions: Fediverse verification, TLDR stylesheet, and optional KaTeX math rendering.
+    Custom head extensions: canonical link, Fediverse verification, TLDR stylesheet, and optional KaTeX math rendering.
 */}}
+<link rel="canonical" href="{{ .Permalink }}">
 <meta name="fediverse:creator" content="@sdjmchattie@hachyderm.io" />
 <link rel="me" href="https://hachyderm.io/@sdjmchattie" />
 <link rel="stylesheet" href="{{ .Site.Params.staticPath }}/css/tldr.css" media="all">
