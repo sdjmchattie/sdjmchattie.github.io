@@ -6,7 +6,7 @@ description: |-
   In this guide, I share five fundamental software engineering habits that data scientists can adopt to make their code more modular, testable, and reproducible.
   Learn how to build systems that others can run, extend, and deploy with confidence.
 slug: from-data-scientist-to-software-engineer
-image: /images/posts/2026/06-27-from-data-scientist-to-software-engineer.png
+image: /images/posts/2026/06-27-from-data-scientist-to-software-engineer.jpg
 tags:
   - Python
   - Developer Tools
