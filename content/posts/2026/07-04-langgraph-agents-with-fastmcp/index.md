@@ -105,6 +105,9 @@ def sum_values(values: list[int]) -> int:
         values: A list of sizes in bytes.
     """
     return sum(values)
+
+if __name__ == "__main__":
+    mcp.run()
 ```
 
 In this setup, you use the `@mcp.resource` decorator to expose a config endpoint.
@@ -150,24 +153,31 @@ from langchain_core.tools import StructuredTool
 def make_langchain_tool(mcp_tool, session: ClientSession) -> StructuredTool:
     """Wrap an MCP tool into a LangChain StructuredTool dynamically."""
     name = mcp_tool.name
-    description = mcp_tool.description
-    
+    description = mcp_tool.description or ""
+
     # Define an async coroutine wrapper to execute the RPC call
     async def _coroutine(**kwargs):
         response = await session.call_tool(name, arguments=kwargs)
         if response.isError:
             raise ValueError(f"Tool execution failed: {response.content}")
-        return response.content[0].text
-        
-    return StructuredTool.from_function(
+        if not response.content:
+            return ""
+        parts = [
+            getattr(item, "text", str(item))
+            for item in response.content
+        ]
+        return "\n".join(parts)
+
+    return StructuredTool(
         name=name,
         description=description,
-        coroutine=_coroutine
+        args_schema=mcp_tool.inputSchema,
+        coroutine=_coroutine,
     )
 ```
 
-This helper reads the registered MCP tool details.
-It then creates a standard `StructuredTool` that forwards arguments back to your background server session whenever the agent triggers it.
+This helper passes each MCP tool's JSON Schema directly to `StructuredTool` via `args_schema`.
+That ensures the LLM sees every parameter name, type, and constraint when binding tools without duplicating schema translation in Python, while the coroutine safely handles empty or multi-part responses.
 
 ## Part 4: Designing the Custom LangGraph State Machine
 
@@ -180,7 +190,7 @@ Add the following LangGraph orchestration code to `agent.py`.
 from typing import TypedDict, Annotated, Sequence
 import operator
 from langchain_openai import ChatOpenAI
-from langchain_core.messages import BaseMessage, HumanMessage, ToolMessage
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage, ToolMessage
 from langgraph.graph import StateGraph, START, END
 
 # Define our agent state structure
@@ -280,7 +290,7 @@ async def run_agent():
             
             inputs = {
                 "messages": [
-                    HumanMessage(content=sys_message),
+                    SystemMessage(content=sys_message),
                     HumanMessage(content="Calculate the total size of the folders.")
                 ]
             }
@@ -315,12 +325,12 @@ This consolidates all the import statements and modules into a single, runnable 
 ```python
 import asyncio
 import operator
-from typing import TypedDict, Annotated, Sequence
+from typing import Annotated, Sequence, TypedDict
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from langchain_openai import ChatOpenAI
-from langchain_core.messages import BaseMessage, HumanMessage, ToolMessage
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import StructuredTool
 from langgraph.graph import StateGraph, START, END
 
@@ -334,19 +344,26 @@ server_params = StdioServerParameters(
 def make_langchain_tool(mcp_tool, session: ClientSession) -> StructuredTool:
     """Wrap an MCP tool into a LangChain StructuredTool dynamically."""
     name = mcp_tool.name
-    description = mcp_tool.description
-    
+    description = mcp_tool.description or ""
+
     # Define an async coroutine wrapper to execute the RPC call
     async def _coroutine(**kwargs):
         response = await session.call_tool(name, arguments=kwargs)
         if response.isError:
             raise ValueError(f"Tool execution failed: {response.content}")
-        return response.content[0].text
-        
-    return StructuredTool.from_function(
+        if not response.content:
+            return ""
+        parts = [
+            getattr(item, "text", str(item))
+            for item in response.content
+        ]
+        return "\n".join(parts)
+
+    return StructuredTool(
         name=name,
         description=description,
-        coroutine=_coroutine
+        args_schema=mcp_tool.inputSchema,
+        coroutine=_coroutine,
     )
 
 # Define our agent state structure
@@ -435,7 +452,7 @@ async def run_agent():
             
             inputs = {
                 "messages": [
-                    HumanMessage(content=sys_message),
+                    SystemMessage(content=sys_message),
                     HumanMessage(content="Calculate the total size of the folders.")
                 ]
             }

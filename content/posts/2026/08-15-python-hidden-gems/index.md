@@ -75,7 +75,7 @@ api_response = {
 
 assert api_response == {
     "id": IsInt & IsPositive,
-    "created_at": IsDatetime,
+    "created_at": IsDatetime(iso_string=True),
     "status": "active"
 }
 ```

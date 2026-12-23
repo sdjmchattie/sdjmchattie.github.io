@@ -17,7 +17,7 @@ Numbers are not culturally universal: punctuation marks, digit grouping, and num
 Protecting your applications requires treating input parsing as a localised boundary concern while keeping internal representations strictly invariant.
 
 - **Check locale conventions:** Never assume dots represent decimals or commas group thousands; regional formats like German dots or Swiss apostrophes will break naive parsers.
-- **Normalise non-Latin numerals:** Sanitise Unicode inputs and typography symbols (such as full-width digits and true minus signs) using [NFKC normalisation](https://en.wikipedia.org/wiki/Unicode_equivalence#Normalization).
+- **Normalise Unicode numerals:** Convert full-width compatibility digits using [NFKC normalisation](https://en.wikipedia.org/wiki/Unicode_equivalence#Normalization), and explicitly map non-Latin numeral scripts and Unicode minus signs (`−`, `U+2212`) before parsing.
 - **Expect semicolon CSVs:** Continental European spreadsheet tools export semicolons as delimiters to avoid clashing with decimal commas; use sniffing parsers like `csv.Sniffer`.
 - **Format on blur, unformat on focus:** Keep input fields unformatted and easy to edit while focused on touch devices, applying pretty localised formatting only on blur.
 - **Isolate your core:** Confine locale-aware parsing and formatting to the user-facing edge (using libraries like [Babel](https://babel.pocoo.org/) or [Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)), keeping domain models and database records purely invariant.
@@ -117,7 +117,8 @@ print(bool(re.match(r"^[0-9]+$", arabic_digits)))
 ```
 
 While Python's built-in `int()` and `float()` parse Unicode digits natively, downstream SQL drivers and foreign function interfaces often reject them.
-To prevent mysterious validation failures, always normalise incoming text using [`unicodedata.normalize('NFKC', text)`](https://docs.python.org/3/library/unicodedata.html#unicodedata.normalize) before processing.
+Using [`unicodedata.normalize('NFKC', text)`](https://docs.python.org/3/library/unicodedata.html#unicodedata.normalize) converts full-width compatibility digits (such as `１２３４`) into standard ASCII digits.
+However, `NFKC` leaves non-Latin numeral scripts (such as Arabic-Indic `١٢٣٤٥` or Devanagari `१२३४५`) and the Unicode minus sign (`−`, `U+2212`) unchanged, so you must map non-Latin digits explicitly (using [`unicodedata.digit`](https://docs.python.org/3/library/unicodedata.html#unicodedata.digit) or `str.translate`) and replace `U+2212` with an ASCII hyphen-minus using `str.replace` or `str.translate`.
 
 ### Minus signs and negative representations
 
@@ -239,7 +240,7 @@ def safe_parse_user_number(raw_input: str, user_locale: str) -> Decimal:
     """Parses a user-entered number using their specific locale conventions."""
     try:
         # Babel handles locale-specific decimal marks, grouping, and non-breaking spaces
-        return parse_decimal(raw_input.strip(), locale=user_locale)
+        return parse_decimal(raw_input.strip(), locale=user_locale, strict=True)
     except NumberFormatError as exc:
         # Never guess when user intent is ambiguous; prompt for clean entry instead
         raise ValueError(f"Invalid number format for locale {user_locale}") from exc
@@ -257,7 +258,7 @@ print(safe_parse_user_number("1\u202f234,50", "fr_FR"))
 # Output: 1234.50
 ```
 
-By leveraging `parse_decimal`, you let the library verify that the grouping separators and decimal marks match the user's cultural expectations.
+By leveraging `parse_decimal` with `strict=True`, you let the library verify that the grouping separators and decimal marks match the user's cultural expectations.
 If a German user inadvertently pastes an ambiguous English-formatted number into a German-configured form, `Babel` raises a `NumberFormatError`.
 This allows your UI to highlight the field and ask the user for confirmation, rather than silently corrupting the value.
 
