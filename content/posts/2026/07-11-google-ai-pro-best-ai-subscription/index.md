@@ -11,10 +11,10 @@ tags:
 ---
 
 {{< tldr >}}
-Google AI Pro offers exceptional value for software engineers and power users by bundling massive context windows with Gemini Advanced and ecosystem integration.
+Google AI Pro offers exceptional value for software engineers and power users by bundling massive context windows with frontier Gemini models and ecosystem integration.
 Its combination of generous token limits, Workspace integration, and cloud storage outclasses competing standalone subscriptions.
 
-- **Massive context advantage:** Analyse entire codebases and extensive documentation using Gemini's two-million-token window.
+- **Massive context advantage:** Analyse entire codebases and extensive documentation with 1 million tokens in the consumer app, scaling to 2 million tokens in Google AI Studio.
 - **Bundled value:** Includes 2 TB of Google Drive storage alongside top-tier AI features under a single monthly plan.
 - **Workspace synergy:** Access context-aware drafting and synthesis across Gmail, Docs, and Drive seamlessly.
 - **Coding performance:** Leverages flagship reasoning models for complex refactoring and multi-file debugging.
@@ -33,7 +33,7 @@ I'll break down the major players and explain why I believe Google AI Pro (forme
 
 Before diving into the intricate differences, it's worth acknowledging where these tools overlap.
 Whether you choose Google AI Pro, ChatGPT Plus, or Claude Pro, your $20 gets you into the same tier of cutting-edge performance.
-They all offer access to highly capable frontier models—specifically the Gemini 3.1 series, OpenAI's GPT-5.5, and Anthropic's recently launched Claude Opus 4.8.
+They all offer access to highly capable frontier models, specifically the Gemini 3.1 series, OpenAI's GPT-5.5, and Anthropic's recently launched Claude Opus 4.8.
 At this level, you can expect robust logical reasoning, excellent coding proficiency, and highly coherent writing capabilities across the board.
 
 You might also be wondering about Anthropic's new Fable 5 model, which has recently made headlines for its astonishing capabilities.
@@ -54,7 +54,7 @@ This is where Google's offering pulls significantly ahead of the pack, transform
 
 With a Google AI Pro subscription, you aren't just paying for a window to type prompts into.
 You're unlocking integrated features across tools you likely already use every single day.
-The subscription bundles a massive 5TB of Google Drive storage, which alone would cost a significant portion of that $20 monthly fee if purchased separately.
+The subscription bundles a massive 2 TB of Google Drive storage, which alone would cost a significant portion of that $20 monthly fee if purchased separately.
 
 It seamlessly integrates into Gmail and Google Docs, allowing you to draft, summarise, and refine content without ever context switching into a different tab.
 You also get premium, unrestricted access to NotebookLM.
@@ -70,7 +70,7 @@ There is a slight catch to this arrangement, however.
 While your data is private, the premium usage allowance is shared across the entire group.
 If one member of your family exhausts the allocation, everyone in the group must wait until the next refresh window to access premium features again.
 
-Even with that limitation, the financial math remains incredibly compelling.
+Even with that limitation, the financial maths remains incredibly compelling.
 A household of four would pay $80 a month with ChatGPT Plus, but only $20 a month with Google AI Pro.
 If you can manage the shared allowance, it represents a massive saving that Anthropic and OpenAI simply do not offer.
 
@@ -128,7 +128,7 @@ Services that bundle API access to multiple providers can help combat subscripti
 
 The AI landscape changes rapidly, but the fierce competition is ultimately a huge win for consumers.
 For $20 a month, Google AI Pro elevates itself from a standalone tool into a foundational piece of your digital infrastructure.
-Between the incredible family sharing economics, the massive Drive storage, and the deep integrations into tools we already use, it's incredibly hard to justify paying the same amount for an isolated chat interface.
+Between the incredible family sharing economics, the massive Drive storage, and the deep integrations into tools you already use, it's incredibly hard to justify paying the same amount for an isolated chat interface.
 
 If you're on the fence, keep an eye out for Google's frequent free trial offers to thoroughly test the ecosystem for yourself.
 
