@@ -5,7 +5,7 @@ description: |-
   Explore the hidden traps of parsing and formatting numbers across locales.
   Discover why commas and periods cause silent data corruption, how irregular digit grouping breaks assumptions, and how to build resilient UX patterns for tabular data and touch interfaces.
 slug: parsing-and-formatting-numbers
-image: /images/posts/2026/10-10-parsing-and-formatting-numbers.png
+image: /images/posts/2026/10-10-parsing-and-formatting-numbers.jpg
 tags:
   - Software Pitfalls
   - Python

@@ -5,7 +5,7 @@ description: |-
   Running massive language models locally promises privacy and offline access, but hardware constraints quickly become apparent.
   I test the 31B and 26B Gemma 4 models on a 32GB MacBook Air and explore why big isn't always better for local coding tasks.
 slug: local-llms-ollama-gemma4
-image: /images/posts/2026/07-25-local-llms-ollama-gemma4.png
+image: /images/posts/2026/07-25-local-llms-ollama-gemma4.jpg
 tags:
   - Generative AI
 ---

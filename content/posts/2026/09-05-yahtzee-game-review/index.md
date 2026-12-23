@@ -5,7 +5,7 @@ description: |-
   Yahtzee is a timeless push-your-luck dice game that blends probability, risk assessment, and tactical decision making.
   This review explores the core rules, breaks down every scorecard combination with visual dice examples, and unpacks the strategy behind hitting the crucial upper section bonus.
 slug: yahtzee-game-review
-image: /images/posts/2026/09-05-yahtzee-game-review.png
+image: /images/posts/2026/09-05-yahtzee-game-review.jpg
 tags:
   - Board Games
 ---

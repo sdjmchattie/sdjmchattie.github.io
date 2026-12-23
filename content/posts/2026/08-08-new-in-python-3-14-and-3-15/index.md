@@ -5,7 +5,7 @@ description: |-
   Explore the biggest features introduced in Python 3.14 and get a sneak peek at what is coming in Python 3.15.
   From the removal of the Global Interpreter Lock (GIL) to explicit lazy imports, here is what you need to know.
 slug: "new-in-python-3-14-and-3-15"
-image: "/images/posts/2026/08-08-new-in-python-3-14-and-3-15.png"
+image: "/images/posts/2026/08-08-new-in-python-3-14-and-3-15.jpg"
 tags:
   - "Python"
 ---

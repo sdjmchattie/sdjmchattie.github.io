@@ -6,7 +6,7 @@ description: |-
   In this guide, I explore the advantages of GraphQL over traditional REST APIs, specifically comparing it to FastAPI approaches.
   You'll learn how to implement a type-safe GraphQL endpoint in Python using the Strawberry library.
 slug: graphql-python-strawberry
-image: /images/posts/2026/07-18-graphql-python-strawberry.png
+image: /images/posts/2026/07-18-graphql-python-strawberry.jpg
 tags:
   - Python
   - APIs
