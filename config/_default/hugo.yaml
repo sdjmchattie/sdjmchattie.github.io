@@ -32,7 +32,6 @@ outputs:
     - "JSON"
   page:
     - "HTML"
-    - "RSS"
 pagination:
   pagerSize: 12
 permalinks:
