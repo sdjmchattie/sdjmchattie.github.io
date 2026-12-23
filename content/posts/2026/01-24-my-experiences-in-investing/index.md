@@ -7,6 +7,8 @@ description: |-
 slug: my-experiences-in-investing
 image: /images/posts/2026/01-24-my-experiences-in-investing.jpg
 tags:
+  - Personal
+  - Investing
 ---
 
 {{< tldr >}}
