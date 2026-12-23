@@ -24,9 +24,11 @@ function sanitizeHref(permalink) {
   return null;
 }
 
+const SEARCH_INPUT_SELECTOR = "input#search, input#search-mobile";
+
 async function searchOnChange(evt) {
   let searchQuery = evt.target.value;
-  var inputEle = document.querySelectorAll("input#search");
+  var inputEle = document.querySelectorAll(SEARCH_INPUT_SELECTOR);
   inputEle.forEach((element) => {
     element.value = searchQuery;
   });
@@ -91,40 +93,54 @@ async function searchOnChange(evt) {
 }
 
 function alignSearchContent() {
-  const searchButtonEle = document.querySelectorAll("#search");
-  // check if search value is not empty
-  for (let i = 0; i < searchButtonEle.length; i++) {
-    if (searchButtonEle[i].value !== "") {
-      let searchButtonPosition;
-      if (window.innerWidth > 768) {
-        searchButtonPosition = searchButtonEle[0].getBoundingClientRect();
-        document.getElementById("search-content").style.width = "500px";
-      } else {
-        var navbarCollapse = document.querySelector("#navbarContent");
-        navbarCollapse.classList.add("show");
-        searchButtonPosition = searchButtonEle[1].getBoundingClientRect();
-        document.getElementById("search-content").style.width = "300px";
-      }
-
-      document.getElementById("search-content").style.top =
-        searchButtonPosition.top + 50 + "px";
-      document.getElementById("search-content").style.left =
-        searchButtonPosition.left + "px";
-    }
+  const searchButtonEle = document.querySelectorAll(SEARCH_INPUT_SELECTOR);
+  const contentEl = document.getElementById("search-content");
+  if (!contentEl) {
+    return;
   }
+  const hasValue = Array.from(searchButtonEle).some(
+    (element) => element.value !== ""
+  );
+  if (!hasValue) {
+    return;
+  }
+
+  const isDesktop = window.innerWidth >= 768;
+  const activeInput = isDesktop
+    ? document.getElementById("search")
+    : document.getElementById("search-mobile");
+  if (!activeInput) {
+    return;
+  }
+
+  if (isDesktop) {
+    contentEl.style.width = "500px";
+  } else {
+    const navbarCollapse = document.querySelector("#navbarContent");
+    if (navbarCollapse) {
+      navbarCollapse.classList.add("show");
+    }
+    contentEl.style.width = "300px";
+  }
+
+  const searchButtonPosition = activeInput.getBoundingClientRect();
+  contentEl.style.top = searchButtonPosition.top + 50 + "px";
+  contentEl.style.left = searchButtonPosition.left + "px";
 }
 
 function resetSearch(e) {
+  const isSearchInput =
+    e.target &&
+    (e.target.id === "search" || e.target.id === "search-mobile");
   if (
     e.keyCode === 27 ||
-    (e.target.id !== "search" &&
-      e.target.closest("section#search-content") === null)
+    (!isSearchInput && e.target.closest("section#search-content") === null)
   ) {
     const resultsEl = document.getElementById("search-results");
     if (resultsEl.hasChildNodes()) {
       document.getElementById("search-content").style.display = "none";
       resultsEl.replaceChildren();
-      var inputEle = document.querySelectorAll("input#search");
+      var inputEle = document.querySelectorAll(SEARCH_INPUT_SELECTOR);
       inputEle.forEach((element) => {
         element.value = "";
         element.blur();
@@ -143,7 +159,15 @@ document.onkeyup = function (event) {
     // ctrl + k
     case 75:
       if (event.ctrlKey) {
-        document.getElementById("search").focus();
+        if (window.innerWidth >= 768) {
+          document.getElementById("search")?.focus();
+        } else {
+          const navbarCollapse = document.querySelector("#navbarContent");
+          if (navbarCollapse) {
+            navbarCollapse.classList.add("show");
+          }
+          document.getElementById("search-mobile")?.focus();
+        }
       }
       break;
   }
