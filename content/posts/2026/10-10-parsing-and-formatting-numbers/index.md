@@ -118,7 +118,7 @@ print(bool(re.match(r"^[0-9]+$", arabic_digits)))
 
 While Python's built-in `int()` and `float()` parse Unicode digits natively, downstream SQL drivers and foreign function interfaces often reject them.
 Using [`unicodedata.normalize('NFKC', text)`](https://docs.python.org/3/library/unicodedata.html#unicodedata.normalize) converts full-width compatibility digits (such as `１２３４`) into standard ASCII digits.
-However, `NFKC` leaves non-Latin numeral scripts (such as Arabic-Indic `١٢٣٤٥` or Devanagari `१२३४५`) and the Unicode minus sign (`−`, `U+2212`) unchanged, so you must map those explicitly using `str.translate` or [`unicodedata.digit`](https://docs.python.org/3/library/unicodedata.html#unicodedata.digit).
+However, `NFKC` leaves non-Latin numeral scripts (such as Arabic-Indic `١٢٣٤٥` or Devanagari `१२३४५`) and the Unicode minus sign (`−`, `U+2212`) unchanged, so you must map non-Latin digits explicitly (using [`unicodedata.digit`](https://docs.python.org/3/library/unicodedata.html#unicodedata.digit) or `str.translate`) and replace `U+2212` with an ASCII hyphen-minus using `str.replace` or `str.translate`.
 
 ### Minus signs and negative representations
 
