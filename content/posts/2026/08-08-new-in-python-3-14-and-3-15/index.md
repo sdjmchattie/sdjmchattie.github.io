@@ -80,7 +80,7 @@ This is particularly beneficial for large CLI tools or applications with heavy d
 
 ```python
 # The module 'heavy_data_processor' is not loaded into memory until it is used
-import lazy heavy_data_processor
+lazy import heavy_data_processor
 
 def process_data(data):
     # The import executes right here, just in time
