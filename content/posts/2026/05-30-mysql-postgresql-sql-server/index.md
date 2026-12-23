@@ -142,7 +142,8 @@ SQL Server Reporting Services (SSRS), SQL Server Integration Services (SSIS), an
 If your organisation needs reporting, ETL, and analytics tightly integrated with the database, SQL Server offers that in a single product.
 
 The tooling is polished.
-SQL Server Management Studio (SSMS) and Azure Data Studio are mature, full-featured tools.
+[SQL Server Management Studio (SSMS)](https://learn.microsoft.com/sql/ssms/sql-server-management-studio-ssms) and [Visual Studio Code with the MSSQL extension](https://learn.microsoft.com/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code) are mature, full-featured tools.
+Note that Microsoft retired Azure Data Studio on 28 February 2026, consolidating lightweight cross-platform development into VS Code.
 The profiler, query analyser, and execution plan visualiser are all strong.
 
 For .NET applications, the integration is seamless.
@@ -201,13 +202,11 @@ MySQL also offers full-text indexes on text columns, which work well for basic s
 
 ### SQL Server's JSON and XML support
 
-SQL Server takes a different approach.
-There's no dedicated JSON column type.
-Instead, you store JSON as `NVARCHAR` strings and use built-in functions like `JSON_VALUE`, `JSON_QUERY`, and `OPENJSON` to parse and query it.
+Historically, SQL Server had no dedicated JSON column type, so you stored JSON as `NVARCHAR` strings and used built-in functions like `JSON_VALUE`, `JSON_QUERY`, and `OPENJSON` to parse and query it.
+SQL Server 2025 (and Azure SQL Database) closed that gap by introducing a native binary [`json` data type](https://learn.microsoft.com/sql/t-sql/data-types/json-data-type) with built-in validation on insert and dedicated JSON indexes.
 
-This works, and recent versions have added JSON path support and better performance.
-But it feels more bolted-on than PostgreSQL's native approach.
-You're always aware that the database is treating your JSON as a string that it happens to know how to parse.
+If you're running an older release, JSON still feels more bolted-on than PostgreSQL's native approach, because the database treats it as a string it happens to know how to parse.
+On SQL Server 2025 and Azure SQL Database, however, native JSON storage brings the platform much closer to PostgreSQL and MySQL.
 
 SQL Server also has strong XML support with a dedicated `XML` data type, XQuery, and XML indexes.
 If you're in an enterprise environment where XML is still common, that's genuinely useful.
@@ -216,7 +215,7 @@ If you're in an enterprise environment where XML is still common, that's genuine
 
 If flexible data handling is important to your architecture, PostgreSQL gives you the most options.
 MySQL covers the basics well.
-SQL Server works but feels less native.
+SQL Server has closed the gap with its native `json` type in SQL Server 2025 and Azure SQL Database, though older versions still rely on `NVARCHAR` strings.
 None of them replace a purpose-built document database for heavily document-centric workloads, but all three can save you from adding another database to your stack for the common cases.
 
 If you're interested in how vector data fits into the picture, I wrote about that in [Vector Databases: What They Are and How To Use Them]({{< ref "04-18-vector-databases" >}}).

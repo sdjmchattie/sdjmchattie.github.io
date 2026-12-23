@@ -176,32 +176,40 @@ await send_notification(order_id)
 Or, if you want it to run concurrently without blocking the current function, schedule it as a task:
 
 ```python
-asyncio.create_task(send_notification(order_id))
+background_tasks: set[asyncio.Task] = set()
+
+task = asyncio.create_task(send_notification(order_id))
+background_tasks.add(task)
+task.add_done_callback(background_tasks.discard)
 ```
 
-Be aware of the exception-handling implications of `create_task()`, which are covered in Tip 7.
+Keep a strong reference to any background task you create.
+The event loop only holds weak references to scheduled tasks, so calling `asyncio.create_task()` without storing the returned task object allows Python's garbage collector to destroy it mid-flight before it finishes.
+Be aware of the exception-handling implications of [`asyncio.create_task()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task), which are covered in Tip 7.
 
 ## Tip 4: Run Tasks Concurrently with `asyncio.gather()`
 
-Awaiting coroutines one after another is still sequential:
+Using the async `fetch(session, url)` helper from Tip 1, awaiting coroutines one after another is still sequential:
 
 ```python
 async def main():
-    result_a = await fetch("https://example.com/a")  # Waits here
-    result_b = await fetch("https://example.com/b")  # Then waits here
+    async with aiohttp.ClientSession() as session:
+        result_a = await fetch(session, "https://example.com/a")  # Waits here
+        result_b = await fetch(session, "https://example.com/b")  # Then waits here
 ```
 
 If each fetch takes one second, `main()` takes two seconds total.
-Async adds no benefit. This is behaviorally identical to synchronous code.
+Async adds no benefit. This is behaviourally identical to synchronous code.
 
 `asyncio.gather()` runs multiple coroutines concurrently:
 
 ```python
 async def main():
-    result_a, result_b = await asyncio.gather(
-        fetch("https://example.com/a"),
-        fetch("https://example.com/b"),
-    )
+    async with aiohttp.ClientSession() as session:
+        result_a, result_b = await asyncio.gather(
+            fetch(session, "https://example.com/a"),
+            fetch(session, "https://example.com/b"),
+        )
 ```
 
 Now both fetches are in flight simultaneously.
@@ -212,17 +220,19 @@ The other coroutines continue running, but their results and any exceptions they
 To handle errors gracefully, pass `return_exceptions=True`:
 
 ```python
-results = await asyncio.gather(
-    fetch("https://example.com/a"),
-    fetch("https://example.com/b"),
-    return_exceptions=True,
-)
+async def main():
+    async with aiohttp.ClientSession() as session:
+        results = await asyncio.gather(
+            fetch(session, "https://example.com/a"),
+            fetch(session, "https://example.com/b"),
+            return_exceptions=True,
+        )
 
-for result in results:
-    if isinstance(result, Exception):
-        print(f"Request failed: {result}")
-    else:
-        print(f"Got {len(result)} bytes")
+    for result in results:
+        if isinstance(result, Exception):
+            print(f"Request failed: {result}")
+        else:
+            print(f"Got {len(result)} bytes")
 ```
 
 With this approach every result or exception is captured, and you can decide how to handle each one.
@@ -234,9 +244,10 @@ It uses a context manager to group tasks and provides cleaner error semantics.
 
 ```python
 async def main():
-    async with asyncio.TaskGroup() as tg:
-        task_a = tg.create_task(fetch("https://example.com/a"))
-        task_b = tg.create_task(fetch("https://example.com/b"))
+    async with aiohttp.ClientSession() as session:
+        async with asyncio.TaskGroup() as tg:
+            task_a = tg.create_task(fetch(session, "https://example.com/a"))
+            task_b = tg.create_task(fetch(session, "https://example.com/b"))
 
     # Results available after the block
     print(task_a.result())
@@ -310,18 +321,27 @@ async def main():
         print(f"Caught: {e}")
 ```
 
-If you're firing off background tasks and don't want to await them inline, add a done callback:
+If you're firing off background tasks and don't want to await them inline, keep a strong reference (as shown in Tip 3) and add a done callback:
 
 ```python
 def handle_result(task: asyncio.Task) -> None:
-    if task.exception():
-        print(f"Background task failed: {task.exception()}")
+    if task.cancelled():
+        print("Background task was cancelled")
+        return
+    exc = task.exception()
+    if exc is not None:
+        print(f"Background task failed: {exc}")
 
+background_tasks: set[asyncio.Task] = set()
 task = asyncio.create_task(risky_operation())
+background_tasks.add(task)
+task.add_done_callback(background_tasks.discard)
 task.add_done_callback(handle_result)
 ```
 
-The callback runs when the task completes or raises, giving you a place to log or recover.
+Always check `task.cancelled()` before calling `task.exception()`.
+If the task was cancelled, `task.exception()` raises `asyncio.CancelledError` rather than returning an exception object.
+The callback runs when the task completes, fails, or is cancelled, giving you a place to log or recover.
 With Python 3.11+, `TaskGroup` is often cleaner than managing this manually, as it raises exceptions automatically when the group exits.
 
 ## When Async Isn't the Answer

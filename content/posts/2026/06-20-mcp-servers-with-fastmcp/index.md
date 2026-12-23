@@ -163,10 +163,10 @@ One of the best parts of the FastMCP developer experience is its built-in toolin
 You do not need to set up a complex LLM client just to test your server.
 FastMCP comes with a CLI that launches the interactive **MCP Inspector** web interface.
 
-To start your server in development mode:
+To start your server in development mode with FastMCP 3.0+:
 
 ```bash
-fastmcp dev server.py
+fastmcp dev inspector server.py
 ```
 
 This will run your server and automatically open a web browser pointing to `http://127.0.0.1:6274`.

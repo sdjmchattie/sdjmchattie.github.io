@@ -39,7 +39,8 @@ You define your data structures using standard Python types, and FastAPI handles
 You also need to think about asynchronous execution.
 FastAPI is built on ASGI (Asynchronous Server Gateway Interface), which means it can handle high concurrency gracefully.
 If your API makes database calls or talks to other services, you should be using `async def` for your endpoints.
-If you're doing heavy CPU-bound work, a standard `def` is better because FastAPI will automatically run it in a separate thread pool.
+If an endpoint performs blocking I/O (such as calling a synchronous database driver or reading files from disk), a standard `def` is better because FastAPI automatically runs it in a separate thread pool so it doesn't stall the event loop.
+For pure-Python CPU-bound work, Python's [Global Interpreter Lock (GIL)](https://docs.python.org/3/glossary.html#term-global-interpreter-lock) prevents threads from running Python bytecode in parallel, so you should offload heavy computation to a process pool or a background worker queue instead.
 
 ## Setting Up Your First Endpoints
 
@@ -101,6 +102,7 @@ Let's implement a simpler approach using API keys passed via headers.
 We can use FastAPI's dependency injection system to enforce this security check on specific endpoints.
 
 ```python
+import secrets
 from fastapi import Security, Depends
 from fastapi.security import APIKeyHeader
 
@@ -109,7 +111,7 @@ api_key_header = APIKeyHeader(name="X-API-Key")
 
 async def verify_api_key(api_key: str = Security(api_key_header)):
     """Dependency to verify the API key."""
-    if api_key != API_KEY:
+    if not secrets.compare_digest(api_key, API_KEY):
         raise HTTPException(status_code=403, detail="Could not validate credentials")
     return api_key
 
@@ -124,9 +126,10 @@ async def delete_book(book_id: int, key: str = Depends(verify_api_key)):
     raise HTTPException(status_code=404, detail="Book not found")
 ```
 
-By adding `Depends(verify_api_key)` to our `delete_book` endpoint, we've secured it.
-FastAPI will automatically extract the `X-API-Key` header from the request and pass it to our verification function.
-If the key is missing or incorrect, it returns a 403 Forbidden error before our endpoint code even runs.
+By adding `Depends(verify_api_key)` to your `delete_book` endpoint, you've secured it.
+FastAPI automatically extracts the `X-API-Key` header from the request and passes it to your verification function.
+Using [`secrets.compare_digest()`](https://docs.python.org/3/library/secrets.html#secrets.compare_digest) performs a constant-time comparison instead of `!=`, helping protect against timing attacks that could leak characters of the key.
+If the key is missing or incorrect, the API returns a 403 Forbidden error before the endpoint code even runs.
 
 ## Running the API Locally
 
