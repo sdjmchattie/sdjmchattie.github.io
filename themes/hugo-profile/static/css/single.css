@@ -31,30 +31,28 @@
 }
 
 #single .page-content a {
-  display: inline-block;
+  display: inline;
   text-decoration: none;
   color: var(--text-link-color) !important;
+  background-image: linear-gradient(var(--primary-color), var(--primary-color));
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--primary-color) 50%, transparent),
+    color-mix(in srgb, var(--primary-color) 50%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
-#single .page-content a::after {
-  content: "";
-  display: block;
-  width: 0px;
-  height: 2px;
-  bottom: 0.37em;
-  background-color: var(--primary-color);
-  transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-  opacity: 0.5;
+#single .page-content a:hover,
+#single .page-content a:focus,
+#single .page-content a:active {
+  background-size: 100% 2px;
 }
 
-#single .page-content a:hover::after,
-#single .page-content a:focus::after,
-#single .page-content a:active::after {
-  width: 100%;
-}
-
-#single .page-content a:has(img)::after {
-  display: none;
+#single .page-content a:has(img) {
+  background-image: none;
 }
 
 #single .page-content h1,
@@ -194,7 +192,7 @@
 
 #single .page-content code:not(pre code) {
   color: var(--primary-color);
-  border: 1px solid rgb(220, 220, 220);
+  border: 1px solid var(--inline-code-border-color);
   padding-right: 0.2em;
   padding-left: 0.2em;
   border-radius: 0.25em;
@@ -341,7 +339,7 @@
 /* Tags */
 #single aside.tags {
   max-height: 40vh;
-  overflow: scroll;
+  overflow: auto;
 }
 
 #single aside.tags h5 {
@@ -370,7 +368,7 @@
 #single aside.toc {
   padding: 0.7rem 1rem;
   max-height: 50vh;
-  overflow: scroll;
+  overflow: auto;
 }
 
 #single aside.toc h5 {
@@ -404,7 +402,7 @@
 #single aside.toc .toc-content ol li a:hover,
 #single aside.toc .toc-content ul li a:hover {
   color: var(--primary-color);
-  opacity: 1.2;
+  opacity: 1;
 }
 
 #single aside.toc .toc-content ol li li,
@@ -511,6 +509,7 @@
   display: block;
   color: inherit;
   text-decoration: none;
+  background-image: none;
 }
 
 #single .page-content .anchor-link::after {
