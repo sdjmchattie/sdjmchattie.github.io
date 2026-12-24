@@ -79,22 +79,34 @@ For large Python codebases, keep configuration in version control so that openin
 
 In the JS ecosystem, `prettier` handles formatting while `eslint` enforces code quality beyond formatting, and many projects use both to avoid conflicts or redundancy.
 Git hooks with `husky` and `lint-staged` let you run formatters and linters on staged changes to prevent "dirty" commits.
-The following snippet shows a `package.json` configuration that runs `prettier` and `eslint` before every commit.
+
+To initialise Husky v9+ and create the `.husky/pre-commit` hook, run:
+
+```bash
+npx husky init
+```
+
+That command creates `.husky/pre-commit` and adds `"prepare": "husky"` to your `package.json`.
+Replace the contents of `.husky/pre-commit` with the following so `lint-staged` runs before every commit:
+
+```sh
+npx lint-staged
+```
+
+Then configure `lint-staged` in `package.json` so `eslint --fix` only targets JavaScript and TypeScript files, while `prettier --write` formats the remaining file types:
 
 ```json
 {
   "scripts": {
-    "prepare": "husky install"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
+    "prepare": "husky"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,css,scss,md}": [
-      "prettier --write",
-      "eslint --fix"
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,scss,md}": [
+      "prettier --write"
     ]
   }
 }
