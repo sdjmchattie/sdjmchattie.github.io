@@ -78,7 +78,7 @@ I will be covering one, two and multi-player games as I learn and try them out.
 
 ## Technical Roadmap
 
-### Writing Up The Apple Reminders Plugin For TRMNL
+### Writing up the Apple Reminders plugin for TRMNL
 
 When TRMNL was a new piece of hardware, the ecosystem was new and they were looking for people to build plugins for the device.
 I ordered a TRMNL — but later cancelled my order because I was impatient.

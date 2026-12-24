@@ -60,7 +60,7 @@ Because we only ever count from the `antinodes` grid, writes that land out of bo
 For every pair of antennas with the same frequency, compute the vector from the first to the second, and place antinodes one vector step beyond each antenna along that line.
 Only positions that fall inside the grid are counted, and overlapping antinodes or antinodes that coincide with antennas are allowed.
 
-### Part 1: Walking Through the Ruby Solution
+### Part 1: Walking through the Ruby solution
 
 The core of Part 1 is enumerating unordered antenna pairs and then applying a single add or subtract of the pairwise vector.
 We use `each_with_index` and slice `locs[i + 1..]` to avoid duplicate pairings and self-pairs.
@@ -90,7 +90,7 @@ In Part 2, every grid position that is collinear with at least two antennas of t
 That means we extend the pairwise line in both directions across the whole grid using the same step vector.
 Antennas themselves become antinodes as long as there are at least two antennas for that frequency.
 
-### Part 2: Walking Through the Ruby Solution
+### Part 2: Walking through the Ruby solution
 
 We reuse the same pair enumeration and step vector, but now we walk repeatedly along the line in both directions.
 Starting at `loc2` and stepping by `-dx, -dy` marches back through `loc1` and beyond until we leave the grid.

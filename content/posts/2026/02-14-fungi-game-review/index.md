@@ -69,7 +69,7 @@ Each player then needs to check their 3 cards and ensure they deal with these ca
 - If you have any moons, place them in the discard pile and draw a card from the night deck into your hands.
 - If you have any fly agaric cards, these would normally poison you, but you can instead discard it without penalty.
 
-### Hand Size
+### Hand size
 
 At **no point** are you ever allowed to take an action that would result in you having more cards in your hand than the hand size.
 The default size is 8 cards, but this increases by 2 permanently for every basket you've collected.
@@ -95,7 +95,7 @@ After your selected action from above, you must do all of the following:
 1. Slide all the forest cards towards the shoes, leaving gaps near the day deck.
 1. Fill the gaps with cards from the day deck so that the forest has 8 cards again.
 
-### Clarifications On Turn Options
+### Clarifications on turn options
 
 - When you sell two or more mushrooms you will receive the number of stick cards shown in the score panel for those mushrooms.
   For example, if the panel says 2 sticks and you sold 3 mushrooms, you get 6 sticks.
@@ -109,20 +109,20 @@ After your selected action from above, you must do all of the following:
 Various cards in the game have special effects.
 Some of these have already been covered, but let's go over them all in one place in this section.
 
-### Pan Cards
+### Pan cards
 
 Once in your hand, you can use a turn to place them out ready to receive mushrooms to create a tasty meal.
 There are no other special effects.
 Make sure you have enough to cook all the mushrooms you want, but don't over-invest in them.
 It takes a turn to collect them, a turn to place them, and then another to fill them with mushrooms, so it's an expensive process.
 
-### Moon Cards
+### Moon cards
 
 When you pick up a moon card, you're taking a lucky dip on the night deck by discarding it immediately and collecting your replacement night card.
 The reason you probably want to do this is that the night cards are worth double points when cooked and double sticks when sold.
 The down-side, of course, is that you might not have been collecting that type of mushroom and now you have a card taking up space in your hand that you cannot easily get rid of.
 
-### Fly Agaric Cards
+### Fly agaric cards
 
 Speaking of getting rid of cards.
 The fly agaric card is poison and it reduces your hand limit by 4 for each one that's currently taking effect.
@@ -133,13 +133,13 @@ You can discard the fly agaric and its effect on your hand size when your second
 
 While this card is intended to be a penalty, bear in mind that it presents an opportunity to clean up any space-hogging cards you've collected by accident.
 
-### Basket Cards
+### Basket cards
 
 When you collect a basket card, it immediately goes into your display alongside pans you've played.
 From now on in the game, your hand size is 2 higher than it was before.
 There is no limit to how many baskets you can collect.
 
-### Stick Cards
+### Stick cards
 
 When you sell mushrooms in pairs or higher, you receive sticks from the pool of sticks available, up to the number shown on the mushroom card score panel.
 When you are picking up new cards from the forest, you can now take cards beyond those directly in front of the shoes.
