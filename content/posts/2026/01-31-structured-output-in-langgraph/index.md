@@ -14,21 +14,21 @@ tags:
 
 {{< tldr >}}
 Unstructured free-form text from LLMs introduces brittle parsing errors into backend pipelines.
-Leveraging LangGraph with Pydantic models and structured output functions enforces strict typing and reliable schema adherence.
+Leveraging [LangGraph](https://www.langchain.com/langgraph) with [Pydantic](https://docs.pydantic.dev/) models and structured output functions enforces strict typing and reliable schema adherence.
 
 - **Enforce schemas:** Bind Pydantic models using `.with_structured_output()` to force models to return valid JSON structures.
 - **Type-safe agent state:** Store typed Pydantic instances inside LangGraph state keys rather than raw string outputs.
-- **Handle schema failures:** Implement fallback validation nodes or `OutputFixingParser` to catch and correct malformed outputs automatically.
+- **Handle schema failures:** Implement fallback validation nodes or [`OutputFixingParser`](https://reference.langchain.com/python/langchain-classic/output_parsers/fix/OutputFixingParser) to catch and correct malformed outputs automatically.
 - **Cleaner downstream logic:** Pass validated domain models directly into databases and APIs without manual string slicing.
 {{< /tldr >}}
 
-Large language models are incredibly versatile, but when your code depends on predictable data structures, free‑form text can be a headache. The same information can be expressed in countless ways, making downstream processing error-prone. Structured output bridges this gap: by defining a schema, injecting format instructions into your prompt, and validating (or even repairing) the model’s response, you can turn LLM text into reliable, typed data your code can safely consume. In this post, we’ll explore how to implement this workflow in LangGraph using Pydantic models, parsers, and automatic repair mechanisms.
+Large language models are incredibly versatile, but when your code depends on predictable data structures, free‑form text can be a headache. The same information can be expressed in countless ways, making downstream processing error-prone. Structured output bridges this gap: by defining a schema, injecting format instructions into your prompt, and validating (or even repairing) the model’s response, you can turn LLM text into reliable, typed data your code can safely consume. In this post, we’ll explore how to implement this workflow in [LangGraph](https://www.langchain.com/langgraph) using [Pydantic](https://docs.pydantic.dev/) models, parsers, and automatic repair mechanisms.
 
 ## What We Are Building
 
 We will extract book metadata into a strongly‑typed Pydantic model with a normal LLM call.
 We will inject format instructions into the prompt so the model knows exactly what JSON to return.
-We will wrap the parser with an `OutputFixingParser` so malformed responses are automatically sent back to an LLM for correction, with optional retries for extra robustness.
+We will wrap the parser with an [`OutputFixingParser`](https://reference.langchain.com/python/langchain-classic/output_parsers/fix/OutputFixingParser) so malformed responses are automatically sent back to an LLM for correction, with optional retries for extra robustness.
 Finally, we will show how to ask a prebuilt LangGraph agent to return structured results too.
 
 ## Define a Pydantic Model for Your Output
@@ -51,7 +51,7 @@ Descriptions help steer the model while types make validation strict.
 
 ## Prompt With Format Instructions From the Parser
 
-LangChain’s `PydanticOutputParser` can derive human‑readable instructions and a JSON schema from your model, then validate the response.
+[LangChain](https://www.langchain.com/)’s [`PydanticOutputParser`](https://reference.langchain.com/python/langchain-core/output_parsers/pydantic/PydanticOutputParser) can derive human‑readable instructions and a [JSON Schema](https://json-schema.org/) from your model, then validate the response.
 We inject those instructions into a normal prompt template.
 
 ```python
@@ -165,7 +165,7 @@ Often, fixing is easier than the original generation, so you might find using a 
 
 ## Alternatives And Notes
 
-- If you prefer `TypedDict` schemas, you can ask an LLM to produce that structure directly with `with_structured_output`, for example a `PlayerDict` that returns `{'name': ..., 'age': ..., 'position': ...}` using `ChatOpenAI`.
+- If you prefer [`TypedDict`](https://docs.python.org/3/library/typing.html#typing.TypedDict) schemas, you can ask an LLM to produce that structure directly with `with_structured_output`, for example a `PlayerDict` that returns `{'name': ..., 'age': ..., 'position': ...}` using `ChatOpenAI`.
 - You can also build response schemas using `ResponseSchema` and `StructuredOutputParser`, which generate format instructions for arbitrary field lists rather than full Pydantic models.
 - Structured outputs remain valuable even when providers offer native JSON modes, because parsers add validation, shape conversions, and repair logic that native modes may not guarantee across providers.
 - For a broader tour of structured outputs in LangGraph’s ecosystem and prebuilt nodes, the LangGraph Advanced code examples in the LangGraph Advanced GitHub repository are a helpful reference.

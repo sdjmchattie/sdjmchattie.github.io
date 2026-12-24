@@ -15,26 +15,26 @@ tags:
 ---
 
 {{< tldr >}}
-Combining LangGraph's cyclical graph workflows with FastMCP decouples agent control flow from tool execution boundaries.
+Combining [LangGraph](https://www.langchain.com/langgraph)'s cyclical graph workflows with [FastMCP](https://gofastmcp.com/) decouples agent control flow from tool execution boundaries.
 This architecture enables stateful, multi-step LLM reasoning with clean separation of operational concerns.
 
 - **Decoupled tool architecture:** Host tools inside independent FastMCP servers rather than bundling logic into the agent core.
 - **Stateful cycles:** Use LangGraph's state graph to handle multi-step tool calls, retries, and conditional branches.
-- **Dynamic schema loading:** Inspect and invoke MCP server capabilities dynamically at runtime.
+- **Dynamic schema loading:** Inspect and invoke [MCP](https://modelcontextprotocol.io/) server capabilities dynamically at runtime.
 - **Production readiness:** Isolate external API failures within tool processes to keep the central graph resilient.
 {{< /tldr >}}
 
 Connecting large language models (LLMs) to local tools and system resources has historically required a lot of custom integration work.
 This friction makes agentic systems difficult to scale and maintain.
-Fortunately, the Model Context Protocol (MCP) provides a standard way to expose tools, resources, and prompts to your AI assistant.
-In my previous post, [Building Agentic System Tools with FastMCP and Python]({{< ref "06-20-mcp-servers-with-fastmcp" >}}), I explored how easy it is to expose system capabilities using FastMCP.
-Now, I'll guide you through the process of connecting a custom LangGraph agent directly to a FastMCP server.
+Fortunately, the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) provides a standard way to expose tools, resources, and prompts to your AI assistant.
+In my previous post, [Building Agentic System Tools with FastMCP and Python]({{< ref "06-20-mcp-servers-with-fastmcp" >}}), I explored how easy it is to expose system capabilities using [FastMCP](https://gofastmcp.com/).
+Now, I'll guide you through the process of connecting a custom [LangGraph](https://www.langchain.com/langgraph) agent directly to a FastMCP server.
 You'll see how to leverage these standardized capabilities to execute complex, multi-step filesystem analysis tasks.
 
 ## The Power of Standardized Tool Contracts
 
 Before you dive into the implementation, it is worth considering why separating tool hosting from your orchestration framework is a game-changer.
-Normally, when you write tools for a LangGraph agent, you bind them directly to the LangChain or LangGraph ecosystem.
+Normally, when you write tools for a LangGraph agent, you bind them directly to the [LangChain](https://www.langchain.com/) or LangGraph ecosystem.
 This couples your business logic tightly to a single orchestrator framework.
 By hosting tools on a FastMCP server instead, you create a standard, reusable endpoint.
 Any agent client that implements the open MCP specification can discover and execute these tools instantly.
@@ -112,14 +112,14 @@ if __name__ == "__main__":
 
 In this setup, you use the `@mcp.resource` decorator to expose a config endpoint.
 You also use the `@mcp.tool` decorator to register functions that inspect the drive and perform mathematical summing.
-FastMCP inspects these type hints and docstrings to automatically generate standard JSON-RPC tool schemas.
+FastMCP inspects these type hints and docstrings to automatically generate standard [JSON-RPC](https://www.jsonrpc.org/specification) tool schemas.
 
 ## Part 2: Connecting the Stdio Bridge
 
 Now that your server is ready, you need to connect your LangGraph client to it.
 MCP clients talk to local servers using standard input/output (`stdio`) pipelines.
 In your client script, you'll launch the server as a background subprocess.
-You can configure this using Python's official `mcp` SDK.
+You can configure this using Python's official [`mcp` SDK](https://py.sdk.modelcontextprotocol.io/).
 
 Create a file named `agent.py` and set up the stdio bridge.
 
@@ -136,7 +136,7 @@ server_params = StdioServerParameters(
 )
 ```
 
-This configuration tells the client to execute your server code inside a virtual environment using `uv`.
+This configuration tells the client to execute your server code inside a virtual environment using [`uv`](https://docs.astral.sh/uv/).
 You are now ready to establish the connection and discover the server capabilities dynamically.
 
 ## Part 3: Dynamically Mapping MCP Tools to LangChain
@@ -176,7 +176,7 @@ def make_langchain_tool(mcp_tool, session: ClientSession) -> StructuredTool:
     )
 ```
 
-This helper passes each MCP tool's JSON Schema directly to `StructuredTool` via `args_schema`.
+This helper passes each MCP tool's [JSON Schema](https://json-schema.org/) directly to `StructuredTool` via `args_schema`.
 That ensures the LLM sees every parameter name, type, and constraint when binding tools without duplicating schema translation in Python, while the coroutine safely handles empty or multi-part responses.
 
 ## Part 4: Designing the Custom LangGraph State Machine
