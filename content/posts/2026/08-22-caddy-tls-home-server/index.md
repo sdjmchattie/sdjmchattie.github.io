@@ -13,12 +13,12 @@ tags:
 
 {{< tldr >}}
 [Caddy](https://caddyserver.com/) simplifies reverse proxying your homelab services by automating HTTPS certificate procurement and renewals.
-Using [DNS-01 challenges](https://letsencrypt.org/docs/challenge-types/#dns-01-challenge) and your own custom domain, you can serve local internal tools over valid TLS without opening router ports.
+Using [HTTP-01 challenges](https://letsencrypt.org/docs/challenge-types/#http-01-challenge), router port forwarding, and your own custom domain, you can serve home services over valid TLS and restrict private dashboards with `remote_ip` rules.
 
 - **Automated TLS:** Issue and renew trusted [Let's Encrypt](https://letsencrypt.org/) certificates automatically with zero certificate renewal scripts.
-- **DNS-01 challenge:** Secure internal homelab services over HTTPS without exposing public ports on your home router.
+- **HTTP-01 challenge:** Forward WAN ports 80 and 443 to your Raspberry Pi so Caddy can verify domain ownership and serve encrypted traffic.
 - **Concise Caddyfile:** Route subdomains to internal container ports in just three lines of clean configuration.
-- **Internal access control:** Restrict sensitive administrative dashboards to private local IP ranges.
+- **Internal access control:** Restrict sensitive administrative dashboards to private local IP ranges using a reusable `remote_ip` snippet.
 {{< /tldr >}}
 
 Running self-hosted tools on your home network is immensely satisfying, but typing IP addresses and ignoring browser security warnings gets old fast.
@@ -74,7 +74,8 @@ Forward WAN Port 80 to LAN Port 80 on your Raspberry Pi.
 Forward WAN Port 443 to LAN Port 443 on your Raspberry Pi.
 
 Port 80 is essential because Caddy uses it to complete [Let's Encrypt HTTP-01 challenge](https://letsencrypt.org/docs/challenge-types/#http-01-challenge) checks, which automatically prove domain ownership.
-Port 443 handles your encrypted HTTPS traffic and allows Caddy to redirect plain HTTP attempts to secure connections seamlessly.
+It also lets Caddy redirect plain HTTP requests to secure HTTPS connections seamlessly.
+Port 443 handles your encrypted HTTPS traffic.
 
 ## Step 4: Verify HTTPS Access
 
