@@ -111,7 +111,10 @@ api_key_header = APIKeyHeader(name="X-API-Key")
 
 async def verify_api_key(api_key: str = Security(api_key_header)):
     """Dependency to verify the API key."""
-    if not secrets.compare_digest(api_key, API_KEY):
+    if not secrets.compare_digest(
+        api_key.encode("utf-8"),
+        API_KEY.encode("utf-8"),
+    ):
         raise HTTPException(status_code=403, detail="Could not validate credentials")
     return api_key
 
@@ -128,7 +131,9 @@ async def delete_book(book_id: int, key: str = Depends(verify_api_key)):
 
 By adding `Depends(verify_api_key)` to your `delete_book` endpoint, you've secured it.
 FastAPI automatically extracts the `X-API-Key` header from the request and passes it to your verification function.
+
 Using [`secrets.compare_digest()`](https://docs.python.org/3/library/secrets.html#secrets.compare_digest) performs a constant-time comparison instead of `!=`, helping protect against timing attacks that could leak characters of the key.
+Encoding both strings to UTF-8 bytes prevents `secrets.compare_digest()` from raising a `TypeError` if an incoming header contains non-ASCII characters.
 If the key is missing or incorrect, the API returns a 403 Forbidden error before the endpoint code even runs.
 
 ## Running the API Locally
