@@ -52,7 +52,7 @@ You can view the complete file in [by_hand/day08.py on GitHub](https://github.co
 Here's the core logic covering both `_create_key` and the two puzzle parts:
 
 ```python
-def _create_key(seed: str, min_length: str) -> str:
+def _create_key(seed: str, min_length: int) -> str:
     step = 0
     key = seed
     while len(key) < min_length:
