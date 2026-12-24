@@ -101,17 +101,17 @@ This produces the correct total for my input, which the program prints alongside
 ## Part 2: Fixing the Invalid Updates
 
 For the second half we must correct only the updates that fail the validation and then again extract and sum their middle page numbers.
-The reorder in my solution is driven by counting, for each page in the update, how many of its "must come after me" neighbours are also present, and then sorting by that count.
+The reorder in my solution is driven by counting, for each page in the update, how many of its "must come after me" neighbours are also present, and then sorting in descending order by that count.
 
 ```ruby
 def fix_order(rules, print_job)
   print_job.map do |page|
     [page, rules[page].count { |dependents| print_job.include?(dependents) }]
-  end.sort_by(&:last).map(&:first)
+  end.sort_by { |_, count| -count }.map(&:first)
 end
 ```
 
-Intuitively, this computes a per-page score based on how many pages are constrained to appear after it within this particular update, and then orders pages by that score.
+Intuitively, this computes a per-page score based on how many pages are constrained to appear after it within this particular update, and then orders pages from highest score to lowest so each page appears before its dependents.
 Finally, the Part 2 driver applies that correction to each invalid update and sums the middle values.
 
 ```ruby
@@ -126,7 +126,8 @@ def part2(rules, print_jobs)
 end
 ```
 
-A neat property here is that reversing a sequence does not change its middle element, which means that even if multiple valid orderings exist, the chosen approach still yields the correct middle page for summation.
+Sorting descending ensures that the page with the most remaining dependents comes first and the page with zero dependents comes last, so every corrected update passes `pages_valid`.
+Notice why an ascending sort (`sort_by(&:last)`) would be a subtle trap here: it returns the exact reverse of the valid sequence, which fails `pages_valid`, yet still yields the same middle element for any odd-length update.
 
 ## Notes on Approach
 
