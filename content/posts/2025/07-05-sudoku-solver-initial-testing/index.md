@@ -109,7 +109,7 @@ The following command prepares the installation of `pytest` in our project as a 
 It should be run from the root of the repository.
 
 ```shell
-poetry add --dev pytest
+poetry add --group dev pytest
 ```
 
 Now all we need to do to run our tests is execute the following command.
