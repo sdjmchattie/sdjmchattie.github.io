@@ -56,8 +56,10 @@ Here's the core search logic alongside `part1` and `part2`, omitting the imports
 
 ```python
 def reachable_values(
-    button_funcs: list[callable], max_presses: int = 9**10, max_digits: int = 9**10
-) -> list[int]:
+    button_funcs: list[Callable[[str], str]],
+    max_presses: int = 9**10,
+    max_digits: int = 9**10,
+) -> set[int]:
     reachable = {0}
     queue = deque((("0", max_presses),))
     while queue:
