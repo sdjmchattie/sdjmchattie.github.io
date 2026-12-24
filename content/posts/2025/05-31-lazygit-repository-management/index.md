@@ -118,11 +118,11 @@ A dialog appears asking you to provide your commit message and description.
 
 Navigate to the Branches panel (`3`).
 Use shortcuts to create (`n`), delete (`d`), or switch/checkout branches (`Space`).
-To rebase onto another branch, select your branch, press `r`, and choose the upstream branch.
+To rebase your currently checked-out branch onto another branch, highlight the target branch and press `r`.
 
 ### Rebasing and Amends
 
-Rebase interactively with `r`, selecting commits to reapply as needed.
+Rebase interactively with `i`, selecting commits to reapply as needed.
 When the Files panel is in focus, `A` amends the most recent commit.
 If the Commits panel is in focus, `A` amends the highlighted commit.
 
@@ -139,7 +139,7 @@ It guides you through resolving conflicts by showing markers and offering comman
 
 Lazygit can be tailored to your workflow:
 
-- **Bindings:** Change key shortcuts in `.config/lazygit/config.toml`.
+- **Bindings:** Change key shortcuts in `~/.config/lazygit/config.yml`.
 - **Commands & Aliases:** Automate recurring tasks.
 - **Theme & layout:** Adjust colours and layout for personal comfort.
 
