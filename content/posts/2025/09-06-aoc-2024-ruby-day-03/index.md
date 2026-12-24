@@ -108,7 +108,7 @@ end
 Here’s what this does:
 
 - The pattern `don't\(\).*?do\(\)` matches every section starting with `don't()` and ending at the immediately following `do()`.
-  Everything in those sections—including any `mul` instructions—should be ignored for scoring.
+  Everything in those sections, including any `mul` instructions, should be ignored for scoring.
 - All disabled chunks are gathered, merged together as one block (`disabled`).
 - First, compute the total sum for all `mul` instructions in the full input.
 - Next, compute the sum for all `mul` instructions found inside those disabled blocks.

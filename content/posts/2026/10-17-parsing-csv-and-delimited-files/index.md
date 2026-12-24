@@ -156,7 +156,7 @@ One of the most frustrating bugs involves the [Byte Order Mark (BOM)](https://en
 
 The BOM is a specific sequence of bytes placed at the very start of a file to signal its Unicode endianness.
 In UTF-8, a BOM is represented by the three-byte hexadecimal sequence `EF BB BF`.
-While the Unicode standard does not require a BOM for UTF-8, Windows tools—most notably Microsoft Excel—frequently prepend this signature when saving CSV exports.
+While the Unicode standard does not require a BOM for UTF-8, Windows tools, most notably Microsoft Excel, frequently prepend this signature when saving CSV exports.
 
 If you open this file using standard `utf-8` decoding, Python decodes the BOM into the zero-width non-breaking space character `\ufeff`.
 Because this character is invisible in terminal logs and debug printers, it creates phantom header bugs:
@@ -278,7 +278,7 @@ While parsing bugs cause operational headaches, exporting CSV files introduces a
 
 Many business applications allow users to export data to CSV so that managers can analyse results in Microsoft Excel, LibreOffice Calc, or Google Sheets.
 Spreadsheet software does not merely display text; it actively evaluates formulas.
-If any cell starts with certain operational characters—specifically `=`, `+`, `-`, `@`, or a pipe (`|`)—the spreadsheet interpreter treats the cell content as executable code upon opening.
+If any cell starts with certain operational characters, specifically `=`, `+`, `-`, `@`, or a pipe (`|`), the spreadsheet interpreter treats the cell content as executable code upon opening.
 
 Consider an application where a malicious user registers an account with the following username:
 

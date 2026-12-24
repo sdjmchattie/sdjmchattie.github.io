@@ -33,7 +33,7 @@ I'll break down the major players and explain why I believe Google AI Pro (forme
 
 Before diving into the intricate differences, it's worth acknowledging where these tools overlap.
 Whether you choose Google AI Pro, ChatGPT Plus, or Claude Pro, your $20 gets you into the same tier of cutting-edge performance.
-They all offer access to highly capable frontier models—specifically the Gemini 3.1 series, OpenAI's GPT-5.5, and Anthropic's recently launched Claude Opus 4.8.
+They all offer access to highly capable frontier models, specifically the Gemini 3.1 series, OpenAI's GPT-5.5, and Anthropic's recently launched Claude Opus 4.8.
 At this level, you can expect robust logical reasoning, excellent coding proficiency, and highly coherent writing capabilities across the board.
 
 You might also be wondering about Anthropic's new Fable 5 model, which has recently made headlines for its astonishing capabilities.

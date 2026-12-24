@@ -23,7 +23,7 @@ The focus this year balances professional development, consistent technical writ
 First and foremost, let me wish you a Happy New Year for 2026.
 I hope everyone was able to take some well deserved time off and have recharged the batteries to make the most of 2026.
 
-In this post, I am outlining my plans for 2026 — both at a personal level and in terms of what to expect in the near term on this blog.
+In this post, I am outlining my plans for 2026, both at a personal level and in terms of what to expect in the near term on this blog.
 I plan to broaden the topics available on the blog, beyond a technical-only focus.
 This includes my experiences with investing money, my love of board games and recent branch into playing card games.
 But fear not, I will be continuing regular technical content as well.
@@ -81,7 +81,7 @@ I will be covering one, two and multi-player games as I learn and try them out.
 ### Writing Up The Apple Reminders Plugin For TRMNL
 
 When TRMNL was a new piece of hardware, the ecosystem was new and they were looking for people to build plugins for the device.
-I ordered a TRMNL — but later cancelled my order because I was impatient.
+I ordered a TRMNL, but later cancelled my order because I was impatient.
 While I was awaiting delivery, I wrote a plugin to be able to visualise Apple Reminders.
 This has been popular in the community, with over 500 people forking the plugin for their own use.
 

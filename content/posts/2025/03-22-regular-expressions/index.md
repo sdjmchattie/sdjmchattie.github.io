@@ -79,7 +79,7 @@ Any examples matching spaces use a `•` to make them visible.
 
 There are a few concepts that can make writing them expression less verbose, but they are also a bit more difficult to follow until you've tried regular expressions yourself.
 
-#### Quantifiers
+### Quantifiers
 
 These allow a previous matching character to match more than once.
 They don't themselves match any characters.
@@ -105,13 +105,13 @@ But it would match the first `.+` all the way up to the `5` meaning you get a si
 Adding a `?` after a quantifier tells it to be non-greedy, which can be confusing because `?` is also one of the quantifiers but its meaning is different when immediately after the `.` or `+` quantifier.
 So `.+?,.+` would get the three matches you were expecting.
 
-#### Alternative matches
+### Alternative matches
 
 Like a lot of programming languagues, the `|` character lets you switch between alternatives, like an `or` operation.
 So `their|there|they're` matches any of those three words.
 If you want to include this in the middle of a larger pattern, you'll need to use parentheses `()` around the whole group of alternatives.
 
-#### Grouping and capturing matches
+### Grouping and capturing matches
 
 Speaking of parentheses, these are used to group characters that you want to repeat as well, such as `(abc)+` if you want to match one or more back-to-back repeats of `abc`.
 
@@ -123,7 +123,7 @@ This pattern would match `brain train`.
 If you don't want to capture the group for any reason, inserting `?:` at the start of the grouped match stops it being captured.
 So, for example, `b(?:an)+a` will still match the word `banana`, but there is no capture of the characters `an` or any other capture groups.
 
-#### Lookarounds
+### Lookarounds
 
 Lookarounds are a way of matching a pattern, but only when it is, or is not, next to another pattern.
 The additional pattern is not part of the match.
