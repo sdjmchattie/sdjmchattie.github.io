@@ -68,7 +68,7 @@ After `prepare_input` parses each line into a 4-tuple `(op, val, if_op, if_val)`
 def part1(input: PuzzleInput) -> None:
     acc = 2026
     for op, val, if_op, if_val in input:
-        if if_op and if_val:
+        if if_op is not None and if_val is not None:
             cmp = operator.lt if if_op == "<" else operator.gt
             if not cmp(acc, if_val):
                 continue
