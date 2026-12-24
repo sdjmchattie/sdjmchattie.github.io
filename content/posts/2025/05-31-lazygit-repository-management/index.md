@@ -44,7 +44,7 @@ Lazygit offers several benefits:
 - **Context-aware:** See unstaged and staged changes, diffs, and logs instantly.
 - **Conflict resolution:** Guides users through resolving conflicts step-by-step.
 - **Learn with convenience:** Commands are displayed and executed visually, easing learning curve.
-- **Customization:** Supports setting shortcuts and creating custom commands.
+- **Customisation:** Supports setting shortcuts and creating custom commands.
 
 Many developers find that Lazygit reduces mistakes, speeds up workflow, and minimises frustration with Git’s CLI syntax.
 
@@ -135,7 +135,7 @@ Push your current branch with `P`, or else use lowercase `p` to pull in latest c
 Lazygit detects conflicts during merges.
 It guides you through resolving conflicts by showing markers and offering commands — all within the UI.
 
-## Customizing Lazygit
+## Customising Lazygit
 
 Lazygit can be tailored to your workflow:
 
@@ -143,7 +143,7 @@ Lazygit can be tailored to your workflow:
 - **Commands & Aliases:** Automate recurring tasks.
 - **Theme & layout:** Adjust colours and layout for personal comfort.
 
-Check the [Official Documentation](https://github.com/jesseduffield/lazygit/wiki) for comprehensive customization.
+Check the [Official Documentation](https://github.com/jesseduffield/lazygit/wiki) for comprehensive customisation.
 
 ## Practical Tips for Maximising Lazygit Efficiency
 
@@ -159,7 +159,7 @@ Its intuitive interface, combined with powerful features like staging, rebasing,
 
 If you spend significant time working with Git, give Lazygit a try — you might wonder how you ever managed without it.
 
-Explore its capabilities, customize to your needs, and see how your Git productivity skyrockets.
+Explore its capabilities, customise to your needs, and see how your Git productivity skyrockets.
 
 For further learning, visit the [Lazygit GitHub repository](https://github.com/jesseduffield/lazygit) and the community wiki.
 If you want to share your experiences or ask questions, feel free to reach out on your preferred developer community or connect with me.

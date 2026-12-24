@@ -2,7 +2,7 @@
 date: 2026-06-20
 title: "Building Agentic System Tools with FastMCP and Python"
 description: |-
-  Model Context Protocol (MCP) is revolutionizing how LLM agents interact with local environments and tools.
+  Model Context Protocol (MCP) is revolutionising how LLM agents interact with local environments and tools.
   In this guide, I explore FastMCP, a high-level framework that makes building MCP servers in Python incredibly fast.
   Learn how to expose tools, resources, and dynamic prompts to your AI assistant with minimal boilerplate.
 slug: mcp-servers-with-fastmcp
@@ -62,7 +62,7 @@ You'll create a file named `server.py` and set up the foundation.
 ```python
 from fastmcp import FastMCP
 
-# Initialize a new server instance
+# Initialise a new server instance
 mcp = FastMCP("Developer Helper")
 ```
 
@@ -109,8 +109,8 @@ The resource path uses a custom URI scheme (`config://status`), allowing the cli
 
 ## Feature 3: Designing Reusable Prompts
 
-Prompts are predefined, parameterized templates that help guide how the LLM interacts with the user.
-They are excellent for creating standard diagnostic helpers, code reviewers, or specialized agent personas.
+Prompts are predefined, parameterised templates that help guide how the LLM interacts with the user.
+They are excellent for creating standard diagnostic helpers, code reviewers, or specialised agent personas.
 
 You'll define a dynamic greeting template.
 

@@ -194,7 +194,7 @@ Used well, DynamoDB genuinely can simplify a system while keeping it fast under 
 
 Another place DynamoDB often feels especially natural is for system-managed data rather than user-driven data.
 If the application controls the shape of the records and already knows the main read and write patterns, DynamoDB becomes much easier to model well.
-A cache of serialized application objects keyed by a hash is a good example.
+A cache of serialised application objects keyed by a hash is a good example.
 The access pattern is simple, the data shape is predictable, and features like TTL fit neatly.
 
 That doesn't mean DynamoDB is only for internal plumbing.
@@ -233,7 +233,7 @@ That's a very common shape for serverless back ends, event-driven systems, reque
 
 ## When I Would Reach for Something Else
 
-I'd lean toward PostgreSQL, MySQL, or another more flexible option when:
+I'd lean towards PostgreSQL, MySQL, or another more flexible option when:
 
 - the query patterns are still changing often
 - the data relationships are rich and important
