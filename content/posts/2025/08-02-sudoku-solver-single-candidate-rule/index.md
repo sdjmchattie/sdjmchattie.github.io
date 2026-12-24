@@ -35,7 +35,7 @@ You can add the value to the cell to make it solved, and must also remove that v
 Immediately after creating the grid from the inputs, we can work out the candidates for every unsolved cell.
 Since we already built the methods that pull out the set of neighbours for a given cell, that makes this process surprisingly simple.
 
-Here’s the method that initializes candidates for each unsolved cell, based on its neighbours:
+Here’s the method that initialises candidates for each unsolved cell, based on its neighbours:
 
 ```python
 for cell in self:

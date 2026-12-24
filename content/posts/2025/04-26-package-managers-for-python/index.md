@@ -30,7 +30,7 @@ Let’s dive in.
 
 | Package Manager       | Strengths | Weaknesses | Best For |
 |-----------------------|-----------|------------|----------|
-| [**Conda**](#conda)   | Cross-platform, handles both Python and non-Python dependencies, great for data science | Large environments, slower creation, commercial license required for Anaconda distribution | Data science, machine learning |
+| [**Conda**](#conda)   | Cross-platform, handles both Python and non-Python dependencies, great for data science | Large environments, slower creation, commercial licence required for Anaconda distribution | Data science, machine learning |
 | [**Pipenv**](#pipenv) | Simple and integrates well with `pip` and virtualenv, good for web apps | Not as robust for non-Python dependencies | General Python applications, web development |
 | [**Poetry**](#poetry) | Dependency resolution and version management, easy to use for Python apps | Slightly newer, fewer integrations | Python projects, libraries, and packaging |
 | [**UV**](#uv)         | Lightweight and minimal, integrates well with `pip` | Less feature-rich than the others, limited to Python | Lightweight Python environments, quick prototyping |
@@ -58,7 +58,7 @@ It's also less commonly used for lightweight applications or simple Python scrip
 ### Licensing Note
 
 If you're using Conda in a commercial or enterprise setting, it's important to be aware of licensing restrictions.
-The **Anaconda distribution** and the **default Conda channel** provided by Anaconda, Inc. now require a paid commercial license for business use.
+The **Anaconda distribution** and the **default Conda channel** provided by Anaconda, Inc. now require a paid commercial licence for business use.
 This can lead to compliance issues if you're installing packages without proper licensing.
 
 To avoid this, you can switch to using the community-maintained `conda-forge` channel, which is freely available and not subject to the same restrictions.
@@ -75,7 +75,7 @@ The `strict` priority setting avoids mixing packages from multiple sources, whic
 ### Installing Conda
 
 The easiest way to install Conda is via [Miniconda](https://docs.conda.io/en/latest/miniconda.html), a minimal installer that includes just the Conda tool and Python.
-Avoid the full Anaconda distribution unless you have a commercial license or are using it personally.
+Avoid the full Anaconda distribution unless you have a commercial licence or are using it personally.
 
 After downloading and running the installer, you’ll have access to the `conda` command.
 
@@ -229,7 +229,7 @@ Poetry is designed to make it easy to create and maintain Python projects by pro
 
 Poetry excels at dependency resolution and version management, ensuring that all of your project's dependencies are compatible with each other.
 It provides an automatic way to create and manage virtual environments, and it handles both development and production dependencies with ease.
-Poetry's `pyproject.toml` is a standardized file format that works with many modern Python tools, and it allows for easy packaging and distribution of your projects.
+Poetry's `pyproject.toml` is a standardised file format that works with many modern Python tools, and it allows for easy packaging and distribution of your projects.
 
 Like Pipenv, Poetry locks dependency versions with a `poetry.lock` file, ensuring reproducible builds across different environments.
 
@@ -309,7 +309,7 @@ poetry lock
 In production, you can use the following command to install the exact versions specified in the lock file:
 
 ```sh
-poetry install --no-dev
+poetry install --without dev
 ```
 
 This will ensure that only the production dependencies are installed on the production machine, ensuring consistency and reproducibility across environments.
@@ -353,7 +353,7 @@ uv --version
 UV can also be installed via Homebrew on macOS:
 
 ```sh
-brew install astral-sh/uv/uv
+brew install uv
 ```
 
 ### Creating a UV Environment
@@ -361,7 +361,7 @@ brew install astral-sh/uv/uv
 UV doesn’t use the traditional `virtualenv`.
 Instead, it creates and manages its own isolated environment in the `.venv` directory.
 
-To create an environment and add packages from `pyproject.toml`:
+To create an environment and add packages from `requirements.txt`:
 
 ```sh
 uv venv

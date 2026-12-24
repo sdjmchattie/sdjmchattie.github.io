@@ -15,7 +15,7 @@ tags:
 
 {{< tldr >}}
 Monolithic agent graphs become difficult to reason about, debug, and test as workflow stages multiply.
-Composing separate, specialized LangGraph graphs into a multi-stage pipeline provides clear operational boundaries and maintainable state transitions.
+Composing separate, specialised LangGraph graphs into a multi-stage pipeline provides clear operational boundaries and maintainable state transitions.
 
 - **Stage separation:** Deconstruct monolithic workflows into dedicated sub-graphs (e.g. research, drafting, reviewing).
 - **Explicit interfaces:** Define typed input and output schemas for each pipeline stage to prevent untyped state pollution.

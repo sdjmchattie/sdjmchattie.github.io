@@ -14,7 +14,7 @@ tags:
 ---
 
 {{< tldr >}}
-Choosing between MySQL, PostgreSQL, and Microsoft SQL Server requires matching database architectural strengths to organizational constraints.
+Choosing between MySQL, PostgreSQL, and Microsoft SQL Server requires matching database architectural strengths to organisational constraints.
 Evaluating concurrency models, JSON capabilities, and cloud ecosystems ensures long-term database stability.
 
 - **PostgreSQL versatility:** The gold standard for modern development, featuring rock-solid JSONB querying, extensibility (`pgvector`), and ACID compliance.
@@ -157,7 +157,7 @@ Features like columnstore indexes, in-memory OLTP, and query store give you perf
 Licensing is the obvious one.
 SQL Server's commercial licensing can be expensive, especially at scale.
 There's a free Express edition, but it has limits on database size (10 GB), memory, and CPU.
-The Developer edition is free for non-production use, which helps with development and testing, but production deployments need Standard or Enterprise licenses.
+The Developer edition is free for non-production use, which helps with development and testing, but production deployments need Standard or Enterprise licences.
 
 Vendor lock-in is real.
 If you build heavily on T-SQL's proprietary extensions, SSIS packages, and SSRS reports, migrating away later is a significant project.

@@ -190,7 +190,7 @@ Here are a few additional ideas:
 - **VPN**: Set up a VPN (e.g., OpenVPN or WireGuard) to securely access your home network remotely.
 - **Web Server**: Run a web server (e.g., Nginx or Apache) to host personal websites or blogs.
 
-The Raspberry Pi’s versatility means you can customize it to fit your needs and explore countless other use cases.
+The Raspberry Pi’s versatility means you can customise it to fit your needs and explore countless other use cases.
 Just keep in mind that some of these services require a bit more power than the 3B may be able to offer, so you might want to consider using a more powerful model.
 
 ## Wrapping Up

@@ -70,7 +70,7 @@ There is a slight catch to this arrangement, however.
 While your data is private, the premium usage allowance is shared across the entire group.
 If one member of your family exhausts the allocation, everyone in the group must wait until the next refresh window to access premium features again.
 
-Even with that limitation, the financial math remains incredibly compelling.
+Even with that limitation, the financial maths remains incredibly compelling.
 A household of four would pay $80 a month with ChatGPT Plus, but only $20 a month with Google AI Pro.
 If you can manage the shared allowance, it represents a massive saving that Anthropic and OpenAI simply do not offer.
 
