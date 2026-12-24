@@ -63,7 +63,7 @@ def part1(input: PuzzleInput) -> None:
                 continue
 
             max_right = input.width - x
-            max_down = input.width - y
+            max_down = input.height - y
             max_size = min(max_right, max_down)
 
             for d in range(1, max_size):
