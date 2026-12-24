@@ -293,10 +293,11 @@ from app.users.queries import UserQuery
 Query = merge_types("Query", (BookQuery, UserQuery))
 ```
 
-Under the hood, Strawberry inspects the fields of each input class, copies their resolver logic, and dynamically creates a new, unified type.
-Importantly, this helper provides strict validation.
-If two of your classes define fields with identical names, `merge_types` will immediately raise a validation error during application startup.
-This prevents silent shadowing and helps you catch name clashes early in the development cycle.
+Under the hood, Strawberry checks the fields of each input class for duplicate names and dynamically creates a new, unified type using the supplied classes as its bases.
+It doesn't raise a validation error if two classes define fields with identical names.
+Instead, `merge_types` emits a [`UserWarning`](https://docs.python.org/3/library/exceptions.html#UserWarning) (`"<Name> has overridden fields: ..."`) and overrides duplicate fields following Python's MRO, so the class listed first in the tuple takes precedence.
+
+If you want duplicate field names to fail startup rather than just emit a warning, you can promote warnings to exceptions with Python's `-W error` flag or [`warnings.filterwarnings("error", category=UserWarning)`](https://docs.python.org/3/library/warnings.html#warnings.filterwarnings).
 Once you've generated your merged query and mutation classes, you pass them directly to `strawberry.Schema` to initialise your endpoint.
 
 By using these scaling techniques, you ensure your codebase remains highly modular.
