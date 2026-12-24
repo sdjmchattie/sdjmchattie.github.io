@@ -300,7 +300,7 @@ Nested loops were mentioned above and so here's an example to help understanding
 func main() {
     for i := 1; i <= 3; i++ {
         for j := 1; j <= 3; j++ {
-            fmt.Printf("(%d, %d) ", i, j)
+            fmt.Printf("(%d, %d)\n", i, j)
         }
         fmt.Println()
     }
