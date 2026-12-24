@@ -6,8 +6,6 @@ markup:
   highlight:
     guessSyntax: true
   goldmark:
-    renderer:
-      unsafe: true
     extensions:
       passthrough:
         enable: true
@@ -37,7 +35,6 @@ pagination:
 permalinks:
   page:
     posts: /posts/:year/:month/:day/:slug/
-preserveTaxonomyNames: true
 services:
   googleAnalytics:
     id: G-34WM07R68F
