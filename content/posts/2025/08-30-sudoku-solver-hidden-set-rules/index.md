@@ -141,10 +141,9 @@ for combination in combinations(valid_candidates, size):
     # Found a valid hidden set!
     complementary_candidates = ALL_CANDIDATES - set_candidates
     for cell in affected_cells:
-        if len(cell.candidates) > size:
+        if cell.candidates.intersection(complementary_candidates):
             applied = True
-
-        cell.candidates -= complementary_candidates
+            cell.candidates -= complementary_candidates
 ```
 
 First we convert the combination into a set so we can use set operations on it.
@@ -153,8 +152,8 @@ At this point, if the number of affected cells doesn't match the size of hidden 
 
 Otherwise, we now know we have a hidden set and we need to remove the other candidates from the cells.
 We create a set of candidates that are everything except the candidates in our hidden set.
-For each affected cell, we check that the cell has more candidates than the size of the set before changing `applied` to `True`.
-We remove the cell candidates that are not part of the set, and we're done.
+For each affected cell, you check whether it contains any `complementary_candidates` before setting `applied` to `True` and removing them.
+Checking the intersection handles cases where a cell has no more candidates than `size` yet still contains a candidate outside the hidden set, such as a hidden triple `(3, 5, 7)` across `(3, 5, 9)`, `(3, 7, 9)`, and `(5, 7, 9)`.
 
 ## Applying All Our Rules
 
@@ -189,6 +188,6 @@ You'll probably notice that I haven't shown any examples of actually solving puz
 That's because, disappointingly, this rule hasn't helped solve our expert puzzles yet.
 We'll implement more complex rules soon, and then they will be solvable.
 
-I have a feeling I've missed a minor edge case here, and will update the tests accordingly between this post and the next to fix it.
-I think if there are three cells with, for example, candidates `(3, 5, 9)`, `(3, 7, 9)` and `(5, 7, 9)` where they form a hidden triple for `(3, 5, 7)`, I don't think `applied` will be changed to `True`.
-This could lead to situations where applying this rule actually did change the grid, but the solver stops, so this should get fixed.
+Earlier drafts of this post checked `len(cell.candidates) > size` before setting `applied = True`.
+That missed an edge case where cells in a hidden set had no more candidates than `size` yet still contained a candidate outside the set, such as `(3, 5, 9)`, `(3, 7, 9)`, and `(5, 7, 9)` forming a hidden triple for `(3, 5, 7)`, or `(3, 9)` and `(7, 9)` forming a hidden pair for `(3, 7)`.
+The snippet above now checks `cell.candidates.intersection(complementary_candidates)` instead, so `applied` is always set to `True` whenever candidates are removed and the solver won't stop early.
