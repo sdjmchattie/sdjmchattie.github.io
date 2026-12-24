@@ -97,7 +97,7 @@ An edge is captured by the coordinate on which it is aligned and the span on the
 ```python
 from dataclasses import dataclass
 from enum import Enum
-from itertools import combinations
+from itertools import combinations, pairwise
 
 class Axis(Enum):
     VERTICAL = 0
@@ -110,7 +110,7 @@ class Edge:
     perp_max: int
 ```
 
-We gather vertical and horizontal edges by considering all pairs that lie on the same column or row.
+To avoid fabricating phantom interior edges when more than two corners share an `x` or `y` coordinate, I pair consecutive vertices around the closed loop using [`itertools.pairwise`](https://docs.python.org/3/library/itertools.html#itertools.pairwise) rather than checking every combination of points.
 
 ```python
 class Part2:
@@ -128,7 +128,7 @@ class Part2:
                 min(a[perp], b[perp]),
                 max(a[perp], b[perp]),
             )
-            for a, b in combinations(self.points, 2)
+            for a, b in pairwise((*self.points, self.points[0]))
             if a[aligned] == b[aligned]
         )
 ```
@@ -138,7 +138,8 @@ class Part2:
 
 ### Reject rectangles that are crossed by edges
 
-A valid rectangle cannot strictly contain any edge tiles in its interior,.
+A valid rectangle cannot have any boundary edge crossing its strict interior, and it must also sit inside the loop rather than in an empty exterior corner.
+After checking for crossing edges, the method tests whether the rectangle's midpoint lies on or inside the polygon using a boundary check followed by half-open vertical-edge [ray casting](https://en.wikipedia.org/wiki/Point_in_polygon#Ray_casting_algorithm).
 
 ```python
 def _area_contains_no_edges(self, a: Point, b: Point) -> bool:
@@ -161,11 +162,29 @@ def _area_contains_no_edges(self, a: Point, b: Point) -> bool:
         ):
             return False
 
-    return True
+    return self._point_in_polygon((x_min + x_max) / 2, (y_min + y_max) / 2)
+
+def _point_in_polygon(self, x: float, y: float) -> bool:
+    for edge in self.vert_edges:
+        if edge.aligned == x and edge.perp_min <= y <= edge.perp_max:
+            return True
+
+    for edge in self.horz_edges:
+        if edge.aligned == y and edge.perp_min <= x <= edge.perp_max:
+            return True
+
+    crossings = sum(
+        1
+        for edge in self.vert_edges
+        if edge.aligned > x and edge.perp_min <= y < edge.perp_max
+    )
+    return crossings % 2 == 1
 ```
 
-- Vertical edges are not allowed to sit strictly between the rectangle’s left and right sides while overlapping on `y`.
+- Vertical edges are not allowed to sit strictly between the rectangle's left and right sides while overlapping on `y`.
 - Horizontal edges are not allowed to sit strictly between the top and bottom while overlapping on `x`.
+- The midpoint `((x_min + x_max) / 2, (y_min + y_max) / 2)` is checked against every edge first so points sitting directly on the boundary count as inside.
+- A ray cast to the right counts vertical edges using the half-open interval `perp_min <= y < perp_max` so vertices aligned with the ray aren't double-counted; an odd crossing count means the midpoint is inside the loop.
 
 ### Bringing it together
 
