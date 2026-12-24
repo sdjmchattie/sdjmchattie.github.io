@@ -66,7 +66,7 @@ end
 - The `scan` method uses the expression `mul\((\d+),(\d+)\)` to find every genuine match: only instances precisely following `mul(`, an integer number, comma, another integer number, and `)`.
 - `scan` creates an array of paired digits for each match and those are passed to an outer `reduce` function.
 - `reduce` accumulates a single value, starting with `0` and adding a new value for each pair of numbers `scan` found.
-- The outer `reduce` takes each pair of numbers, `map`s the strings into integers using `to_i`, then passes them to an inner `reduce` function which uses the multiplication operator (`&;*`) to multiply the numbers together.
+- The outer `reduce` takes each pair of numbers, `map`s the strings into integers using `to_i`, then passes them to an inner `reduce` function which uses the multiplication operator (`&:*`) to multiply the numbers together.
 - The outer `reduce` finishes its job by adding this new product to the running total.
 
 This matches the puzzle’s requirement to only process the legitimate instructions and skip over the noise.
@@ -100,15 +100,16 @@ It would be possible to walk the entire input, tracking enable/disable state, bu
 
 ```ruby
 def part2(input)
-  disabled = input.scan(/don't\(\).*?do\(\)/).reduce("", &:+)
+  disabled = input.scan(/don't\(\).*?(?:do\(\)|\z)/m).reduce("", &:+)
   get_mul(input) - get_mul(disabled)
 end
 ```
 
 Here’s what this does:
 
-- The pattern `don't\(\).*?do\(\)` matches every section starting with `don't()` and ending at the immediately following `do()`.
-  Everything in those sections—including any `mul` instructions—should be ignored for scoring.
+- The pattern `don't\(\).*?(?:do\(\)|\z)` with the `/m` flag matches every section starting with `don't()` and ending at the immediately following `do()`, or at the end of the string (`\z`) if there's no closing `do()`.
+  The `/m` flag lets `.` match newlines so disabled spans across multiple lines are included, and `(?:...)` is a non-capturing group so `scan` still returns full-match strings.
+  Everything in those sections, including any `mul` instructions, should be ignored for scoring.
 - All disabled chunks are gathered, merged together as one block (`disabled`).
 - First, compute the total sum for all `mul` instructions in the full input.
 - Next, compute the sum for all `mul` instructions found inside those disabled blocks.
