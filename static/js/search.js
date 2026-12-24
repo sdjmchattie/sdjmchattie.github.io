@@ -92,6 +92,21 @@ async function searchOnChange(evt) {
   }
 }
 
+function showMobileNavbar() {
+  const navbarCollapse = document.querySelector("#navbarContent");
+  if (!navbarCollapse) {
+    return;
+  }
+  navbarCollapse.classList.add("show");
+  const togglers = document.querySelectorAll(
+    '[data-bs-toggle="collapse"][data-bs-target="#navbarContent"]'
+  );
+  togglers.forEach((toggler) => {
+    toggler.classList.remove("collapsed");
+    toggler.setAttribute("aria-expanded", "true");
+  });
+}
+
 function alignSearchContent() {
   const searchButtonEle = document.querySelectorAll(SEARCH_INPUT_SELECTOR);
   const contentEl = document.getElementById("search-content");
@@ -116,10 +131,7 @@ function alignSearchContent() {
   if (isDesktop) {
     contentEl.style.width = "500px";
   } else {
-    const navbarCollapse = document.querySelector("#navbarContent");
-    if (navbarCollapse) {
-      navbarCollapse.classList.add("show");
-    }
+    showMobileNavbar();
     contentEl.style.width = "300px";
   }
 
@@ -162,10 +174,7 @@ document.onkeyup = function (event) {
         if (window.innerWidth >= 768) {
           document.getElementById("search")?.focus();
         } else {
-          const navbarCollapse = document.querySelector("#navbarContent");
-          if (navbarCollapse) {
-            navbarCollapse.classList.add("show");
-          }
+          showMobileNavbar();
           document.getElementById("search-mobile")?.focus();
         }
       }
