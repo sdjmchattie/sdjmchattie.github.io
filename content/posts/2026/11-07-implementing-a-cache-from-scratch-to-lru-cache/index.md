@@ -81,7 +81,7 @@ However, implementing an LRU policy introduces strict algorithmic constraints: l
 
 ## Building an LRU Cache from Scratch
 
-When developers first attempt to implement an LRU cache, they often reach for a familiar data structure: a standard list.
+When developers first attempt to implement an LRU cache, they often reach for a familiar data structure: a standard [list](https://docs.python.org/3/tutorial/datastructures.html).
 
 ### The linear scan trap
 

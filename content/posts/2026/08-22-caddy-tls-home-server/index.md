@@ -13,10 +13,10 @@ tags:
 
 {{< tldr >}}
 [Caddy](https://caddyserver.com/) simplifies reverse proxying your homelab services by automating HTTPS certificate procurement and renewals.
-Using [DNS-01 challenges](https://letsencrypt.org/docs/challenge-types/#dns-01-challenge) and your own custom domain, you can serve local internal tools over valid TLS without opening router ports.
+Using [HTTP-01 challenges](https://letsencrypt.org/docs/challenge-types/#http-01-challenge) and your own custom domain, you can serve homelab services over valid TLS with simple local IP access controls.
 
 - **Automated TLS:** Issue and renew trusted [Let's Encrypt](https://letsencrypt.org/) certificates automatically with zero certificate renewal scripts.
-- **DNS-01 challenge:** Secure internal homelab services over HTTPS without exposing public ports on your home router.
+- **HTTP-01 challenge:** Forward ports 80 and 443 on your router so Caddy can prove domain ownership automatically.
 - **Concise Caddyfile:** Route subdomains to internal container ports in just three lines of clean configuration.
 - **Internal access control:** Restrict sensitive administrative dashboards to private local IP ranges.
 {{< /tldr >}}

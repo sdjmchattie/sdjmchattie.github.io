@@ -17,7 +17,7 @@ From [free-threaded execution](https://docs.python.org/3.14/howto/free-threading
 - **Free-threaded Python:** Run CPU-bound threads across multiple cores concurrently as GIL removal matures.
 - **Explicit lazy imports:** Reduce application startup times and memory footprints by deferring module loads until execution with [PEP 810](https://peps.python.org/pep-0810/).
 - **Template string literals:** Simplify structured string formatting and SQL/HTML injection protection with [PEP 750](https://peps.python.org/pep-0750/).
-- **Interpreter optimisations:** Benefit from tiered [JIT compilation](https://docs.python.org/3.13/whatsnew/3.13.html#whatsnew313-jit) improvements delivering faster runtime performance.
+- **Ergonomics and safety:** Benefit from deferred annotation evaluation with [PEP 649](https://peps.python.org/pep-0649/), a built-in `frozendict` via [PEP 814](https://peps.python.org/pep-0814/), and standardised sentinels via [PEP 661](https://peps.python.org/pep-0661/).
 {{< /tldr >}}
 
 Python continues to evolve at a breakneck pace, and the recent releases are bringing some of the most fundamental shifts the language has seen in years.

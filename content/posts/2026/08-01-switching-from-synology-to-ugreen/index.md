@@ -11,10 +11,10 @@ tags:
 ---
 
 {{< tldr >}}
-Upgrading from a [Synology DS418](https://www.synology.com/en-global/products/DS418) to a [UGREEN NASync DXP2800](https://nas-uk.ugreen.com/products/ugreen-2-bay-nas-storage-76tb) delivers massive hardware gains in CPU speed, RAM expandability, and networking throughput.
+Upgrading from a [Synology DS418](https://www.synology.com/en-global/products/DS418) to a [UGREEN NASync DXP2800](https://nas-uk.ugreen.com/products/ugreen-2-bay-nas-storage-76tb) delivers massive hardware gains in CPU speed and RAM expandability.
 While UGREEN's UGOS software is still maturing, containerised workarounds bridge the gap for self-hosting enthusiasts.
 
-- **Hardware leap:** Enjoy significant performance boosts with an [Intel N100](https://ark.intel.com/content/www/us/en/ark/products/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz.html) processor, DDR5 RAM, and [2.5GbE networking](https://en.wikipedia.org/wiki/2.5GBASE-T_and_5GBASE-T).
+- **Hardware leap:** Enjoy significant performance boosts with an [Intel N100](https://ark.intel.com/content/www/us/en/ark/products/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz.html) processor and DDR5 RAM.
 - **Storage versatility:** Combine high-capacity SATA hard drives with high-speed [NVMe](https://en.wikipedia.org/wiki/NVM_Express) M.2 SSD cache pools.
 - **Software maturity trade-off:** UGOS lacks the polished app ecosystem of Synology's [DSM](https://www.synology.com/en-global/dsm) but improves rapidly.
 - **Docker fills the gap:** Deploy missing ecosystem tools like backup daemons and media servers via [Docker](https://www.docker.com/) containers.
