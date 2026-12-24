@@ -93,28 +93,59 @@ My solution avoids full resimulation for every candidate by turning the patrol i
 ### Turning movement into jumps between turn points
 
 The key insight in the code is that the guard only changes direction at the cell directly in front of an obstacle, so it is sufficient to model how the guard “jumps” in straight lines from one right‑turn point to the next.
-I precompute a mapping from each potential right‑turn cell to the destination cell where the next turn will happen, considering the current obstacles.
-This “jump map” replaces step‑by‑step simulation with pointer chasing, which makes cycle detection a set membership problem instead of a full walk.
+I precompute a mapping from each `[turn_point, dir]` state (the cell and the guard's arrival direction) to the next `[dest, travel_dir]` state where the guard hits another obstacle.
+Keying by both cell and direction prevents collisions when a cell sits adjacent to more than one `#`, and makes cycle detection a `Set` lookup instead of a full walk.
 
-This function computes jumps created by a single blockage for all four directions.
-It starts at the cell you would occupy after turning right around the blockage, then scans forwards until hitting the next obstacle or the edge, recording the destination if that scan stays inside the grid.
+These helpers handle direction arithmetic, check for both fixed obstacles and an optional candidate blockage, and compute the result of a jump.
+When a guard hits an obstacle, `jump_from` resolves chained right turns (90°, 180°, 270°, and 360°).
+
+If all four directions are blocked, it returns a self-loop so a four-sided trap is still detected as a cycle.
+If the guard leaves the grid, `jump_from` returns `nil`, and `jumps_from_blockage` stores that explicit `nil` so candidate overrides shadow any stale pre-blockage jump during `merge`.
 
 ```ruby
 # ruby
-def jumps_from_blockage(blockage, grid)
+def turn_left(dir)
+  { n: :w, w: :s, s: :e, e: :n }[dir]
+end
+
+def opposite(dir)
+  { n: :s, e: :w, s: :n, w: :e }[dir]
+end
+
+def blocked?(loc, grid, extra_blockage = nil)
+  grid[loc] == '#' || loc == extra_blockage
+end
+
+def jump_from(turn_point, dir, grid, extra_blockage = nil)
+  travel_dir = dir
+  turns = 0
+
+  while blocked?(turn_point.move(travel_dir), grid, extra_blockage)
+    travel_dir = turn_right(travel_dir)
+    turns += 1
+    return [turn_point, dir] if turns == 4
+  end
+
+  dest = turn_point
+  loop do
+    n_loc = dest.move(travel_dir)
+    return nil if grid[n_loc].nil?
+    break if blocked?(n_loc, grid, extra_blockage)
+
+    dest = n_loc
+  end
+
+  [dest, travel_dir]
+end
+
+def jumps_from_blockage(blockage, grid, extra_blockage = nil)
   jumps = {}
 
   [:n, :e, :s, :w].each do |dir|
-    turn_point = blockage.move(turn_right(dir))
-    dest = turn_point
+    turn_point = blockage.move(opposite(dir))
+    next unless ['.', '^'].include?(grid[turn_point])
 
-    while ['.', '^'].include?(grid[n_loc = dest.move(dir)])
-      dest = n_loc
-    end
-
-    next_to_blockage = turn_point == dest
-    went_off_grid = grid[n_loc].nil?
-    jumps[turn_point] = dest unless next_to_blockage || went_off_grid
+    jumps[[turn_point, dir]] = jump_from(turn_point, dir, grid, extra_blockage)
   end
 
   jumps
@@ -125,14 +156,18 @@ end
 
 Rather than consider every open cell, I restrict candidates to the cells the guard actually visited in part one, excluding the starting position.
 Placing a `#` anywhere else cannot affect the patrol if the guard would never pass it anyway, and the code takes advantage of that fact for speed.
-For each candidate, I generate override jumps as if that candidate were a new blockage, then merge them over the baseline jump map built from the original obstacles.
-There is also a small pass that seeds extra override edges along straight runs where turning right would lead towards the new blockage, so the merged map accurately reflects how the patrol would flow with the added `#` in place.
+For each candidate, I generate `override_jumps` with the candidate passed as `extra_blockage`, so chained right turns treat the new `#` as blocked without mutating the grid.
+Explicit `nil` entries stay in `override_jumps` so `jumps.merge(override_jumps)` shadows stale pre-blockage paths instead of letting the guard teleport through the new obstacle.
+
+There is also a small pass walking backwards along each straight ray from the candidate blockage.
+At every open cell along that ray, any arrival direction that turns right (once, twice, or three times) into the ray would previously have walked through the new blockage, so its `[loc, approach]` entry is overridden.
+When `loc` sits right next to the new blockage (`loc == dest`), the override calls `jump_from` with `extra_blockage` set so immediate chained turns resolve accurately too.
 
 ### Cycle detection by following jumps
 
 To test a placement, I do not rerun the stepwise simulation.
-Instead, I walk the jump map from the starting direction up to the first obstruction, then repeatedly follow jump edges while tracking visited turn points in a `Set`.
-If I see a turn point again, a loop exists, and that candidate counts as valid.
+Instead, I walk north from the starting cell up to the first obstruction (or return `nil` if the guard leaves the grid), then follow jump edges while tracking visited `[loc, dir]` states in a `Set`.
+If a `[loc, dir]` state repeats, a loop exists and that candidate counts as valid; if the lookup yields `nil`, the guard escaped.
 
 Here is the complete structure of part two, excluding the grid helper which was covered briefly in [Day 4]({{< relref "09-20-aoc-2024-ruby-day-04" >}}).
 
@@ -148,36 +183,46 @@ def part2(file_contents)
   start_loc = grid.find('^').first
 
   marked.find('X').reject { |x| x == start_loc }.count do |blockage|
-    override_jumps = jumps_from_blockage(blockage, grid)
+    override_jumps = jumps_from_blockage(blockage, grid, blockage)
 
     [:n, :e, :s, :w].each do |dir|
-      dest = blockage.move(dir)
+      back_dir = opposite(dir)
+      dest = blockage.move(back_dir)
       loc = dest
-      next if grid[loc] == '#'
 
-      adj_dir = turn_right(dir)
-      loc = loc.move(dir)
       while ['.', '^'].include?(grid[loc])
-        adjacent = loc.move(adj_dir)
-        override_jumps[loc] = dest if grid[adjacent] == '#'
-        loc = loc.move(dir)
+        approach = turn_left(dir)
+        while approach != dir && grid[loc.move(approach)] == '#'
+          override_jumps[[loc, approach]] =
+            if loc == dest
+              jump_from(loc, approach, grid, blockage)
+            else
+              [dest, dir]
+            end
+          approach = turn_left(approach)
+        end
+
+        loc = loc.move(back_dir)
       end
     end
 
     loc = start_loc
-    until grid[n_loc = loc.move(:n)] == '#' || n_loc == blockage
+    n_loc = loc.move(:n)
+    while ['.', '^'].include?(grid[n_loc]) && n_loc != blockage
       loc = n_loc
+      n_loc = loc.move(:n)
     end
+    state = grid[n_loc].nil? ? nil : [loc, :n]
 
     jump_map = jumps.merge(override_jumps)
     seen = Set.new
 
-    until seen.include?(loc) || loc.nil?
-      seen << loc
-      loc = jump_map[loc]
+    until state.nil? || seen.include?(state)
+      seen << state
+      state = jump_map[state]
     end
 
-    seen.include?(loc)
+    seen.include?(state)
   end
 end
 ```
