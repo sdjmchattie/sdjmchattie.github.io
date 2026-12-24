@@ -14,13 +14,13 @@ tags:
 
 {{< tldr >}}
 Sprinkling `async` and `await` across Python code doesn't automatically deliver high performance or concurrency.
-Avoiding common `asyncio` pitfalls keeps your event loop responsive, prevents swallowed exceptions, and helps you handle heavy I/O loads cleanly.
+Avoiding common [`asyncio`](https://docs.python.org/3/library/asyncio.html) pitfalls keeps your event loop responsive, prevents swallowed exceptions, and helps you handle heavy I/O loads cleanly.
 
-- **Use async-native libraries:** Choose `aiohttp` and `asyncio.sleep()` over blocking calls like `requests` and `time.sleep()`, and share an `aiohttp.ClientSession` across concurrent requests.
-- **Offload blocking and CPU-bound work:** Move synchronous I/O to worker threads with `asyncio.to_thread()`, and use `ProcessPoolExecutor` for heavy CPU-bound computation.
-- **Run tasks concurrently and safely:** Combine `asyncio.gather(..., return_exceptions=True)` or Python 3.11's `asyncio.TaskGroup` so failures aren't silently lost.
-- **Throttle concurrency:** Cap simultaneous operations with `asyncio.Semaphore` to avoid overwhelming APIs or exhausting connection pools.
-- **Track every coroutine and task:** Always `await` coroutines, keep references to tasks created with `asyncio.create_task()`, or attach done callbacks so exceptions aren't swallowed.
+- **Use async-native libraries:** Choose [`aiohttp`](https://docs.aiohttp.org/en/stable/) and [`asyncio.sleep()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.sleep) over blocking calls like [`requests`](https://requests.readthedocs.io/en/latest/) and [`time.sleep()`](https://docs.python.org/3/library/time.html#time.sleep), and share an [`aiohttp.ClientSession`](https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession) across concurrent requests.
+- **Offload blocking and CPU-bound work:** Move synchronous I/O to worker threads with [`asyncio.to_thread()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread), and use [`ProcessPoolExecutor`](https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.ProcessPoolExecutor) for heavy CPU-bound computation.
+- **Run tasks concurrently and safely:** Combine [`asyncio.gather(..., return_exceptions=True)`](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather) or Python 3.11's [`asyncio.TaskGroup`](https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup) so failures aren't silently lost.
+- **Throttle concurrency:** Cap simultaneous operations with [`asyncio.Semaphore`](https://docs.python.org/3/library/asyncio-sync.html#asyncio.Semaphore) to avoid overwhelming APIs or exhausting connection pools.
+- **Track every coroutine and task:** Always `await` coroutines, keep references to tasks created with [`asyncio.create_task()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task), or attach done callbacks so exceptions aren't swallowed.
 {{< /tldr >}}
 
 Adding `async` and `await` to a Python function feels like an easy win.
@@ -31,7 +31,7 @@ This post covers seven practical tips to help you avoid the common pitfalls and 
 ## How Async Python Works
 
 Before the tips, it's worth understanding the model.
-Python's `asyncio` is single-threaded.
+Python's [`asyncio`](https://docs.python.org/3/library/asyncio.html) is single-threaded.
 There is one event loop, running in one thread, executing one task at a time.
 
 The key to concurrency is that tasks cooperate.
@@ -53,7 +53,7 @@ That is the root cause of most async performance problems.
 
 The most common mistake is using synchronous libraries inside async code.
 
-Consider making an HTTP request with `requests`:
+Consider making an HTTP request with [`requests`](https://requests.readthedocs.io/en/latest/):
 
 ```python
 import asyncio
@@ -70,10 +70,10 @@ async def main():
     )
 ```
 
-Even though `gather()` is used here (see Tip 4), the requests are not concurrent.
+Even though [`gather()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather) is used here (see Tip 4), the requests are not concurrent.
 `requests.get()` is a synchronous blocking call. It holds the event loop hostage until the response arrives, so the second fetch doesn't start until the first finishes.
 
-The fix is to use a library written for async, like `aiohttp`:
+The fix is to use a library written for async, like [`aiohttp`](https://docs.aiohttp.org/en/stable/):
 
 ```python
 import asyncio
@@ -93,10 +93,11 @@ async def main():
 
 Now both requests are in flight at the same time.
 While waiting for one response, the event loop progresses the other.
+Sharing a single [`aiohttp.ClientSession`](https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientSession) across concurrent requests lets `aiohttp` reuse connections instead of creating a new pool per call.
 
-The same principle applies to `time.sleep()`.
+The same principle applies to [`time.sleep()`](https://docs.python.org/3/library/time.html#time.sleep).
 It blocks the thread and freezes the event loop.
-Replace it with `await asyncio.sleep()`, which yields control while the timer runs.
+Replace it with `await` [`asyncio.sleep()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.sleep), which yields control while the timer runs.
 
 ```python
 # Blocks everything:
@@ -116,7 +117,7 @@ Sometimes you can't avoid a synchronous library.
 Legacy code, third-party SDKs, or C extensions may only offer blocking APIs.
 The fix is to run them in a thread pool so the event loop isn't stalled.
 
-Python 3.9+ ships `asyncio.to_thread()` for exactly this:
+Python 3.9+ ships [`asyncio.to_thread()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread) for exactly this:
 
 ```python
 import asyncio
@@ -180,7 +181,7 @@ Or, if you want it to run concurrently without blocking the current function, sc
 asyncio.create_task(send_notification(order_id))
 ```
 
-Be aware of the exception-handling implications of `create_task()`, which are covered in Tip 7.
+Be aware of the exception-handling implications of [`create_task()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task), which are covered in Tip 7.
 
 ## Tip 4: Run Tasks Concurrently with `asyncio.gather()`
 
@@ -230,7 +231,7 @@ With this approach every result or exception is captured, and you can decide how
 
 ## Tip 5: Use `TaskGroup` for Safer Concurrency (Python 3.11+)
 
-`asyncio.TaskGroup` is the modern alternative to `gather()`, introduced in Python 3.11.
+[`asyncio.TaskGroup`](https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup) is the modern alternative to `gather()`, introduced in Python 3.11.
 It uses a context manager to group tasks and provides cleaner error semantics.
 
 ```python
@@ -256,7 +257,7 @@ If you're on Python 3.11 or later, prefer `TaskGroup` for most concurrent worklo
 `gather()` and `TaskGroup` will launch all tasks immediately.
 If you have hundreds of URLs to fetch or files to process, that means hundreds of simultaneous connections, which can overwhelm an API, exhaust a connection pool, or get your IP rate-limited.
 
-`asyncio.Semaphore` solves this by capping how many tasks run at once:
+[`asyncio.Semaphore`](https://docs.python.org/3/library/asyncio-sync.html#asyncio.Semaphore) solves this by capping how many tasks run at once:
 
 ```python
 import asyncio
@@ -341,7 +342,7 @@ For CPU work you need parallelism: multiple cores running simultaneously.
 Python threads can help in some cases, since the GIL is released during I/O and C extensions, and Python 3.13 introduced a free-threaded mode that reduces GIL contention further.
 But for pure Python CPU work, threads compete on the GIL and don't truly run in parallel.
 
-The right tool for CPU-bound parallelism is `concurrent.futures.ProcessPoolExecutor`, which distributes work across multiple processes:
+The right tool for CPU-bound parallelism is [`concurrent.futures.ProcessPoolExecutor`](https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.ProcessPoolExecutor), which distributes work across multiple processes:
 
 ```python
 import asyncio

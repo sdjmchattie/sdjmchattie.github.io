@@ -15,23 +15,23 @@ tags:
 ---
 
 {{< tldr >}}
-Google's Agent Development Kit (ADK) introduces a hierarchical, code-first approach to building multi-agent AI applications.
-By adopting an "agents all the way down" philosophy and providing a visual Dev UI, it offers a modular alternative to graph-based frameworks like LangGraph.
+Google's [Agent Development Kit (ADK)](https://adk.dev/) introduces a hierarchical, code-first approach to building multi-agent AI applications.
+By adopting an "agents all the way down" philosophy and providing a visual Dev UI, it offers a modular alternative to graph-based frameworks like [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview).
 
-- **Hierarchical modularity:** Keep each agent in a self-contained Python module and delegate dynamically to sub-agents with `AgentTool` and `LlmAgent`.
-- **Deterministic workflow agents:** Orchestrate predictable pipelines without LLM routing using `SequentialAgent`, `ParallelAgent`, and `LoopAgent`.
-- **Integrated Dev UI:** Launch `adk web` during development to inspect the agent tree, live state, artefacts, and sub-agent input/output traces.
-- **Gemini ecosystem fit:** Model-agnostic in principle, yet heavily optimised for Gemini models, Vertex AI, and one-command Cloud deployment.
+- **Hierarchical modularity:** Keep each agent in a self-contained Python module and delegate dynamically to sub-agents with [`AgentTool`](https://adk.dev/tools-custom/function-tools/#agent-tool) and [`LlmAgent`](https://adk.dev/agents/llm-agents/).
+- **Deterministic workflow agents:** Orchestrate predictable pipelines without LLM routing using [`SequentialAgent`](https://adk.dev/agents/workflow-agents/sequential-agents/), [`ParallelAgent`](https://adk.dev/agents/workflow-agents/parallel-agents/), and [`LoopAgent`](https://adk.dev/agents/workflow-agents/loop-agents/).
+- **Integrated Dev UI:** Launch [`adk web`](https://adk.dev/runtime/web-interface/) during development to inspect the agent tree, live state, artefacts, and sub-agent input/output traces.
+- **Gemini ecosystem fit:** Model-agnostic in principle, yet heavily optimised for [Gemini](https://aistudio.google.com/docs) models, [Vertex AI](https://docs.cloud.google.com/gemini/platform), and one-command Cloud deployment.
 {{< /tldr >}}
 
-If you've spent any time building agentic systems lately, you're likely familiar with LangGraph.
+If you've spent any time building agentic systems lately, you're likely familiar with [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview).
 It's a powerful framework that treats agents as nodes in a graph, connected by edges that define the flow of execution and state.
 It's robust, explicit, and extremely capable once you get the hang of it.
 
-Google recently released the **Agent Development Kit (ADK)**, and it brings a refreshingly different perspective.
+Google recently released the **[Agent Development Kit (ADK)](https://adk.dev/)**, and it brings a refreshingly different perspective.
 Where LangGraph feels like building a circuit board, ADK feels like building a library.
 It's a code-first, modular framework that prioritises clean separation and hierarchical delegation.
-ADK is model-agnostic in principle, but it's Google's own framework and is heavily optimised for Gemini models and Vertex AI.
+ADK is model-agnostic in principle, but it's Google's own framework and is heavily optimised for [Gemini](https://aistudio.google.com/docs) models and [Vertex AI](https://docs.cloud.google.com/gemini/platform).
 
 In this post, we'll look at how ADK works and why it might be a compelling alternative for those already comfortable with LangGraph.
 
@@ -50,8 +50,8 @@ ADK gives you two distinct patterns for multi-agent systems, which is where it b
 
 ### LLM-driven delegation
 
-The first pattern is dynamic delegation via the **`AgentTool`**.
-You can take any agent and wrap it as a tool, which means a root `LlmAgent` can call a research agent just as easily as it'd call a search function.
+The first pattern is dynamic delegation via the **[`AgentTool`](https://adk.dev/tools-custom/function-tools/#agent-tool)**.
+You can take any agent and wrap it as a tool, which means a root [`LlmAgent`](https://adk.dev/agents/llm-agents/) can call a research agent just as easily as it'd call a search function.
 That research agent could, in turn, have its own database agent or web scraper agent as tools.
 
 This "agents all the way down" approach leads to a very natural hierarchy.
@@ -63,9 +63,9 @@ The LLM at the top decides at runtime which sub-agents to invoke and in what ord
 The second pattern is explicit, deterministic orchestration using ADK's three built-in workflow agent types.
 These don't require an LLM to make routing decisions at all:
 
-- **`SequentialAgent`** runs its sub-agents in a fixed order, one after another. This is an assembly-line pattern: stage one feeds into stage two, and so on.
-- **`ParallelAgent`** runs its sub-agents concurrently and merges the results. Useful when multiple independent tasks can be done at the same time.
-- **`LoopAgent`** runs its sub-agents repeatedly until a termination condition is met, making it well suited to iterative refinement workflows.
+- **[`SequentialAgent`](https://adk.dev/agents/workflow-agents/sequential-agents/)** runs its sub-agents in a fixed order, one after another. This is an assembly-line pattern: stage one feeds into stage two, and so on.
+- **[`ParallelAgent`](https://adk.dev/agents/workflow-agents/parallel-agents/)** runs its sub-agents concurrently and merges the results. Useful when multiple independent tasks can be done at the same time.
+- **[`LoopAgent`](https://adk.dev/agents/workflow-agents/loop-agents/)** runs its sub-agents repeatedly until a termination condition is met, making it well suited to iterative refinement workflows.
 
 Knowing when to reach for `AgentTool` versus one of these workflow agents is one of the key design decisions in ADK.
 If the routing logic is predictable and you can specify it upfront, a workflow agent is simpler and more efficient.
@@ -74,7 +74,7 @@ If the routing needs to adapt based on the content of the conversation, `AgentTo
 ## The Dev UI: Debugging Made Visual
 
 If you've ever tried to debug a complex LangGraph execution, you know it can involve a lot of log-diving or reliance on external tracing tools like LangSmith.
-ADK simplifies this with its built-in **Dev UI**, launched via `adk web`.
+ADK simplifies this with its built-in **Dev UI**, launched via [`adk web`](https://adk.dev/runtime/web-interface/).
 
 The Dev UI provides a local website (served on port 4200) where you can have a direct conversation with your agents.
 But it's more than just a chat interface.
