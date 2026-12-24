@@ -25,8 +25,8 @@ If you've been busy writing code, you might have missed the massive structural c
 In this post, I explore the most impactful new features that will change how you write and architect your Python applications.
 
 Specifically, I'll be covering:
-*   **Python 3.14**: The end of the GIL, template string literals, deferred evaluation of annotations, and REPL improvements.
-*   **Python 3.15**: Explicit lazy imports, the built-in `frozendict`, unpacking in comprehensions, and standardised sentinel objects.
+*   **Python 3.14**: The end of the GIL, template string literals, [deferred evaluation of annotations](https://peps.python.org/pep-0649/), and REPL improvements.
+*   **Python 3.15**: Explicit lazy imports, the built-in [`frozendict`](https://peps.python.org/pep-0814/), unpacking in comprehensions, and [standardised sentinel objects](https://peps.python.org/pep-0661/).
 
 ## Python 3.14
 
