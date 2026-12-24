@@ -64,7 +64,7 @@ Here are several examples of syntactically legal email addresses under [RFC 5322
 
 ```text
 "john doe"@example.com
-user+newsletter.tag@example.co.uk
+user+tag@localhost
 customer/department=shipping@example.com
 !#$%&'*+-/=?^_`{|}~@example.com
 john(comment)doe@example.com
@@ -72,7 +72,7 @@ admin@[192.168.1.1]
 ```
 
 The local-part (the portion before the `@`) permits quoted strings containing whitespace, unescaped punctuation, subaddressing tags, and embedded comments in parentheses.
-It even permits raw IP literals enclosed in square brackets for the domain portion.
+The domain portion also permits single-label hosts without a top-level domain, as well as raw IP literals enclosed in square brackets.
 
 A regular expression capable of parsing the complete [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322) specification requires recursive parsing for folding whitespace and nested comments.
 In fact, a fully RFC-compliant regular expression runs to several thousand characters in length and remains virtually unmaintainable.
@@ -130,7 +130,9 @@ def check_and_normalise_email(raw_email: str) -> str:
         raise ValueError(f"Invalid email address provided: {exc}") from exc
 ```
 
-The library automatically handles quoted strings, normalises internationalised domain names to ASCII [Punycode](https://en.wikipedia.org/wiki/Punycode), and rejects ReDoS-inducing structures.
+The library rejects ReDoS-inducing structures and returns a Unicode-normalised address on `email_info.normalized`.
+If you need ASCII [Punycode](https://en.wikipedia.org/wiki/Punycode) for the domain or full address, inspect `email_info.ascii_domain` or `email_info.ascii_email` instead (the latter is `None` when the local-part contains non-ASCII characters).
+Quoted local-parts are rejected by default, so pass `allow_quoted_local=True` if your application explicitly needs to accept them.
 
 However, remember the most important architectural rule of email handling: **syntax validation is not identity verification**.
 A syntactically valid address might not exist, might belong to a different user, or might bounce immediately.
@@ -223,7 +225,7 @@ def validate_outbound_url(target_url: str) -> bool:
     """Ensure an untrusted URL targets only public, routable IP destinations."""
     parsed = urlsplit(target_url)
 
-    # Restrict schemes strictly to secure HTTP
+    # Restrict schemes to HTTP and HTTPS
     if parsed.scheme not in ("http", "https"):
         raise ValueError(f"Unsupported scheme: {parsed.scheme}")
 
@@ -241,13 +243,8 @@ def validate_outbound_url(target_url: str) -> bool:
         ip_str = entry[4][0]
         ip_obj = ipaddress.ip_address(ip_str)
 
-        # Reject private, loopback, link-local, and reserved networks
-        if (
-            ip_obj.is_private
-            or ip_obj.is_loopback
-            or ip_obj.is_link_local
-            or ip_obj.is_reserved
-        ):
+        # Reject non-global (including CGNAT) and multicast addresses
+        if not ip_obj.is_global or ip_obj.is_multicast:
             raise PermissionError(f"Prohibited destination address: {ip_obj}")
 
     return True
