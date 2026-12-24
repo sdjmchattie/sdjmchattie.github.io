@@ -28,7 +28,7 @@ But real workflows often span multiple stages, where each stage produces output 
 The pipeline pattern I describe here isn't an official LangGraph pattern — it's an architecture I've designed to solve that coordination problem, using LangGraph's building blocks to compose several smaller graphs into a larger system with a shared state model that carries results forward across all of them.
 
 This is part of a series of posts on LangGraph.
-If you are new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you are new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 All code examples are drawn from my [LangGraphPipeline](https://github.com/sdjmchattie/LangGraphPipeline) repository, where you can explore the full implementation.
 
 ## What Is the Pipeline Pattern?
@@ -292,9 +292,9 @@ The ideas to take away are:
 - Use a separate intent graph to classify user input and route to the right stage — and design it to be replaceable with an LLM-backed version when you're ready.
 - Build an orchestrator to thread state in and out of each step graph and persist it between sessions.
 
-Because each step graph is isolated, you can add [human-in-the-loop interrupts]({{< relref "11-29-human-feedback-in-langgraph" >}}),
-[structured output]({{< relref "01-31-structured-output-in-langgraph" >}}),
-or [tools]({{< relref "03-14-using-tools-in-langgraph" >}}) to any individual stage without touching the others.
+Because each step graph is isolated, you can add [human-in-the-loop interrupts]({{< ref "11-29-human-feedback-in-langgraph" >}}),
+[structured output]({{< ref "01-31-structured-output-in-langgraph" >}}),
+or [tools]({{< ref "03-14-using-tools-in-langgraph" >}}) to any individual stage without touching the others.
 
 Browse the [LangGraph]({{< ref "/tags/langgraph" >}}) tag for more posts in this series.
 Happy coding!

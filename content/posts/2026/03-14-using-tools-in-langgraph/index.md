@@ -28,7 +28,7 @@ By giving an LLM access to tools, you turn it from a system that is frozen in ti
 In this post we will build a LangGraph agent that uses tools, and explore every piece of the pattern you will need.
 
 This is part of a series of posts on LangGraph.
-If you are new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you are new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 
 ## What Is a Tool?
 
@@ -149,7 +149,7 @@ from langgraph.prebuilt import tools_condition
 ```
 
 `tools_condition` returns `"tools"` when the last message has tool calls, and `END` when it does not.
-This is the same conditional edge pattern from the [flow control post]({{< relref "10-25-flow-control-in-langgraph" >}}), just without needing to write the routing function yourself.
+This is the same conditional edge pattern from the [flow control post]({{< ref "10-25-flow-control-in-langgraph" >}}), just without needing to write the routing function yourself.
 
 ## Wiring the Loop
 
@@ -231,7 +231,7 @@ The core pattern is:
 - Use `tools_condition` and a loop edge to let the LLM call tools as many times as it needs.
 
 If you want a quick start without wiring the graph manually, LangGraph's `create_react_agent` helper builds the same structure in a single line.
-But understanding each piece means you can extend it, add human-in-the-loop steps like those covered in the [human feedback post]({{< relref "11-29-human-feedback-in-langgraph" >}}), or swap in custom routing logic as your needs grow.
+But understanding each piece means you can extend it, add human-in-the-loop steps like those covered in the [human feedback post]({{< ref "11-29-human-feedback-in-langgraph" >}}), or swap in custom routing logic as your needs grow.
 
 Browse the [LangGraph]({{< ref "/tags/langgraph" >}}) tag for more posts in this series.
 Happy coding!

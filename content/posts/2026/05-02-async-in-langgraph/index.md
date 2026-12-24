@@ -24,7 +24,7 @@ Leveraging `ainvoke()`, `astream()`, and async tool definitions unlocks non-bloc
 - **Replay safety:** Ensure state updates and side effects remain deterministic when running graphs under asynchronous checkpoints.
 {{< /tldr >}}
 
-In [Seven Tips for Performant Async Python]({{< relref "04-11-async-python-done-right" >}}) I focused on plain `asyncio`.
+In [Seven Tips for Performant Async Python]({{< ref "04-11-async-python-done-right" >}}) I focused on plain `asyncio`.
 That's the right place to start, because LangGraph doesn't replace Python's event loop or make blocking code magically concurrent.
 If an async LangGraph node calls a blocking library, the graph still waits.
 If you fan out too much work without limits, you can still overload an API.
@@ -35,19 +35,19 @@ We'll keep the core async lessons, then layer on the LangGraph-specific parts th
 I'll mention streaming where it matters, but save the full walkthrough for a near-future post in this series.
 
 This is part of a series of posts on LangGraph.
-If you're new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you're new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 
 ## What Still Applies from Plain Async Python
 
 The core model hasn't changed.
-As I explained in [How Async Python Works]({{< relref "04-11-async-python-done-right#how-async-python-works" >}}), the event loop only gets a chance to do something else when your code reaches an `await`.
+As I explained in [How Async Python Works]({{< ref "04-11-async-python-done-right#how-async-python-works" >}}), the event loop only gets a chance to do something else when your code reaches an `await`.
 LangGraph builds orchestration on top of that model, but it doesn't bypass it.
 Your graph can schedule work neatly, yet the actual concurrency still depends on the same underlying Python rules.
 
 That means the old pitfalls still matter.
-If you call a synchronous HTTP client inside an async node, you've recreated the exact problem described in [Tip 1: Use Async-Native Libraries]({{< relref "04-11-async-python-done-right#tip-1-use-async-native-libraries" >}}).
+If you call a synchronous HTTP client inside an async node, you've recreated the exact problem described in [Tip 1: Use Async-Native Libraries]({{< ref "04-11-async-python-done-right#tip-1-use-async-native-libraries" >}}).
 The node may be declared with `async def`, but the event loop is still blocked until that library returns.
-Likewise, if you need to make dozens of requests inside a node, backpressure still matters, which is why [Tip 6: Control Concurrency with asyncio.Semaphore]({{< relref "04-11-async-python-done-right#tip-6-control-concurrency-with-asynciosemaphore" >}}) carries over cleanly into LangGraph.
+Likewise, if you need to make dozens of requests inside a node, backpressure still matters, which is why [Tip 6: Control Concurrency with asyncio.Semaphore]({{< ref "04-11-async-python-done-right#tip-6-control-concurrency-with-asynciosemaphore" >}}) carries over cleanly into LangGraph.
 
 The easiest way to think about it is this: LangGraph helps you structure concurrent workflows, but it doesn't excuse you from writing good async Python.
 You still want async-native libraries for I/O-bound work.
@@ -68,7 +68,7 @@ That's an important capability to know exists, but I'll leave the full streaming
 
 LangGraph also has an opinionated tool story.
 If the LLM is deciding which actions to take, `ToolNode` can execute multiple requested tools in parallel automatically.
-That's very convenient, but it introduces the same shared-state problem discussed in [Concurrent Nodes in LangGraph]({{< relref "03-21-concurrent-nodes-in-langgraph" >}}).
+That's very convenient, but it introduces the same shared-state problem discussed in [Concurrent Nodes in LangGraph]({{< ref "03-21-concurrent-nodes-in-langgraph" >}}).
 When parallel branches or parallel tool calls write to the same key, you still need a reducer or you'll lose data.
 
 One more piece matters in production: persistence and durable execution.
@@ -171,7 +171,7 @@ That deserves its own treatment though, so I'll cover it properly in the near fu
 Notice what we didn't do here.
 We didn't use `ToolNode`, because the LLM isn't choosing actions in this example.
 The graph itself already knows it should fetch every URL in `state["urls"]`.
-If the LLM needs to decide which lookups to perform, then the better fit is the tool-calling pattern from [Using Tools in LangGraph]({{< relref "03-14-using-tools-in-langgraph" >}}), ideally with async tools where the underlying work is also I/O-bound.
+If the LLM needs to decide which lookups to perform, then the better fit is the tool-calling pattern from [Using Tools in LangGraph]({{< ref "03-14-using-tools-in-langgraph" >}}), ideally with async tools where the underlying work is also I/O-bound.
 
 ## Where Async Tools Fit
 

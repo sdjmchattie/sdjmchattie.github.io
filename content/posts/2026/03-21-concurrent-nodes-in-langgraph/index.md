@@ -28,7 +28,7 @@ LangGraph supports this natively with concurrent nodes, but there is a subtle ca
 In this post we will explore how concurrency works, what goes wrong when you are not careful, and how reducers fix it.
 
 This is part of a series of posts on LangGraph.
-If you are new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you are new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 
 ## When to Reach for Concurrency
 
