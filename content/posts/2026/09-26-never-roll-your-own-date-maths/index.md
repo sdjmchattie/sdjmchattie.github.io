@@ -119,7 +119,7 @@ Does it mean 2,419,200 seconds or 2,678,400 seconds?
 You cannot answer that question without knowing the specific starting date and calendar year.
 
 In fixed elapsed-time conventions, a week is the largest unit treated as having a constant length (seven 24-hour days, or 604,800 seconds).
-On a civil calendar, however, a week spanning a Daylight Saving Time transition lasts 167 hours in spring or 169 hours in autumn.
+On a civil calendar, however, a week spanning a typical one-hour Daylight Saving Time transition lasts 167 hours in spring or 169 hours in autumn (or 167.5 and 168.5 hours where the offset changes by 30 minutes, as on Lord Howe Island).
 The moment you step higher into months or years, even that fixed-duration convention breaks down.
 
 This design reality explains why Python's standard `timedelta` tops out at `weeks`, deliberately omitting `months` and `years`:
