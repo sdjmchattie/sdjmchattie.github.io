@@ -5,7 +5,7 @@ description: |-
   Learn how to set up Backrest and Restic in Docker for automated, deduplicated backups.
   Discover how to configure repos and plans, optimise pack sizes for SMR drives, and select the right filesystems.
 slug: "backrest-backup-guide"
-image: "/images/posts/2026/08-29-backrest-backup-guide.png"
+image: "/images/posts/2026/08-29-backrest-backup-guide.jpg"
 tags:
   - "Self Hosting"
   - "Docker"

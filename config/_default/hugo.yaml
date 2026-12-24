@@ -2,12 +2,12 @@ baseURL: https://stuart.mchattie.net/
 locale: en-gb
 enableGitInfo: true
 enableRobotsTXT: true
+ignoreFiles:
+  - '\.mmd$'
 markup:
   highlight:
     guessSyntax: true
   goldmark:
-    renderer:
-      unsafe: true
     extensions:
       passthrough:
         enable: true
@@ -32,16 +32,16 @@ outputs:
     - "JSON"
   page:
     - "HTML"
-    - "RSS"
 pagination:
   pagerSize: 12
 permalinks:
   page:
     posts: /posts/:year/:month/:day/:slug/
-preserveTaxonomyNames: true
 services:
   googleAnalytics:
     id: G-34WM07R68F
+  rss:
+    limit: 20
 taxonomies:
   tag: tags
 theme: hugo-profile

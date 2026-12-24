@@ -5,7 +5,7 @@ description: |-
   Earlier this year I benchmarked Claude Code and OpenAI's Codex on recreating QBasic Gorillas in Godot 4.
   Now, Google's flagship Gemini 3.1 Pro model takes on the exact same challenge.
 slug: revisiting-gorillas-with-gemini-3-1-pro
-image: /images/posts/2026/09-12-revisiting-gorillas-with-gemini-3-1-pro.png
+image: /images/posts/2026/09-12-revisiting-gorillas-with-gemini-3-1-pro.jpg
 tags:
   - Agentic AI
   - Developer Tools

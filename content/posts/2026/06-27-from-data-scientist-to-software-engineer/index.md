@@ -2,11 +2,10 @@
 date: 2026-06-27
 title: "From Insight to Production: Software Engineering Habits for Data Scientists"
 description: |-
-  Transitioning from exploratory data analysis to building robust software requires adopting key engineering practices.
-  In this guide, I share five fundamental software engineering habits that data scientists can adopt to make their code more modular, testable, and reproducible.
-  Learn how to build systems that others can run, extend, and deploy with confidence.
+  Adopt five software engineering habits to turn data science notebooks into production code.
+  Covers packages, logging, testing, config, and dependency pinning.
 slug: from-data-scientist-to-software-engineer
-image: /images/posts/2026/06-27-from-data-scientist-to-software-engineer.png
+image: /images/posts/2026/06-27-from-data-scientist-to-software-engineer.jpg
 tags:
   - Python
   - Developer Tools

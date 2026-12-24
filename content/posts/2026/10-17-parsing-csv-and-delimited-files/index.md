@@ -5,7 +5,7 @@ description: |-
   Explore why parsing CSV and delimited text files is far more treacherous than simple string splitting.
   Uncover the cascading failures of RFC 4180 quote escaping, multiline cells, byte order marks, ragged rows, and dangerous formula injection exploits.
 slug: parsing-csv-and-delimited-files
-image: /images/posts/2026/10-17-parsing-csv-and-delimited-files.png
+image: /images/posts/2026/10-17-parsing-csv-and-delimited-files.jpg
 tags:
   - Software Pitfalls
   - Python
