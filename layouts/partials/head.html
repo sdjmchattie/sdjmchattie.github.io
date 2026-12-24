@@ -38,6 +38,48 @@
 <link rel="stylesheet" href="{{ .Site.Params.staticPath }}/css/footer.css" media="all">
 
 <!-- theme -->
+<script>
+    (function () {
+        {{- if (eq .Site.Params.theme.defaultTheme "light") }}
+        var isDark = false;
+        localStorage.setItem("pref-theme", "light");
+        {{- else if (eq .Site.Params.theme.defaultTheme "dark") }}
+        var isDark = true;
+        localStorage.setItem("pref-theme", "dark");
+        {{- else }}
+        var pref = localStorage.getItem("pref-theme");
+        var isDark = pref === "dark" || (pref !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        {{- end }}
+
+        function applyTheme(target) {
+            if (!target) return;
+            target.classList.toggle("dark", isDark);
+        }
+
+        // Apply immediately to <html> to prevent a light-mode flash
+        applyTheme(document.documentElement);
+
+        if (document.body) {
+            applyTheme(document.body);
+        } else {
+            var bodySynced = false;
+            var themeObserver = null;
+            var syncBodyTheme = function () {
+                if (bodySynced || !document.body) return;
+                bodySynced = true;
+                if (themeObserver) {
+                    themeObserver.disconnect();
+                }
+                applyTheme(document.body);
+            };
+            if (window.MutationObserver) {
+                themeObserver = new MutationObserver(syncBodyTheme);
+                themeObserver.observe(document.documentElement, { childList: true });
+            }
+            document.addEventListener("DOMContentLoaded", syncBodyTheme, { once: true });
+        }
+    })();
+</script>
 <link rel="stylesheet" href="{{ .Site.Params.staticPath }}/css/theme.css" media="all">
 
 <style>
