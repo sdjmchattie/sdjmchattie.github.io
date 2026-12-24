@@ -116,7 +116,7 @@ Once your container is running, open your browser and navigate to `http://<your-
 
 ```mermaid
 flowchart LR
-    Step1["1. Secure Web UI<br/>Set Admin Username & Password"] --> Step2["2. Create Repository<br/>Set Storage Path & Password"] --> Step3["3. Create Plan<br/>Set Sources, Cron & Retention"]
+    Step1["1. Secure Web UI\nSet Admin Username & Password"] --> Step2["2. Create Repository\nSet Storage Path & Password"] --> Step3["3. Create Plan\nSet Sources, Cron & Retention"]
 ```
 
 ### 1. Secure your Web UI
