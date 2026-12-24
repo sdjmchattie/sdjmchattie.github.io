@@ -25,7 +25,7 @@ Consistency and quality are the foundations of maintainable Python code.
 As projects grow and teams expand, maintaining these standards becomes increasingly challenging without the right tools.
 Ruff is an extremely fast linter and code formatter written in Rust that helps teams improve their code quality while ensuring consistency across the entire codebase.
 It replaces multiple tools like Flake8, isort, and Black with a single unified solution.
-In this post, we'll explore how to install Ruff, configure it for your projects, and integrate it into CI/CD pipelines to automatically enforce quality standards.
+In this post, I'll explore how to install Ruff, configure it for your projects, and integrate it into CI/CD pipelines to automatically enforce quality standards.
 
 If you're interested in Python tooling, you may also enjoy reading about [Python package managers]({{< ref "04-26-package-managers-for-python" >}}).
 

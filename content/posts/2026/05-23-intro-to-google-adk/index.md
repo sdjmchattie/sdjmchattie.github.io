@@ -33,7 +33,7 @@ Where LangGraph feels like building a circuit board, ADK feels like building a l
 It's a code-first, modular framework that prioritises clean separation and hierarchical delegation.
 ADK is model-agnostic in principle, but it's Google's own framework and is heavily optimised for Gemini models and Vertex AI.
 
-In this post, we'll look at how ADK works and why it might be a compelling alternative for those already comfortable with LangGraph.
+In this post, I'll look at how ADK works and why it might be a compelling alternative for those already comfortable with LangGraph.
 
 ## Agents as Self-Contained Modules
 
@@ -103,7 +103,7 @@ And if you're already in the Google Cloud ecosystem, its native Gemini and Verte
 
 ## Wrapping Up
 
-Google's ADK represents a genuine shift in how we can think about agent orchestration.
+Google's ADK represents a genuine shift in how you can think about agent orchestration.
 By encouraging modular agent code and providing both LLM-driven delegation and deterministic workflow primitives, it makes building complex multi-agent systems feel less like wiring and more like engineering.
 
 Browse the [Agentic AI]({{< ref "/tags/agentic-ai" >}}) tag as more posts in this series are published.

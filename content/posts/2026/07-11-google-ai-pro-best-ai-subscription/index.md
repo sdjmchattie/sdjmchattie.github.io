@@ -128,7 +128,7 @@ Services that bundle API access to multiple providers can help combat subscripti
 
 The AI landscape changes rapidly, but the fierce competition is ultimately a huge win for consumers.
 For $20 a month, Google AI Pro elevates itself from a standalone tool into a foundational piece of your digital infrastructure.
-Between the incredible family sharing economics, the massive Drive storage, and the deep integrations into tools we already use, it's incredibly hard to justify paying the same amount for an isolated chat interface.
+Between the incredible family sharing economics, the massive Drive storage, and the deep integrations into tools you already use, it's incredibly hard to justify paying the same amount for an isolated chat interface.
 
 If you're on the fence, keep an eye out for Google's frequent free trial offers to thoroughly test the ecosystem for yourself.
 

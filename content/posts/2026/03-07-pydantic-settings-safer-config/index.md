@@ -26,7 +26,7 @@ They are simple, portable, and work in every deployment environment.
 But as soon as you add more than a handful of settings, raw env vars become fragile and hard to reason about.
 
 Pydantic used to solve this with `BaseSettings` in v1.
-In v2 the approach moved to a dedicated package, `pydantic-settings`, which is what we will use here.
+In v2 the approach moved to a dedicated package, `pydantic-settings`, which is what I'll use here.
 If you want more Python posts, check the [Python]({{< ref "/tags/python" >}}) tag.
 
 ## Why Env Vars Alone Fall Short
@@ -63,7 +63,7 @@ Keeping these values in one settings class makes it obvious what your app needs 
 ## Quick Start With Pydantic Settings
 
 Start by installing the package and defining a minimal settings class.
-We will keep this example small but complete enough to run.
+I'll keep this example small but complete enough to run.
 
 ```bash
 pip install pydantic-settings

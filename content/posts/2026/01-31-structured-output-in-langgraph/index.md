@@ -22,18 +22,21 @@ Leveraging LangGraph with Pydantic models and structured output functions enforc
 - **Cleaner downstream logic:** Pass validated domain models directly into databases and APIs without manual string slicing.
 {{< /tldr >}}
 
-Large language models are incredibly versatile, but when your code depends on predictable data structures, free‑form text can be a headache. The same information can be expressed in countless ways, making downstream processing error-prone. Structured output bridges this gap: by defining a schema, injecting format instructions into your prompt, and validating (or even repairing) the model’s response, you can turn LLM text into reliable, typed data your code can safely consume. In this post, we’ll explore how to implement this workflow in LangGraph using Pydantic models, parsers, and automatic repair mechanisms.
+Large language models are incredibly versatile, but when your code depends on predictable data structures, free‑form text can be a headache.
+The same information can be expressed in countless ways, making downstream processing error-prone.
+Structured output bridges this gap: by defining a schema, injecting format instructions into your prompt, and validating (or even repairing) the model’s response, you can turn LLM text into reliable, typed data your code can safely consume.
+In this post, I'll explore how to implement this workflow in LangGraph using Pydantic models, parsers, and automatic repair mechanisms.
 
-## What We Are Building
+## What You'll Build
 
-We will extract book metadata into a strongly‑typed Pydantic model with a normal LLM call.
-We will inject format instructions into the prompt so the model knows exactly what JSON to return.
-We will wrap the parser with an `OutputFixingParser` so malformed responses are automatically sent back to an LLM for correction, with optional retries for extra robustness.
-Finally, we will show how to ask a prebuilt LangGraph agent to return structured results too.
+You'll extract book metadata into a strongly‑typed Pydantic model with a normal LLM call.
+You'll inject format instructions into the prompt so the model knows exactly what JSON to return.
+You'll wrap the parser with an `OutputFixingParser` so malformed responses are automatically sent back to an LLM for correction, with optional retries for extra robustness.
+Finally, I'll show how to ask a prebuilt LangGraph agent to return structured results too.
 
 ## Define a Pydantic Model for Your Output
 
-A model is our contract with the LLM, and it doubles as a source of schema and validation.
+A model is your contract with the LLM, and it doubles as a source of schema and validation.
 
 ```python
 from pydantic import BaseModel, Field
@@ -52,7 +55,7 @@ Descriptions help steer the model while types make validation strict.
 ## Prompt With Format Instructions From the Parser
 
 LangChain’s `PydanticOutputParser` can derive human‑readable instructions and a JSON schema from your model, then validate the response.
-We inject those instructions into a normal prompt template.
+You inject those instructions into a normal prompt template.
 
 ```python
 from langchain_core.prompts import PromptTemplate
@@ -84,7 +87,7 @@ book = chain.invoke({"book_name": "Wings of Fire"})
 ```
 
 The secret sauce here is the `parser.get_format_instructions()` which gives all the information needed for the LLM to know the schema of the Pydantic model.
-In the examples we're creating here, the following is given to the LLM as part of the prompt.
+In the examples created here, the following is given to the LLM as part of the prompt.
 
 ````text
 The output should be formatted as a JSON instance that conforms to the JSON schema below.
@@ -98,7 +101,7 @@ Here is the output schema:
 ```
 ````
 
-The parser at the end of the chain does the conversion of the LLM's response into the `Book` type we're trying to get.
+The parser at the end of the chain does the conversion of the LLM's response into the `Book` type you're trying to get.
 Parsing errors are normal when models wander off the required structure, which is where the `OutputFixingParser` comes in.
 
 ## Add OutputFixingParser For Automatic Repairs

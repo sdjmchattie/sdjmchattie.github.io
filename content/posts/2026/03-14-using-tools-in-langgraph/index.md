@@ -25,7 +25,7 @@ Wiring tools using `ToolNode` and `MessagesState` creates clean, cyclic agent ar
 LLMs are impressive, but they are limited to the knowledge baked in at training time and can't take actions in the world on their own.
 Tools are what change that.
 By giving an LLM access to tools, you turn it from a system that is frozen in time into an agent that can look up live data, run calculations, call APIs, and more.
-In this post we will build a LangGraph agent that uses tools, and explore every piece of the pattern you will need.
+In this post, I'll build a LangGraph agent that uses tools, and explore every piece of the pattern you'll need.
 
 This is part of a series of posts on LangGraph.
 If you are new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
@@ -140,7 +140,7 @@ With error handling enabled, if a tool raises an exception, the error is returne
 
 ## Routing with tools_condition
 
-After the agent node runs we need to decide whether to execute tools or end the graph.
+After the agent node runs, you need to decide whether to execute tools or end the graph.
 LangGraph ships a prebuilt routing function called `tools_condition` that does exactly this.
 It checks whether the last message contains tool calls and routes accordingly.
 

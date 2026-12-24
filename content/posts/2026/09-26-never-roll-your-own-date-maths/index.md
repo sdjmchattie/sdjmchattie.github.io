@@ -73,7 +73,7 @@ A naive integer addition has no awareness of this nuance.
 
 ### 1 year != 365 days
 
-You might think: *"OK, so we've handled DST transitions by operating on calendar dates instead of raw seconds, but at least we know that a year is always 365 days, or 366 every four years ... right?"*
+You might think: *"OK, so I've handled DST transitions by operating on calendar dates instead of raw seconds, but at least I know that a year is always 365 days, or 366 every four years ... right?"*
 
 Unfortunately, the solar year does not divide neatly into Earth's rotation.
 The actual solar cycle lasts roughly 365.2422 days.
@@ -108,7 +108,7 @@ If you ever copy unformatted date serials between older Mac and Windows spreadsh
 
 ### 1 month is not a duration
 
-You might think: *"OK, so we've handled Gregorian leap years and Excel's ghost date, but at least we know that 'one month' is a reliable calendar offset ... right?"*
+You might think: *"OK, so I've handled Gregorian leap years and Excel's ghost date, but at least I know that 'one month' is a reliable calendar offset ... right?"*
 
 A month is not a duration of time; it is a symbolic calendar coordinate.
 A true duration, such as 3,600 seconds or two hours, exists independently of context and can be measured anywhere in the universe.
@@ -157,7 +157,7 @@ A proper calendar library handles this through explicit policies, such as end-of
 
 ### Timezones move
 
-You might think: *"OK, so we've handled calendar arithmetic and month clamping, but at least we know that timezones are fixed geographical offsets ... right?"*
+You might think: *"OK, so I've handled calendar arithmetic and month clamping, but at least I know that timezones are fixed geographical offsets ... right?"*
 
 Timezones are legal and political declarations rather than scientific coordinates.
 Governments change their timezone definitions, offsets, and DST start dates on remarkably short notice.
@@ -179,7 +179,7 @@ Maintained by a global community of volunteers, this database releases multiple 
 
 ### 1 minute != 60 seconds
 
-You might think: *"OK, so we've handled geopolitics and dynamic timezone databases, but at least we know that a minute is always exactly 60 seconds ... right?"*
+You might think: *"OK, so I've handled geopolitics and dynamic timezone databases, but at least I know that a minute is always exactly 60 seconds ... right?"*
 
 Astronomical reality once again disagrees with basic arithmetic.
 Earth's rotation is not a precision timepiece; tidal friction from oceans and shifting molten rock in Earth's core cause planetary rotation to fluctuate and gradually slow down.
@@ -222,7 +222,7 @@ If you built custom date libraries with hardcoded leap-second schedules or bespo
 
 ### System time jumps around
 
-You might think: *"OK, so we've handled 61-second minutes and leap smearing, but at least we know that time always moves forward ... right?"*
+You might think: *"OK, so I've handled 61-second minutes and leap smearing, but at least I know that time always moves forward ... right?"*
 
 If you are measuring code performance or calculating job duration, you might be tempted to capture start and end points using the system wall clock:
 

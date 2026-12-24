@@ -237,7 +237,7 @@ Generating a reliable cache key requires sorting keyword arguments, canonicalisi
 ### Concurrency and thread safety
 
 Modern web frameworks handle requests across multiple threads or asynchronous worker pools.
-Our `ManualLRUCache` class is completely unsafe in a multithreaded environment.
+This `ManualLRUCache` class is completely unsafe in a multithreaded environment.
 
 Consider what happens when Thread A and Thread B call `put()` at the exact same millisecond:
 
@@ -329,7 +329,7 @@ As detailed in the official [`functools.lru_cache` documentation](https://docs.p
 Setting `maxsize=128` (the default) bounds memory predictably.
 In Python 3.9+, if you genuinely want unbounded caching without eviction overhead, you can use [`functools.cache`](https://docs.python.org/3/library/functools.html#functools.cache), which is equivalent to `lru_cache(maxsize=None)`.
 - **`typed=False`:** By default, arguments of different types with equal values are treated as the same key (e.g., `3` and `3.0`).
-Setting `typed=True` forces the cache to categorise arguments of different types separately, neatly solving the type confusion bug we explored earlier.
+Setting `typed=True` forces the cache to categorise arguments of different types separately, neatly solving the type confusion bug explored earlier.
 
 ```python
 @functools.lru_cache(maxsize=256, typed=True)

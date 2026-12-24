@@ -78,7 +78,7 @@ Additionally, fly agaric cards reduce your hand size by 4 each for the turn you 
 ## How A Turn Flows
 
 Each turn is brisk and structured, with the forest constantly moving on.
-Let's go over the two stages to your turn.
+Here are the two stages to your turn.
 
 During your turn, take one action only from the following:
 
@@ -107,7 +107,7 @@ After your selected action from above, you must do all of the following:
 ## Special Card Effects
 
 Various cards in the game have special effects.
-Some of these have already been covered, but let's go over them all in one place in this section.
+Some of these have already been covered, so this section gathers them all in one place.
 
 ### Pan Cards
 
