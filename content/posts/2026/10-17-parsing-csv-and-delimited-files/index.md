@@ -10,7 +10,6 @@ tags:
   - Software Pitfalls
   - Python
   - Software Architecture
-math: true
 ---
 
 {{< tldr >}}
@@ -351,7 +350,7 @@ While this runs smoothly on local development machines with small files, product
 Allocating millions of strings, lists, and dictionaries simultaneously triggers aggressive garbage collection pressure and can easily crash containerised services with out-of-memory (OOM) errors.
 
 Python's `csv.reader` and `csv.DictReader` are designed as generators that yield rows on demand.
-By iterating over the reader directly, your application consumes constant $O(1)$ memory regardless of file size:
+By iterating over the reader directly, your application consumes constant `O(1)` memory regardless of file size:
 
 ```python
 import csv
