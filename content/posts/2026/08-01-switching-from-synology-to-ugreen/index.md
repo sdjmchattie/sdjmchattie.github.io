@@ -5,7 +5,7 @@ description: |-
   Upgrading a home storage server involves balancing hardware performance against software maturity.
   I share my experiences migrating from a Synology DS418 to a UGREEN NASync DXP2800 and explain my workarounds for UGOS's software gaps.
 slug: switching-from-synology-to-ugreen
-image: /images/posts/2026/08-01-switching-from-synology-to-ugreen.png
+image: /images/posts/2026/08-01-switching-from-synology-to-ugreen.jpg
 tags:
   - Self Hosting
 ---

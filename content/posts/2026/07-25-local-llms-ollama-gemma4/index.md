@@ -5,7 +5,7 @@ description: |-
   Running massive language models locally promises privacy and offline access, but hardware constraints quickly become apparent.
   I test the 31B and 26B Gemma 4 models on a 32GB MacBook Air and explore why big isn't always better for local coding tasks.
 slug: local-llms-ollama-gemma4
-image: /images/posts/2026/07-25-local-llms-ollama-gemma4.png
+image: /images/posts/2026/07-25-local-llms-ollama-gemma4.jpg
 tags:
   - Generative AI
 ---
@@ -16,7 +16,7 @@ Pairing Ollama with efficient small models like Gemma enables fast, offline gene
 
 - **Complete privacy:** Process sensitive logs, code, and documents entirely on local hardware without cloud leaks.
 - **Streamlined setup:** Install and pull optimised models in seconds using single-line CLI commands (`ollama run`).
-- **Hardware efficiency:** Run lightweight quantized models smoothly on modern laptops with Apple Silicon or modest GPUs.
+- **Hardware efficiency:** Run lightweight quantised models smoothly on modern laptops with Apple Silicon or modest GPUs.
 - **API compatibility:** Connect local models to tools and extensions via Ollama's OpenAI-compatible REST API.
 {{< /tldr >}}
 

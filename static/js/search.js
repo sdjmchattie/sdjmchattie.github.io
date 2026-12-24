@@ -47,7 +47,14 @@ async function searchOnChange(evt) {
         (item.title && item.title.toLowerCase().includes(normalizedQuery)) ||
           (item.description &&
             item.description.toLowerCase().includes(normalizedQuery)) ||
-          (item.content && item.content.toLowerCase().includes(normalizedQuery))
+          (item.content &&
+            item.content.toLowerCase().includes(normalizedQuery)) ||
+          (Array.isArray(item.tags) &&
+            item.tags.some(
+              (tag) =>
+                typeof tag === "string" &&
+                tag.toLowerCase().includes(normalizedQuery)
+            ))
       );
     });
 

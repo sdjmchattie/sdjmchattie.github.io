@@ -39,3 +39,9 @@
 #search-mobile:focus {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
+
+/* Match hero h1 styling to the theme's former h2 rule */
+#hero h1 {
+  font-size: clamp(40px, 8vw, 80px);
+  color: var(--primary-color) !important;
+}
