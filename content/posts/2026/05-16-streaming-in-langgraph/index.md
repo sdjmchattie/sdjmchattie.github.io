@@ -123,7 +123,7 @@ for chunk in app.stream(
 
 Running this, you'd see something like:
 
-```
+```text
 --- Node 'research_topic' finished ---
   research: LangGraph is a framework built on top of LangChain that enables developers to create stateful, multi-actor ...
 
