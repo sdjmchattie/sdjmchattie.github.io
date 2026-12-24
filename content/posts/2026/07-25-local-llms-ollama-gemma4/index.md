@@ -16,7 +16,7 @@ Pairing Ollama with efficient small models like [Gemma](https://ollama.com/libra
 
 - **Complete privacy:** Process sensitive logs, code, and documents entirely on local hardware without cloud leaks.
 - **Streamlined setup:** Install and pull optimised models in seconds using single-line CLI commands (`ollama run`).
-- **Hardware efficiency:** Run lightweight quantized models smoothly on modern laptops with Apple Silicon or modest GPUs.
+- **Hardware efficiency:** Run lightweight quantised models smoothly on modern laptops with Apple Silicon or modest GPUs.
 - **API compatibility:** Connect local models to tools and extensions via Ollama's OpenAI-compatible REST API.
 {{< /tldr >}}
 

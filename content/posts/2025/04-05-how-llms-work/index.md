@@ -18,7 +18,7 @@ Today we take a deep-dive on the internals of an LLM and hopefully highlight the
 But before we get into the weeds too far, let's take a step back and consider how we think computers can process and analyse text.
 Obviously if you read my blog, you're probably interested in software engineering, so you already know about strings.
 Unusually, then, LLMs don't think about text as strings!
-They use a tokeniser to turn your text into an array of tokens (with integer IDs) and they use the same tokenizer to turn their output back into text.
+They use a tokeniser to turn your text into an array of tokens (with integer IDs) and they use the same tokeniser to turn their output back into text.
 
 ## What is a token?
 
@@ -29,7 +29,7 @@ Tokens are, in simple terms, short pieces of words, perhaps including punctuatio
 But that's not a great explanation, so we should look at an example.
 
 LLMs use a deterministic function for tokens called the tokeniser, but each model has its own one.
-The tokenizer takes text and slices it into predefined chunks (tokens) that the model understands.
+The tokeniser takes text and slices it into predefined chunks (tokens) that the model understands.
 It also performs the reverse process — converting tokens back into human-readable text.
 The tokens are defined early on during the creation of the LLM and do not change, like a dictionary.
 
@@ -115,7 +115,7 @@ This prevents it from being too repetitive.
 
 One way to control this randomness is through a setting called temperature:
 
-Low temperature, such as 0.1, makes the model more deterministic by favoring the highest-probability token almost every time.
+Low temperature, such as 0.1, makes the model more deterministic by favouring the highest-probability token almost every time.
 High temperature, such as 1.0 or more, increases randomness, allowing more varied responses.
 
 For example, with temperature set to 0.1, ChatGPT might always say `The capital of France is Paris.`
@@ -141,7 +141,7 @@ But if you want creativity, keeping some randomness makes responses more interes
 ## What should we be using LLMs for?
 
 Now that we understand how LLMs work and why their responses can vary, let’s explore their best use cases.
-While LLMs don’t "think" like humans, they excel at recognizing patterns in text, making them incredibly useful in some key areas.
+While LLMs don’t "think" like humans, they excel at recognising patterns in text, making them incredibly useful in some key areas.
 Let's look at three of them.
 
 1. Content generation – just keep in mind that LLMs do not know facts, so any content that is generated must be fact checked if accuracy is critical.

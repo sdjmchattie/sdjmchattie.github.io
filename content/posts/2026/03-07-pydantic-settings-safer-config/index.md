@@ -145,7 +145,7 @@ For example, if `.env` contains `APP_LOG_LEVEL=INFO` and your deployment sets `A
 This is intentional: environment variables are the most reliable way for a platform to inject configuration at runtime.
 You can also pass a list of env files if you want layered config, with later files overriding earlier ones.
 
-Here is a small `.env` example to make the behavior concrete:
+Here is a small `.env` example to make the behaviour concrete:
 
 ```bash
 APP_DATABASE_URL=postgresql://localhost:5432/app

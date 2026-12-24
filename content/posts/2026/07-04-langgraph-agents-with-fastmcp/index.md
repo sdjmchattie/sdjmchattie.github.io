@@ -4,7 +4,7 @@ title: "Connecting LangGraph Agents to FastMCP Servers"
 description: |-
   Building custom tool bindings for AI agents can be incredibly tedious.
   In this guide, I show you how to connect a LangGraph agent to a FastMCP server to create a robust, multi-step filesystem analysis system.
-  Learn how to standardize tool access and simplify orchestrator workflows with the Model Context Protocol.
+  Learn how to standardise tool access and simplify orchestrator workflows with the Model Context Protocol.
 slug: langgraph-agents-with-fastmcp
 image: /images/posts/2026/07-04-langgraph-agents-with-fastmcp.jpg
 tags:
@@ -29,9 +29,9 @@ This friction makes agentic systems difficult to scale and maintain.
 Fortunately, the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) provides a standard way to expose tools, resources, and prompts to your AI assistant.
 In my previous post, [Building Agentic System Tools with FastMCP and Python]({{< ref "06-20-mcp-servers-with-fastmcp" >}}), I explored how easy it is to expose system capabilities using [FastMCP](https://gofastmcp.com/).
 Now, I'll guide you through the process of connecting a custom [LangGraph](https://www.langchain.com/langgraph) agent directly to a FastMCP server.
-You'll see how to leverage these standardized capabilities to execute complex, multi-step filesystem analysis tasks.
+You'll see how to leverage these standardised capabilities to execute complex, multi-step filesystem analysis tasks.
 
-## The Power of Standardized Tool Contracts
+## The Power of Standardised Tool Contracts
 
 Before you dive into the implementation, it is worth considering why separating tool hosting from your orchestration framework is a game-changer.
 Normally, when you write tools for a LangGraph agent, you bind them directly to the [LangChain](https://www.langchain.com/) or LangGraph ecosystem.
@@ -63,7 +63,7 @@ import os
 import json
 from fastmcp import FastMCP
 
-# Initialize a clean FastMCP server instance
+# Initialise a clean FastMCP server instance
 mcp = FastMCP("Folder Auditor")
 
 # Register a static resource returning target directories
@@ -254,7 +254,7 @@ async def run_agent():
     # Start the background subprocess connection
     async with stdio_client(server_params) as (read, write):
         async with ClientSession(read, write) as session:
-            # Initialize our MCP session
+            # Initialise our MCP session
             await session.initialize()
             
             # Read our target static folders config resource
@@ -267,7 +267,7 @@ async def run_agent():
             for t in mcp_tools.tools:
                 tool_map[t.name] = make_langchain_tool(t, session)
                 
-            # Initialize the model and build the state graph
+            # Initialise the model and build the state graph
             model = ChatOpenAI(model="gpt-4o", temperature=0)
             
             workflow = StateGraph(AgentState)
@@ -315,7 +315,7 @@ When you execute this script, you'll observe a beautiful orchestrator execution 
 3. The client lists and maps the available server tools (`get_folder_size` and `sum_values`).
 4. The LangGraph agent receives the instructions and schedules tool calls for `./documents`, `./downloads`, and `./desktop` in parallel.
 5. Once the size inputs are returned from the tools node, the agent triggers `sum_values` to aggregate the measurements.
-6. The agent writes a clean final report for you summarizing the storage distribution.
+6. The agent writes a clean final report for you summarising the storage distribution.
 
 ## The Complete agent.py Script
 
@@ -416,7 +416,7 @@ async def run_agent():
     # Start the background subprocess connection
     async with stdio_client(server_params) as (read, write):
         async with ClientSession(read, write) as session:
-            # Initialize our MCP session
+            # Initialise our MCP session
             await session.initialize()
             
             # Read our target static folders config resource
@@ -429,7 +429,7 @@ async def run_agent():
             for t in mcp_tools.tools:
                 tool_map[t.name] = make_langchain_tool(t, session)
                 
-            # Initialize the model and build the state graph
+            # Initialise the model and build the state graph
             model = ChatOpenAI(model="gpt-4o", temperature=0)
             
             workflow = StateGraph(AgentState)
@@ -480,7 +480,7 @@ uv run agent.py
 ## Wrapping Up
 
 Decoupling your tools from your core agent code using FastMCP makes your architecture remarkably modular.
-By standardizing tool exposure via standard input/output protocols, you ensure that your capabilities remain generic and easily reusable.
+By standardising tool exposure via standard input/output protocols, you ensure that your capabilities remain generic and easily reusable.
 This allows you to focus on building complex orchestration graphs in LangGraph, while keeping your business systems clean and maintainable.
 
 Happy coding!

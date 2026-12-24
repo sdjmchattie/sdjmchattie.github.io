@@ -2,9 +2,8 @@
 date: 2026-05-23
 title: "Beyond Graphs: An Introduction to Google's Agent Development Kit (ADK)"
 description: |-
-  LangGraph has dominated the agentic AI landscape with its robust state management and graph-based orchestration.
-  But a new contender from Google, the Agent Development Kit (ADK), offers a different philosophy: hierarchical, code-first modularity.
-  This post explores ADK's agent types, its "agents all the way down" approach, and the powerful Dev UI that makes debugging multi-agent systems a breeze.
+  Meet Google's Agent Development Kit (ADK), a code-first alternative to LangGraph.
+  Explore its agent composition patterns, workflow types, and visual Dev UI.
 slug: intro-to-google-adk
 image: /images/posts/2026/05-23-intro-to-google-adk.jpg
 tags:

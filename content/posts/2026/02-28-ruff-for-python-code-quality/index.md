@@ -205,7 +205,7 @@ This configuration:
 
 ### Selecting Rules
 
-Ruff organizes its rules into categories. You can enable entire categories or individual rules:
+Ruff organises its rules into categories. You can enable entire categories or individual rules:
 
 ```toml
 [tool.ruff.lint]
@@ -256,7 +256,7 @@ Sometimes you need to ignore specific rules in certain files:
 
 ### Import Sorting Configuration
 
-Ruff includes isort functionality for organizing imports:
+Ruff includes isort functionality for organising imports:
 
 ```toml
 [tool.ruff.lint.isort]

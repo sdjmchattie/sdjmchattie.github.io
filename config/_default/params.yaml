@@ -113,7 +113,7 @@ about:
     I work with clients to determine their requirements and I design solutions that solve their business needs.
 
     My primary interests in software development revolve around enabling the team to work smoothly and improving user experience so that the solution is loved by the end users.
-    I have a large number of years experience in mobile app development and the services the app needs to function, and I have a particular passion for this type of development.
+    I have a large number of years' experience in mobile app development and the services the app needs to function, and I have a particular passion for this type of development.
 
     In my downtime I enjoy photography; reading fact and fiction books; electronics design and repair; as well as playing video games.
   skills:
@@ -144,7 +144,7 @@ experience:
         enable: true
         content: The company I joined in 2011 was called Tessella, but it was acquired by Capgemini in 2022
       content: |-
-        I've spent the past 14+ years building my reputation as a professional software engineer in Oxford, UK.
+        I've been building my reputation as a professional software engineer in Oxford, UK since 2011.
         During my time with the company, I've developed into a technical team lead and an application architect.
         I've been involved in dozens of projects for dozens of clients, becoming sought after by stakeholders when they need a competent engineer to coordinate their complex requirements.
 
@@ -161,7 +161,7 @@ education:
       date: 2006 - 2011
       content: |-
         I studied a combined masters and PhD in Systems Biology.
-        My research project was on the gene-expression networks involved in the natural aging of plants.
+        My research project was on the gene-expression networks involved in the natural ageing of plants.
         I was able to identify and verify at least one unknown interaction between genes involved in this process.
 
         During this time, I developed an open source software package for R which helps to identify the correlations in microarray data.
@@ -174,7 +174,7 @@ education:
     - title: MSc Bioinformatics
       school:
         name: De Montfort University
-        url: https://www.dmu.ac.uk/home.aspx
+        url: https://www.dmu.ac.uk/
       date: 2003 - 2004
       content: |-
         Following my success analysing data for my BSc, I moved to Leicester to study Bioinformatics at a masters level.
@@ -302,10 +302,9 @@ terms:
   social: Share this page
 
 datesFormat:
-  article: "Jan 2, 2006"
-  articleList: "Jan 2, 2006"
-  articleRecent: "Jan 2, 2006"
+  article: "2 Jan 2006"
+  articleList: "2 Jan 2006"
+  articleRecent: "2 Jan 2006"
 
 customScripts: # You can add custom scripts which will be added before </body> tag
 #  <script type="text/javascript"><!-- any script here --></script>
-  <script type="text/javascript" src="/js/codeClipboard.js"></script>
