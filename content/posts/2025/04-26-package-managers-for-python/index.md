@@ -309,7 +309,7 @@ poetry lock
 In production, you can use the following command to install the exact versions specified in the lock file:
 
 ```sh
-poetry install --no-dev
+poetry install --without dev
 ```
 
 This will ensure that only the production dependencies are installed on the production machine, ensuring consistency and reproducibility across environments.
@@ -353,7 +353,7 @@ uv --version
 UV can also be installed via Homebrew on macOS:
 
 ```sh
-brew install astral-sh/uv/uv
+brew install uv
 ```
 
 ### Creating a UV Environment
@@ -361,7 +361,7 @@ brew install astral-sh/uv/uv
 UV doesn’t use the traditional `virtualenv`.
 Instead, it creates and manages its own isolated environment in the `.venv` directory.
 
-To create an environment and add packages from `pyproject.toml`:
+To create an environment and add packages from `requirements.txt`:
 
 ```sh
 uv venv
