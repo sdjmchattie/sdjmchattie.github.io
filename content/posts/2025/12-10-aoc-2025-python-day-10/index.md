@@ -30,7 +30,7 @@ The lights pattern becomes a binary string by mapping `.` to `0` and `#` to `1`,
 ```python
 class Machine:
     def __init__(
-        self, lights: str, buttons: list[list[int]], joltages: list[int]
+        self, lights: str, buttons: list[list[int]], joltages: tuple[int, ...]
     ) -> None:
         self._lights_binary = lights.replace(".", "0").replace("#", "1")
         self.button_bin_digits = [
@@ -42,7 +42,7 @@ class Machine:
         self.joltages = joltages
 
     @property
-    def lights_int(self) -> str:
+    def lights_int(self) -> int:
         return int(self._lights_binary, 2)
 
     def _button_binary(self, effect: list[int], lights_count: int) -> list[int]:
@@ -105,7 +105,7 @@ This can be modelled with linear algebra and, thankfully, the `z3` package makes
 ```python
 from z3 import Int, Optimize, Sum
 
-def _solve_machine(buttons: list[list[int]], joltages: list[int]) -> int:
+def _solve_machine(buttons: list[list[int]], joltages: tuple[int, ...]) -> int:
     presses = [Int(f"p_{i}") for i in range(len(buttons))]
     eqs = [
         Sum([presses[j] * buttons[j][i] for j in range(len(buttons))]) == joltages[i]
