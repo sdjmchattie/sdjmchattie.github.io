@@ -10,6 +10,7 @@ tags:
   - Developer Tools
   - Software Architecture
   - Git
+math: true
 ---
 
 {{< tldr >}}
@@ -20,7 +21,7 @@ Once that mental model is solid, [Git submodules](https://git-scm.com/book/en/v2
 - **Replace overloaded legacy commands:** Use [`git switch`](https://git-scm.com/docs/git-switch) for branches, [`git restore`](https://git-scm.com/docs/git-restore) for working-tree edits, and [`git revert`](https://git-scm.com/docs/git-revert) to undo shared commits safely.
 - **Assemble modular packages cleanly:** Use [`git submodule`](https://git-scm.com/docs/git-submodule) to combine independent module repositories into one parent package, and always push module commits before parent commits.
 - **Separate active workspaces on disk:** Spin up sibling folders with [`git worktree`](https://git-scm.com/docs/git-worktree) to isolate uncommitted changes for hotfixes, pull request reviews, or parallel tasks while sharing one `.git` history.
-- **Debug and recover with confidence:** Isolate regressions in `O(log N)` steps using [`git bisect`](https://git-scm.com/docs/git-bisect) and rescue overwritten history through [`git reflog`](https://git-scm.com/docs/git-reflog).
+- **Debug and recover with confidence:** Isolate regressions in $O(\log N)$ steps using [`git bisect`](https://git-scm.com/docs/git-bisect) and rescue overwritten history through [`git reflog`](https://git-scm.com/docs/git-reflog).
 {{< /tldr >}}
 
 Most developers settle into a comfortable five-command [Git](https://git-scm.com/) loop: stage, commit, branch, pull, and push.
@@ -258,9 +259,9 @@ If you ever delete a worktree folder manually with `rm -rf`, run `git worktree p
 ## Automated Bug Hunting with Git Bisect
 
 Picture an integration test failing on `HEAD` today when you know for certain it passed at tag `v2.1.0`, roughly 250 commits ago.
-Manually checking out commits one by one to find where the test broke is an `O(N)` linear scan, as I explored in [Understanding Big-O Notation: Why Algorithm Complexity Matters]({{< ref "01-09-understanding-big-o-notation" >}}).
+Manually checking out commits one by one to find where the test broke is an $O(N)$ linear scan, as I explored in [Understanding Big-O Notation: Why Algorithm Complexity Matters]({{< ref "01-09-understanding-big-o-notation" >}}).
 
-[`git bisect`](https://git-scm.com/docs/git-bisect) turns that tedious hunt into an `O(log N)` [binary search](https://en.wikipedia.org/wiki/Binary_search) over your commit history.
+[`git bisect`](https://git-scm.com/docs/git-bisect) turns that tedious hunt into an $O(\log N)$ [binary search](https://en.wikipedia.org/wiki/Binary_search) over your commit history.
 Across 250 commits, Git checks out the midpoint repeatedly and narrows down the exact breaking commit in around eight steps.
 
 To run an interactive search, mark a known broken commit (`HEAD`) and a known working commit (`v2.1.0`):
