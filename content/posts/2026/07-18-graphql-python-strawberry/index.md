@@ -263,7 +263,7 @@ This keeps related logic grouped together, making the codebase much easier to na
 Once you've split your queries and mutations into domain-specific classes, you need to combine them into a single root query and root mutation.
 Strawberry supports two primary patterns to achieve this integration.
 
-### Python class inheritance
+#### Python class inheritance
 
 You'll define your root `Query` and `Mutation` classes by inheriting from all the domain-specific query and mutation classes.
 Python supports multiple inheritance, so your root class simply inherits from `BookQuery`, `UserQuery`, and `OrderQuery`.
@@ -271,7 +271,7 @@ At runtime, Python resolves all fields from the parent classes, presenting a sin
 However, you must be careful when naming resolvers across different base classes.
 If two parent classes define resolvers with the same name, [Python's Method Resolution Order (MRO)](https://docs.python.org/3/reference/datamodel.html#the-order-of-method-resolution) resolves to the class listed first, silently shadowing the other resolver and omitting it from the generated schema.
 
-### Strawberry type merging
+#### Strawberry type merging
 
 If your domain query classes have conflicting configurations or you prefer composition over inheritance, you can use Strawberry's built-in tools module.
 The `strawberry.tools` module provides a utility function named `merge_types`.

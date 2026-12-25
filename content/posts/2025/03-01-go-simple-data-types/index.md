@@ -50,7 +50,7 @@ In case you're new to programming, let's see a quick description of each:
 
 Within each number type above, there are various choices of type you can use in Go, depending on the size of the numbers you will store in a variable.
 
-### Integers
+#### Integers
 
 - `int8` for 8-bit integers ranging -128 to 127
 - `int16` for 16-bit integers ranging -32768 to 32767
@@ -65,7 +65,7 @@ Each of the integer types above can also be turned into `uint8`, `uint16`, `uint
 Unsigned means that they cannot store negative numbers, which also doubles the range of positive numbers they can store.
 Like with the types above, `uint` without a number after it, uses the largest unsigned integer type the system can support.
 
-### Floats
+#### Floats
 
 - `float32` for 32-bit floats ranging -3.4e+38 to 3.4e+38
 - `float64` for 64-bit floats ranging -1.7e+308 to +1.7e+308
