@@ -95,7 +95,7 @@ def part1(input: PuzzleInput) -> None:
 ```
 
 - On each iteration we must pick one digit while ensuring that enough digits remain to finish the subsequence, so the search window is `bank[: len(bank) - size]` having already reduced `size` by 1.
-- We pick the maximum digit within that window, append it to the answer by multiplying with its positional weight, and then drop everything after the first instance of the digit in the bank.
+- You pick the maximum digit within that window, append it to the answer by multiplying with its positional weight, and then drop everything up to and including the first instance of the digit in the bank.
 - Because the weight decreases each step, picking the largest available digit as early as possible guarantees the maximum two-digit number for that bank.
 - Finally we sum across all the digits multiplied by their weights to get the integer they represent.
 
