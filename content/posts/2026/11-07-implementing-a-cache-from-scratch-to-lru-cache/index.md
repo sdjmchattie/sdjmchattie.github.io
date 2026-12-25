@@ -46,7 +46,7 @@ In this guide, I explore the layers of complexity behind building an in-memory c
 To see why rolling your own cache is hazardous, consider the classic implementation that many developers write early in their careers.
 
 ```python
-_cache: dict[tuple, object] = {}
+_cache: dict[int, dict] = {}
 
 def fetch_user_profile(user_id: int) -> dict:
     if user_id not in _cache:
@@ -221,8 +221,9 @@ hash(1) == hash(1.0) == hash(True)  # Evaluates to True
 1 == 1.0 == True                    # Evaluates to True
 ```
 
-If your cache key is derived naively from function arguments, calling `fetch_report(1)` will produce an entry that is immediately overwritten by `fetch_report(1.0)` or `fetch_report(True)`.
-Unless your cache key includes explicit type metadata alongside values, one data type will silently corrupt the cached result for another.
+If your cache key is derived naively from function arguments, calling `fetch_report(1)` caches an entry that later triggers a cache hit for `fetch_report(1.0)` or `fetch_report(True)`.
+Instead of running the function again or overwriting the entry, the cache silently returns the wrong type's cached result.
+Unless your cache key includes explicit type metadata alongside values, one argument type will silently serve the wrong cached result for another.
 
 ### Argument ordering and unhashable parameters
 

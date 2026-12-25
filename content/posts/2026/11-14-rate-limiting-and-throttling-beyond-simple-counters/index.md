@@ -147,6 +147,7 @@ To balance burst tolerance with a steady average rate, engineers turn to bucket 
 You don't need a background timer thread to refill a Token Bucket; calculate replenished tokens **lazily** on each request using `time.monotonic()`:
 
 ```python
+import math
 import time
 from dataclasses import dataclass
 
@@ -161,11 +162,16 @@ class TokenBucketLimiter:
         self._buckets: dict[str, Bucket] = {}
 
     def allow_request(self, client_id: str, cost: float = 1.0) -> bool:
+        if not math.isfinite(cost) or cost < 0:
+            return False
+
         now = time.monotonic()
         b = self._buckets.get(client_id)
         if b is None:
+            if cost > self.capacity:
+                return False
             self._buckets[client_id] = Bucket(self.capacity - cost, now)
-            return cost <= self.capacity
+            return True
 
         b.tokens = min(self.capacity, b.tokens + (now - b.last_refill) * self.refill_rate)
         b.last_refill = now

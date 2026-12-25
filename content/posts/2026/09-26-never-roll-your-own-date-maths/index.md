@@ -118,20 +118,24 @@ Does "one month" mean 28, 29, 30, or 31 days?
 Does it mean 2,419,200 seconds or 2,678,400 seconds?
 You cannot answer that question without knowing the specific starting date and calendar year.
 
-In fact, a week is the largest unit of time that possesses an unambiguous, fixed duration (exactly seven days, or 604,800 seconds).
-The moment you step higher into months or years, fixed durations cease to exist.
+In fixed elapsed-time conventions, a week is the largest unit treated as having a constant length (seven 24-hour days, or 604,800 seconds).
+On a civil calendar, however, a week spanning a typical one-hour Daylight Saving Time transition lasts 167 hours in spring or 169 hours in autumn (or 167.5 and 168.5 hours where the offset changes by 30 minutes, as on Lord Howe Island).
+The moment you step higher into months or years, even that fixed-duration convention breaks down.
 
-This design reality explains why Python's standard `timedelta` tops out at `weeks`, deliberately omitting `months` and `years`:
+This design reality explains why Python's standard [`timedelta`](https://docs.python.org/3/library/datetime.html#timedelta-objects) tops out at `weeks`, deliberately omitting `months` and `years`:
 
 ```python
 from datetime import timedelta
 
-# A week is the largest unit supported by timedelta:
+# A week is the largest fixed-size unit supported by timedelta (stored as 7 days / 604,800 seconds):
 delta = timedelta(weeks=2, days=3)
 
 # Python rejects this because a month has no fixed duration:
 delta = timedelta(months=1)  # TypeError: 'months' is an invalid keyword argument
 ```
+
+Keep in mind that adding any `timedelta` to a timezone-aware `datetime` performs wall-time arithmetic with no timezone adjustment (as noted in Python's [`datetime` arithmetic documentation](https://docs.python.org/3/library/datetime.html#datetime-objects)), so even `start + timedelta(hours=168)` spans 167 or 169 elapsed hours across a one-hour DST transition.
+Whenever you want exact elapsed-time arithmetic with a `timedelta` rather than wall-time arithmetic, convert to UTC first (`start.astimezone(timezone.utc) + delta`) and convert back afterwards.
 
 Because a month is a relational coordinate shift rather than a physical duration, calendar arithmetic is neither linear, commutative, nor reversible.
 Consider a subscription billing service where an invoice recurs on the final day of each month.
