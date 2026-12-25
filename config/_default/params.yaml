@@ -202,6 +202,20 @@ achievements:
 # projects
 projects:
   enable: false
+  # title: "Custom Name"
+  items:
+    - title: Example Project
+      content: A short description of the project.
+      image: /images/projects/example.jpg
+      featured:
+        name: Demo
+        link: https://example.com
+      badges:
+        - "Tag 1"
+        - "Tag 2"
+      links:
+        - icon: fab fa-github
+          url: https://github.com/username/example-project
 
 #Contact
 contact:
