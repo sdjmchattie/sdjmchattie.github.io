@@ -1,0 +1,20 @@
+{{- $href := "" -}}
+{{- $filename := "" -}}
+{{- $text := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $href = .Get "href" -}}
+  {{- if $href -}}
+    {{- $filename = .Get "download" | default (path.Base $href) -}}
+    {{- $text = .Get "text" | default $filename -}}
+  {{- end -}}
+{{- else -}}
+  {{- $href = .Get 0 -}}
+  {{- if $href -}}
+    {{- $filename = path.Base $href -}}
+    {{- $text = .Get 1 | default $filename -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $href -}}
+  {{- errorf "The %q shortcode requires a file path argument. See %s" .Name .Position -}}
+{{- end -}}
+<a href="{{ $href }}" download="{{ $filename }}">{{ $text }}</a>{{- "" -}}

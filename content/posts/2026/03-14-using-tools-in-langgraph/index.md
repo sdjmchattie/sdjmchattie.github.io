@@ -13,7 +13,7 @@ tags:
 ---
 
 {{< tldr >}}
-Connecting external functions to LangGraph gives LLMs the power to fetch live information, execute calculations, and interact with APIs.
+Connecting external functions to [LangGraph](https://www.langchain.com/langgraph) gives LLMs the power to fetch live information, execute calculations, and interact with APIs.
 Wiring tools using `ToolNode` and `MessagesState` creates clean, cyclic agent architectures that reliably handle tool call loops.
 
 - **Tool binding:** Pass decorated `@tool` functions into your LLM using `.bind_tools()` so the model generates structured tool calls.
@@ -25,17 +25,17 @@ Wiring tools using `ToolNode` and `MessagesState` creates clean, cyclic agent ar
 LLMs are impressive, but they are limited to the knowledge baked in at training time and can't take actions in the world on their own.
 Tools are what change that.
 By giving an LLM access to tools, you turn it from a system that is frozen in time into an agent that can look up live data, run calculations, call APIs, and more.
-In this post we will build a LangGraph agent that uses tools, and explore every piece of the pattern you will need.
+In this post we will build a [LangGraph](https://www.langchain.com/langgraph) agent that uses tools, and explore every piece of the pattern you will need.
 
 This is part of a series of posts on LangGraph.
 If you are new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 
 ## What Is a Tool?
 
-In LangGraph, a tool is a Python function that the LLM can choose to call.
+In LangGraph, a tool is a [Python](https://www.python.org/) function that the LLM can choose to call.
 You define the function, and LangGraph passes its name, description, and input schema to the LLM so it knows when and how to use it.
 
-The simplest way to create a tool is with the `@tool` decorator from LangChain:
+The simplest way to create a tool is with the `@tool` decorator from [LangChain](https://www.langchain.com/):
 
 ```python
 from langchain_core.tools import tool
@@ -59,7 +59,7 @@ For tool docstrings, a concise description of what the function does and what ea
 
 ## MessagesState
 
-Previous posts in this series used a custom `TypedDict` to hold graph state.
+Previous posts in this series used a custom [`TypedDict`](https://docs.python.org/3/library/typing.html#typing.TypedDict) to hold graph state.
 Tool use requires a different approach because the LLM and tools need to exchange a sequence of messages: the user's question, the LLM's tool call request, the tool's result, and the LLM's final answer.
 LangGraph provides `MessagesState` for exactly this purpose.
 

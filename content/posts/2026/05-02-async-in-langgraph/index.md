@@ -15,7 +15,7 @@ tags:
 ---
 
 {{< tldr >}}
-Scaling LangGraph workflows for real-time web applications requires transitioning from synchronous graph calls to fully asynchronous execution.
+Scaling [LangGraph](https://www.langchain.com/langgraph) workflows for real-time web applications requires transitioning from synchronous graph calls to fully asynchronous execution.
 Leveraging `ainvoke()`, `astream()`, and async tool definitions unlocks non-blocking throughput across multi-agent systems.
 
 - **Asynchronous entry points:** Use `app.ainvoke()` and `app.astream()` to run graph executions without tying up worker threads.
@@ -24,8 +24,8 @@ Leveraging `ainvoke()`, `astream()`, and async tool definitions unlocks non-bloc
 - **Replay safety:** Ensure state updates and side effects remain deterministic when running graphs under asynchronous checkpoints.
 {{< /tldr >}}
 
-In [Seven Tips for Performant Async Python]({{< relref "04-11-async-python-done-right" >}}) I focused on plain `asyncio`.
-That's the right place to start, because LangGraph doesn't replace Python's event loop or make blocking code magically concurrent.
+In [Seven Tips for Performant Async Python]({{< relref "04-11-async-python-done-right" >}}) I focused on plain [`asyncio`](https://docs.python.org/3/library/asyncio.html).
+That's the right place to start, because [LangGraph](https://www.langchain.com/langgraph) doesn't replace [Python](https://www.python.org/)'s event loop or make blocking code magically concurrent.
 If an async LangGraph node calls a blocking library, the graph still waits.
 If you fan out too much work without limits, you can still overload an API.
 And if you forget where concurrency is actually happening, your graph can look elegant while quietly behaving synchronously.
@@ -51,7 +51,7 @@ Likewise, if you need to make dozens of requests inside a node, backpressure sti
 
 The easiest way to think about it is this: LangGraph helps you structure concurrent workflows, but it doesn't excuse you from writing good async Python.
 You still want async-native libraries for I/O-bound work.
-You still want `asyncio.to_thread()` when a blocking SDK is unavoidable.
+You still want [`asyncio.to_thread()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread) when a blocking SDK is unavoidable.
 And you still need to decide where concurrency should happen and where it should be capped.
 
 ## What LangGraph Adds on Top
@@ -143,7 +143,7 @@ app = builder.compile()
 
 There are a few important details hiding in this short example.
 The `collect_documents` node is async because it spends most of its time waiting on network I/O.
-Inside that node we still use `asyncio.gather()` because LangGraph doesn't remove the need to structure concurrency within a node.
+Inside that node we still use [`asyncio.gather()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather) because LangGraph doesn't remove the need to structure concurrency within a node.
 And we wrap the work in a semaphore because unbounded fan-out is still a fast route to timeouts and rate limits.
 
 To run the graph asynchronously, call `ainvoke()` instead of `invoke()`:
@@ -186,7 +186,7 @@ Otherwise you risk the same silent overwrites that happen with any other paralle
 ## Practical Mistakes to Avoid
 
 - **Declaring a node async while still using blocking I/O:** `async def` isn't magic.
-  If the node calls `requests`, `time.sleep()`, or another blocking SDK, the graph still stalls.
+  If the node calls [`requests`](https://requests.readthedocs.io/), [`time.sleep()`](https://docs.python.org/3/library/time.html#time.sleep), or another blocking SDK, the graph still stalls.
 - **Calling `invoke()` when you really want async behaviour:** `invoke()` is fine for synchronous runs, but if you want non-blocking graph execution, reach for `ainvoke()`.
 - **Forgetting reducers on parallel updates:** this applies to fan-out branches and to parallel tool calls.
   If several concurrent paths write to one key, define how those values should be merged.

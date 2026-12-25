@@ -92,7 +92,7 @@ If you update values on the slice, you also update those values in the original 
 weekTemperatures := [7]float64{12.5, 8.5, 9.0, 10.5, 11.0, 13.5, 12.0}
 firstTemperatures := weekTemperatures[:5]
 firstTemperatures[2] = 25.0
-fmt.Println(weekTemperatures)  // Outputs [12.5 8.5 25.0 10.5 11.0 13.5 12.0]
+fmt.Println(weekTemperatures)  // Outputs [12.5 8.5 25 10.5 11 13.5 12]
 ```
 
 Slices don't have to be generated from an array.
@@ -102,9 +102,11 @@ Or you can create an empty one using the `make` function.
 ```go
 mySlice := []string{"One", "Two", "Three"}
 
-// Make an empty slice of strings with length of 3 and pre-allocated memory for 5 entries
-madeSlice := make([]string, 3, 5)
+// Make an empty slice of strings with length of 0 and pre-allocated memory for 5 entries
+madeSlice := make([]string, 0, 5)
 ```
+
+Passing a non-zero length would initialise the slice with that many zero-valued entries (`""` for strings), so starting with a length of `0` keeps it empty.
 
 You can append new values to the end of a slice with the built-in `append` function.
 
@@ -148,7 +150,8 @@ numberNames[20] = "vingt"
 fmt.Println(numberNames)  // Outputs map[1:one 5:cinq 9:nine 20:vingt]
 ```
 
-The order of items in the map are not deterministic, so they could actually be output in a different order from above.
+The order of items in a map is not deterministic when you iterate over it with `range`, so iteration order can change between runs.
+However, `fmt.Println` explicitly sorts map keys when displaying them, so the printed output above is deterministic.
 
 There is a [maps package](https://pkg.go.dev/maps) in the standard library which provides all sorts of functionality for manipulating maps.
 For example, you can get an iterable sequence of the keys for the map with the `Keys()` function.
@@ -182,7 +185,7 @@ students := []Student{
 Values stored in a struct are easily retrieved through the use of dot-notation.
 
 ```go
-student = {"Charlie", "Bingham", 18}
+student := Student{"Charlie", "Bingham", 18}
 
 fmt.Println(student.LastName)  // Outputs Bingham
 ```
