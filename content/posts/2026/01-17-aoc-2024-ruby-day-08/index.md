@@ -117,6 +117,10 @@ antinodes.count('#')
 Because the very first backward step from `loc2` and the very first forward step from `loc1` land on the paired antennas, those antennas are correctly included as antinodes.
 As in Part 1, uniqueness falls out from writing into a dedicated `antinodes` grid and counting the `'#'` cells at the end.
 
+There's a subtle bug in the Part 2 loop above: it steps by the raw `(dx, dy)` vector without reducing it by the greatest common divisor ([`dx.gcd(dy)`](https://docs.ruby-lang.org/en/master/Integer.html#method-i-gcd)).
+That didn't affect accuracy on my puzzle input because every same-frequency antenna pair had coprime coordinate deltas, so no intermediate integer grid points existed along the line.
+For a fully general solution, you should divide both `dx` and `dy` by `dx.gcd(dy)` using Ruby's `Integer#gcd` before stepping, so every collinear grid point between and beyond the two antennas is visited.
+
 ## Notes on Utilities and Structure
 
 - `Grid::Grid2D` abstracts reading, indexing, bounds checks via `in_bounds?`, and counting cells with `count`.
