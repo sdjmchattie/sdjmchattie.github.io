@@ -11,8 +11,8 @@ tags:
 ---
 
 {{< tldr >}}
-Running local LLMs with Ollama offers complete data privacy and zero API subscription costs on consumer hardware.
-Pairing Ollama with efficient small models like Gemma enables fast, offline generation for everyday development tasks.
+Running local LLMs with [Ollama](https://ollama.com/) offers complete data privacy and zero API subscription costs on consumer hardware.
+Pairing Ollama with efficient small models like [Gemma](https://ollama.com/library/gemma4) enables fast, offline generation for everyday development tasks.
 
 - **Complete privacy:** Process sensitive logs, code, and documents entirely on local hardware without cloud leaks.
 - **Streamlined setup:** Install and pull optimised models in seconds using single-line CLI commands (`ollama run`).
@@ -21,17 +21,17 @@ Pairing Ollama with efficient small models like Gemma enables fast, offline gene
 {{< /tldr >}}
 
 Running state of the art language models locally on your own hardware has never been more accessible.
-Tools like Ollama allow you to pull down massive models and interact with them completely offline, ensuring your data remains entirely private.
+Tools like [Ollama](https://ollama.com/) allow you to pull down massive models and interact with them completely offline, ensuring your data remains entirely private.
 However, pushing the limits of your hardware reveals the frustrating realities of running large models on consumer laptops.
 
-In this post, I explore my recent experience testing the new Gemma 4 models on an M-series MacBook Air.
+In this post, I explore my recent experience testing the new [Gemma 4](https://ollama.com/library/gemma4) models on an M-series MacBook Air.
 I'll share exactly where the hardware bottlenecks occurred, why coding performance suffered so dramatically, and how you can optimise your local setup for better results.
 I also suggest some alternative, smaller models that provide a much smoother experience for daily use.
 
 ## Getting Started With Ollama
 
 If you haven't used Ollama before, it is by far the easiest way to get local models running on your machine.
-If you are on macOS, the simplest way to install it is using Homebrew.
+If you are on macOS, the simplest way to install it is using [Homebrew](https://brew.sh/).
 To install the application, open your terminal and run the following command:
 
 ```bash
@@ -57,13 +57,13 @@ Once the download completes, you'll be dropped into an interactive terminal sess
 However, interacting through a command-line chat is rarely the end goal.
 The true power of Ollama is that it automatically runs a background server and exposes a local REST API, typically at `http://localhost:11434`.
 
-This means you can easily hook your local models directly into your favourite IDE extensions, such as Cline or Continue, or build custom tools using LangGraph.
+This means you can easily hook your local models directly into your favourite IDE extensions, such as Cline or Continue, or build custom tools using [LangGraph](https://www.langchain.com/langgraph).
 By pointing these integrations to your local Ollama server, you get a fully integrated AI coding assistant that runs entirely on your own hardware.
 
 ### A Graphical Alternative: LM Studio
 
-If you prefer avoiding the command line entirely, you might consider LM Studio as an alternative to Ollama.
-LM Studio provides a polished graphical user interface that lets you easily search for, download, and chat with models directly from Hugging Face.
+If you prefer avoiding the command line entirely, you might consider [LM Studio](https://lmstudio.ai/docs) as an alternative to Ollama.
+LM Studio provides a polished graphical user interface that lets you easily search for, download, and chat with models directly from [Hugging Face](https://huggingface.co/docs).
 Like Ollama, it also exposes a local REST API that you can hook into your IDE tools.
 
 However, there are a few caveats to keep in mind before choosing it over Ollama.
@@ -91,7 +91,7 @@ However, even 32GB gets consumed incredibly quickly when you load models exceedi
 
 I decided to test two variations of the new Gemma 4 architecture using Ollama.
 First, I tried the massive 31 billion parameter dense model.
-Next, I tested the 26 billion parameter Mixture of Experts (MoE) model.
+Next, I tested the 26 billion parameter [Mixture of Experts (MoE)](https://en.wikipedia.org/wiki/Mixture_of_experts) model.
 
 A Mixture of Experts model works by dividing its neural network into specialised sub-networks, or "experts".
 During inference, a router network directs each token to only the most relevant experts, meaning only a fraction of the 26 billion parameters are actively computing at any one time.
@@ -141,7 +141,7 @@ This perfectly explains why the heavily compressed Gemma 4 models struggled so m
 ### Choosing the right tool for the job
 
 For complex tasks like writing code, I highly recommend using smaller, highly optimised models.
-Models like Llama 3 8B or Phi-3 Mini easily fit into 8GB of RAM, leaving plenty of overhead for a massive context window.
+Models like [Llama 3](https://llama.meta.com/) 8B or [Phi-3 Mini](https://azure.microsoft.com/products/phi/) easily fit into 8GB of RAM, leaving plenty of overhead for a massive context window.
 Because they are physically smaller, you can run them at much higher precision levels (like 8-bit) without hitting your memory ceiling.
 
 They run incredibly fast, maintain high logical precision, and will not cause your fanless laptop to overheat.
