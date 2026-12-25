@@ -78,11 +78,12 @@ For large Python codebases, keep configuration in version control so that openin
 ## Enforcing style in JavaScript and TypeScript
 
 In the JS ecosystem, `prettier` handles formatting while `eslint` enforces code quality beyond formatting, and many projects use both to avoid conflicts or redundancy.
-Git hooks with `husky` and `lint-staged` let you run formatters and linters on staged changes to prevent "dirty" commits.
+Git hooks with [`husky`](https://typicode.github.io/husky/get-started.html) and [`lint-staged`](https://github.com/lint-staged/lint-staged) let you run formatters and linters on staged changes to prevent "dirty" commits.
 
-To initialise Husky v9+ and create the `.husky/pre-commit` hook, run:
+To install both tools as development dependencies, initialise Husky v9+, and create the `.husky/pre-commit` hook, run:
 
 ```bash
+npm install --save-dev husky lint-staged
 npx husky init
 ```
 
