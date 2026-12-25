@@ -59,7 +59,7 @@ The true power of Ollama is that it automatically runs a background server and e
 This means you can easily hook your local models directly into your favourite IDE extensions, such as Cline or Continue, or build custom tools using [LangGraph](https://www.langchain.com/langgraph).
 By pointing these integrations to your local Ollama server, you get a fully integrated AI coding assistant that runs entirely on your own hardware.
 
-### A Graphical Alternative: LM Studio
+### A graphical alternative: LM Studio
 
 If you prefer avoiding the command line entirely, you might consider [LM Studio](https://lmstudio.ai/docs) as an alternative to Ollama.
 LM Studio provides a polished graphical user interface that lets you easily search for, download, and chat with models directly from [Hugging Face](https://huggingface.co/docs).
