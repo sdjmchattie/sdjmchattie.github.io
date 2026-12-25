@@ -33,9 +33,9 @@ Instead of waiting for the final result, you can watch the graph work as it happ
 This post walks through the streaming modes that matter most and shows how to use each one with practical code.
 
 This is part of a series of posts on LangGraph.
-If you're new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you're new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 All streaming examples use the synchronous `.stream()` method to keep things focused.
-If you need asynchronous execution, the same principles apply using `.astream()` instead, as covered in [Using Async Effectively in LangGraph]({{< relref "05-02-async-in-langgraph" >}}).
+If you need asynchronous execution, the same principles apply using `.astream()` instead, as covered in [Using Async Effectively in LangGraph]({{< ref "05-02-async-in-langgraph" >}}).
 
 ## The Example Graph
 
