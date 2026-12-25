@@ -2,8 +2,8 @@
 date: 2026-12-12
 title: "Advent of Code 2026: Day 12"
 description: |-
-  Day 12 of Advent of Code 2026 wraps up the calendar with a surprisingly tough recursive maze in Python that would span billions of columns and rows if expanded directly.
-  See how bottom-up graph contraction with BFS and Dijkstra's algorithm collapses nine layers of nesting into under a second, and how Google Gemini 4 Hydrogen completed a 12-for-12 clean sweep in 80 seconds.
+  Solve Advent of Code 2026 Day 12's recursive maze in Python with graph contraction.
+  Compare BFS and Dijkstra approaches as Gemini 4 Hydrogen sweeps all 12 days.
 slug: aoc-2026-python-day-12
 image: /images/posts/2026/12-12-aoc-2026-python-day-12.jpg
 tags:

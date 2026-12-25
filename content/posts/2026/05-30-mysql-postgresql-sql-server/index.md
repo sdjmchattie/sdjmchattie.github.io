@@ -14,17 +14,17 @@ tags:
 ---
 
 {{< tldr >}}
-Choosing between MySQL, PostgreSQL, and Microsoft SQL Server requires matching database architectural strengths to organizational constraints.
-Evaluating concurrency models, JSON capabilities, and cloud ecosystems ensures long-term database stability.
+Choosing between [MySQL](https://dev.mysql.com/doc/), [PostgreSQL](https://www.postgresql.org/docs/current/), and [SQL Server](https://learn.microsoft.com/en-us/sql/sql-server/) means matching each engine's strengths to your workload, team skills, and operational reality.
+Comparing JSON support, cloud services, backup strategies, and scalability helps you pick a relational database that ages well.
 
-- **PostgreSQL versatility:** The gold standard for modern development, featuring rock-solid JSONB querying, extensibility (`pgvector`), and ACID compliance.
-- **MySQL simplicity:** Exceptional read-heavy web performance, straightforward replication, and ubiquitous web hosting compatibility.
-- **SQL Server enterprise power:** Deep Microsoft ecosystem integration, enterprise tooling, and comprehensive commercial support contracts.
-- **Architectural trade-off:** Prefer PostgreSQL for general-purpose applications unless committed to an enterprise .NET stack or dedicated MySQL tooling.
+- **PostgreSQL versatility:** Standards-compliant and strict on data correctness, with indexed [`jsonb`](https://www.postgresql.org/docs/current/datatype-json.html) querying, built-in [full-text search](https://www.postgresql.org/docs/current/textsearch.html), and extensions like [`PostGIS`](https://postgis.net/), [`pg_trgm`](https://www.postgresql.org/docs/current/pgtrgm.html), and [`TimescaleDB`](https://www.tigerdata.com/docs).
+- **MySQL simplicity:** Fast for read-heavy web workloads with mature replication and wide adoption across platforms like [WordPress](https://wordpress.org/), [Laravel](https://laravel.com/), and [Ruby on Rails](https://rubyonrails.org/).
+- **SQL Server enterprise power:** Tight Microsoft and [.NET](https://dotnet.microsoft.com/en-us/) integration with built-in reporting, ETL, analytics tooling, and enterprise support and SLAs.
+- **Default choice and managed cloud:** Prefer PostgreSQL as a versatile default unless your stack leans on MySQL or Microsoft, and weigh managed offerings like [RDS](https://aws.amazon.com/rds/), [Aurora](https://aws.amazon.com/rds/aurora/), and [Azure SQL](https://azure.microsoft.com/en-us/products/azure-sql/) to offload routine operations.
 {{< /tldr >}}
 
 If you've been building software for any length of time, you've almost certainly worked with at least one relational database.
-There's a good chance it was MySQL, PostgreSQL, or SQL Server.
+There's a good chance it was [MySQL](https://dev.mysql.com/doc/), [PostgreSQL](https://www.postgresql.org/docs/current/), or [SQL Server](https://learn.microsoft.com/en-us/sql/sql-server/).
 All three can store rows, run queries, and handle transactions, so it's tempting to think the choice doesn't matter much.
 
 It does.
@@ -52,12 +52,12 @@ If you want the Swiss Army knife of relational databases, PostgreSQL is usually 
 
 **SQL Server** is the enterprise choice, especially in Microsoft-heavy environments.
 It bundles analytics, reporting, and tooling into a single platform.
-If your organisation already runs on Windows, .NET, and Azure, SQL Server often feels like the path of least resistance.
+If your organisation already runs on Windows, [.NET](https://dotnet.microsoft.com/en-us/), and [Azure](https://azure.microsoft.com/), SQL Server often feels like the path of least resistance.
 
 ## MySQL: Simple, Fast, Battle-Tested
 
 MySQL has been around since 1995.
-It's the M in the classic LAMP stack, and it still powers huge platforms including WordPress, Shopify, and large parts of Meta's infrastructure.
+It's the M in the classic LAMP stack, and it still powers huge platforms including [WordPress](https://wordpress.org/), Shopify, and large parts of Meta's infrastructure.
 
 ### MySQL's strengths
 
@@ -65,7 +65,7 @@ MySQL's biggest strength is simplicity.
 It's easy to set up, easy to operate, and easy to find people who know it well.
 For read-heavy workloads, it's very fast out of the box.
 
-The InnoDB storage engine handles ACID transactions, row-level locking, and crash recovery well.
+The InnoDB storage engine handles [ACID](https://en.wikipedia.org/wiki/ACID) transactions, row-level locking, and crash recovery well.
 For most web applications, that's all you need.
 
 MySQL's replication is mature and well understood.
@@ -87,7 +87,7 @@ If you need the database to do heavy lifting beyond basic CRUD, you'll feel thos
 ### When to choose MySQL
 
 MySQL is a strong choice when you're building a web application with well-understood read-heavy patterns, when simplicity and operational ease matter, and when the team already knows it.
-It's also the natural fit when you're working with platforms or frameworks that assume MySQL, such as WordPress, Laravel, or Ruby on Rails.
+It's also the natural fit when you're working with platforms or frameworks that assume MySQL, such as WordPress, [Laravel](https://laravel.com/), or [Ruby on Rails](https://rubyonrails.org/).
 
 ## PostgreSQL: The Feature-Rich Generalist
 
@@ -97,7 +97,7 @@ It's been around since the mid-1980s (as the Postgres project at Berkeley), and 
 ### PostgreSQL's strengths
 
 PostgreSQL's type system is remarkably rich.
-Beyond the usual integers and strings, you get native support for arrays, ranges, UUIDs, network addresses, and geometric types.
+Beyond the usual integers and strings, you get native support for arrays, ranges, [UUIDs](https://en.wikipedia.org/wiki/Universally_unique_identifier), network addresses, and geometric types.
 You also get excellent JSON support, which I'll cover in more detail shortly.
 
 The query planner is sophisticated.
@@ -106,7 +106,7 @@ If your application needs to answer questions that involve multiple tables, aggr
 
 Extensibility is a first-class feature.
 You can add custom types, operators, index methods, and even entire extensions.
-PostGIS for geospatial data, pg_trgm for fuzzy text search, and TimescaleDB for time-series workloads are all examples of how the extension ecosystem lets PostgreSQL stretch into domains that would normally require a specialist database.
+[PostGIS](https://postgis.net/) for geospatial data, [`pg_trgm`](https://www.postgresql.org/docs/current/pgtrgm.html) for fuzzy text search, and [TimescaleDB](https://www.tigerdata.com/docs) for time-series workloads are all examples of how the extension ecosystem lets PostgreSQL stretch into domains that would normally require a specialist database.
 
 PostgreSQL is also very strict about data correctness by default.
 It won't silently truncate your data or coerce types in surprising ways.
@@ -115,7 +115,7 @@ For systems where data integrity is non-negotiable, that strictness is a genuine
 ### PostgreSQL's weaknesses
 
 PostgreSQL can be more complex to tune than MySQL, especially for high-connection workloads.
-The process-per-connection model means you'll probably want a connection pooler like PgBouncer in front of it for busy applications.
+The process-per-connection model means you'll probably want a connection pooler like [PgBouncer](https://www.pgbouncer.org/) in front of it for busy applications.
 
 Replication is solid but has historically been more involved to configure than MySQL's.
 Logical replication has improved this significantly, but the ecosystem of third-party replication tools is smaller.
@@ -142,7 +142,8 @@ SQL Server Reporting Services (SSRS), SQL Server Integration Services (SSIS), an
 If your organisation needs reporting, ETL, and analytics tightly integrated with the database, SQL Server offers that in a single product.
 
 The tooling is polished.
-SQL Server Management Studio (SSMS) and Azure Data Studio are mature, full-featured tools.
+[SQL Server Management Studio (SSMS)](https://learn.microsoft.com/sql/ssms/sql-server-management-studio-ssms) and [Visual Studio Code with the MSSQL extension](https://learn.microsoft.com/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code) are mature, full-featured tools.
+Note that Microsoft retired Azure Data Studio on 28 February 2026, consolidating lightweight cross-platform development into VS Code.
 The profiler, query analyser, and execution plan visualiser are all strong.
 
 For .NET applications, the integration is seamless.
@@ -157,10 +158,10 @@ Features like columnstore indexes, in-memory OLTP, and query store give you perf
 Licensing is the obvious one.
 SQL Server's commercial licensing can be expensive, especially at scale.
 There's a free Express edition, but it has limits on database size (10 GB), memory, and CPU.
-The Developer edition is free for non-production use, which helps with development and testing, but production deployments need Standard or Enterprise licenses.
+The Developer edition is free for non-production use, which helps with development and testing, but production deployments need Standard or Enterprise licences.
 
 Vendor lock-in is real.
-If you build heavily on T-SQL's proprietary extensions, SSIS packages, and SSRS reports, migrating away later is a significant project.
+If you build heavily on [T-SQL](https://learn.microsoft.com/sql/t-sql/language-reference)'s proprietary extensions, SSIS packages, and SSRS reports, migrating away later is a significant project.
 
 The community and ecosystem are smaller than MySQL's or PostgreSQL's in the open-source world.
 If you're building on Linux, running Kubernetes, or working in a startup environment, SQL Server can feel like a heavyweight choice.
@@ -178,13 +179,13 @@ All three engines now offer solid JSON support, which means "we need flexible sc
 ### PostgreSQL's JSON and search support
 
 PostgreSQL is the clear leader here.
-It has two JSON types: `json` (stores text) and `jsonb` (stores a parsed binary representation).
+It has two JSON types: `json` (stores text) and [`jsonb`](https://www.postgresql.org/docs/current/datatype-json.html) (stores a parsed binary representation).
 `jsonb` is the one you'll almost always want because it supports indexing with GIN indexes, which means you can query inside JSON documents efficiently.
 
 You can also use JSON path expressions, partial indexes on JSON fields, and generated columns that extract values from JSON for use in regular indexes.
 If you need to store semi-structured data alongside relational data, PostgreSQL makes that feel natural.
 
-Full-text search is another area where PostgreSQL does well.
+[Full-text search](https://www.postgresql.org/docs/current/textsearch.html) is another area where PostgreSQL does well.
 The built-in `tsvector` and `tsquery` types, combined with GIN indexes, give you workable full-text search without needing an external tool like Elasticsearch.
 It's not as feature-rich as a dedicated search engine, but for many applications it's good enough.
 
@@ -201,13 +202,11 @@ MySQL also offers full-text indexes on text columns, which work well for basic s
 
 ### SQL Server's JSON and XML support
 
-SQL Server takes a different approach.
-There's no dedicated JSON column type.
-Instead, you store JSON as `NVARCHAR` strings and use built-in functions like `JSON_VALUE`, `JSON_QUERY`, and `OPENJSON` to parse and query it.
+Historically, SQL Server had no dedicated JSON column type, so you stored JSON as `NVARCHAR` strings and used built-in functions like `JSON_VALUE`, `JSON_QUERY`, and `OPENJSON` to parse and query it.
+SQL Server 2025 (and Azure SQL Database) closed that gap by introducing a native binary [`json` data type](https://learn.microsoft.com/sql/t-sql/data-types/json-data-type) with built-in validation on insert and dedicated JSON indexes.
 
-This works, and recent versions have added JSON path support and better performance.
-But it feels more bolted-on than PostgreSQL's native approach.
-You're always aware that the database is treating your JSON as a string that it happens to know how to parse.
+If you're running an older release, JSON still feels more bolted-on than PostgreSQL's native approach, because the database treats it as a string it happens to know how to parse.
+On SQL Server 2025 and Azure SQL Database, however, native JSON storage brings the platform much closer to PostgreSQL and MySQL.
 
 SQL Server also has strong XML support with a dedicated `XML` data type, XQuery, and XML indexes.
 If you're in an enterprise environment where XML is still common, that's genuinely useful.
@@ -216,7 +215,7 @@ If you're in an enterprise environment where XML is still common, that's genuine
 
 If flexible data handling is important to your architecture, PostgreSQL gives you the most options.
 MySQL covers the basics well.
-SQL Server works but feels less native.
+SQL Server has closed the gap with its native `json` type in SQL Server 2025 and Azure SQL Database, though older versions still rely on `NVARCHAR` strings.
 None of them replace a purpose-built document database for heavily document-centric workloads, but all three can save you from adding another database to your stack for the common cases.
 
 If you're interested in how vector data fits into the picture, I wrote about that in [Vector Databases: What They Are and How To Use Them]({{< ref "04-18-vector-databases" >}}).
@@ -231,12 +230,12 @@ Here's what AWS and Azure offer.
 
 ### AWS
 
-**Amazon RDS** is the straightforward managed option.
+**[Amazon RDS](https://aws.amazon.com/rds/)** is the straightforward managed option.
 It supports MySQL, PostgreSQL, and SQL Server (along with MariaDB and Oracle).
 You pick an engine, choose an instance size, and AWS handles backups, patching, and failover.
 It's essentially a managed VM running the database you chose, with automation wrapped around it.
 
-**Amazon Aurora** is where things get more interesting.
+**[Amazon Aurora](https://aws.amazon.com/rds/aurora/)** is where things get more interesting.
 Aurora is compatible with MySQL and PostgreSQL but reimplements the storage layer underneath.
 Instead of writing to local disks like a traditional database, Aurora uses a distributed, fault-tolerant storage system that replicates data across three availability zones automatically.
 
@@ -253,7 +252,7 @@ There's no Aurora equivalent.
 
 ### Azure
 
-**Azure SQL Database** is the flagship managed offering for SQL Server.
+**[Azure SQL Database](https://azure.microsoft.com/en-us/products/azure-sql/)** is the flagship managed offering for SQL Server.
 It's a fully managed service with built-in high availability, automated backups, and intelligent performance tuning.
 For SQL Server workloads, it's very polished.
 
@@ -364,10 +363,10 @@ This is where relational databases hit their natural limit.
 All three are fundamentally single-primary systems.
 If you need to scale writes beyond what a single server can handle, you're looking at application-level sharding, which is complex regardless of the engine.
 
-MySQL has the most mature sharding ecosystem, partly because companies like Meta and Vitess (originally from YouTube) have invested heavily in MySQL sharding tooling.
+MySQL has the most mature sharding ecosystem, partly because companies like Meta and [Vitess](https://vitess.io/docs/) (originally from YouTube) have invested heavily in MySQL sharding tooling.
 Vitess in particular provides a transparent sharding layer that can make MySQL scale horizontally for writes.
 
-PostgreSQL has Citus (now part of Microsoft and available on Azure) for distributed PostgreSQL.
+PostgreSQL has [Citus](https://docs.citusdata.com/) (now part of Microsoft and available on Azure) for distributed PostgreSQL.
 It's a strong option if you need horizontal write scaling while keeping the PostgreSQL query language and ecosystem.
 
 SQL Server doesn't have a directly comparable open sharding solution.

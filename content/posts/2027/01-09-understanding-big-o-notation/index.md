@@ -249,6 +249,8 @@ Running this script produces the following timings across four orders of magnitu
 | **10,000** | 0.0001 ms | 0.0002 ms | 0.092 ms | 0.588 ms | 1,262.689 ms |
 | **100,000** | 0.0001 ms | 0.0002 ms | 0.927 ms | 8.102 ms | ~126,269 ms (2.1 mins)* |
 
+\* *Extrapolated from the $N = 10,000$ measurement by multiplying by $100\times$, since a $10\times$ larger input scales $O(N^2)$ runtime by roughly $100\times$.*
+
 Look closely at the first row ($N = 100$): even the quadratic $O(N^2)$ loop finishes in `0.13 ms`, which is why inefficient algorithms slip past unit tests unnoticed.
 Each time $N$ increases by $10\times$, the $O(N)$ scan grows by $10\times$, the $O(N \log N)$ sort grows by roughly $12\times$ to $14\times$, and the $O(N^2)$ loop multiplies by $100\times$, jumping from `0.13 ms` to `13.6 ms`, `1.26 seconds`, and over **two minutes** at $N = 100,000$.
 

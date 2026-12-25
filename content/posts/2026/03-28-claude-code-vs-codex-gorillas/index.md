@@ -26,8 +26,8 @@ If you grew up with a DOS machine in the early 1990s, there is a good chance you
 Two apes perched on rooftops, hurling explosive bananas across a city skyline — it shipped free with QBasic and it was many people's first taste of programming a game, or at least playing one they could peek inside.
 I thought it would make the perfect test for a question I have been wanting to answer: what happens when you hand two of the most capable agentic coding tools the exact same brief and step back?
 
-In my recent [Sudoku solver post]({{< relref "02-21-sudoku-solver-nishio-rule" >}}) I mentioned that I had been using Claude Code and planned to write about it.
-And in my [Advent of Code 2025 retrospective]({{< relref "12-18-aoc-2025-python-retrospective" >}}) I speculated about OpenAI's Codex as a tool for writing whole applications.
+In my recent [Sudoku solver post]({{< ref "02-21-sudoku-solver-nishio-rule" >}}) I mentioned that I had been using Claude Code and planned to write about it.
+And in my [Advent of Code 2025 retrospective]({{< ref "12-18-aoc-2025-python-retrospective" >}}) I speculated about OpenAI's Codex as a tool for writing whole applications.
 This post delivers on both of those promises.
 
 ## What Is The Gorillas Game?
@@ -190,7 +190,7 @@ Based on that comparison, Claude Code's approach of getting it right the first t
 ## Wrapping Up
 
 The fact that both tools produced a fully playable game from a single natural-language prompt is remarkable, regardless of the differences between them.
-We are at a point where you can describe a game you remember from 1991 and have working code in minutes.
+These tools have reached a point where you can describe a game you remember from 1991 and have working code in minutes.
 The question is no longer whether these tools can build software — it is how they build it, and which trade-offs suit your needs.
 
 If you would like to get started with Claude Code yourself, I will be publishing a tips and tricks post soon — keep an eye on the [Agentic AI]({{< ref "/tags/agentic-ai" >}}) tag.

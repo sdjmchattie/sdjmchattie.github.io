@@ -304,7 +304,7 @@ When designing systems that handle structured identifiers, replace ad-hoc regexe
 
 ## Wrapping Up
 
-Structured identifiers like email addresses, URLs, and file paths look deceptive because we encounter them continuously in plain text.
+Structured identifiers like email addresses, URLs, and file paths look deceptive because you encounter them continuously in plain text.
 It is tempting to think that a string you can type into a browser bar or a form field in five seconds can be validated in five minutes with a regular expression.
 
 In reality, these identifiers are dense formal grammars layered with historical concessions, international character sets, and varied encoding formats.
