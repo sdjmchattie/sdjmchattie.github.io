@@ -2,9 +2,8 @@
 date: 2026-04-18
 title: "Vector Databases: What They Are and How To Use Them"
 description: |-
-  Once your embedding collection grows beyond a few thousand entries, searching it with a simple loop stops being practical.
-  Vector databases solve that scaling problem by indexing your vectors for fast, approximate nearest-neighbour search.
-  This post explains what they are, which options are worth knowing, and how to use one alongside OpenAI embeddings to search a document corpus.
+  Vector databases index embeddings for fast, approximate nearest-neighbour search at scale.
+  Compare popular options and build semantic search with Chroma and OpenAI.
 slug: vector-databases
 image: /images/posts/2026/04-18-vector-databases.jpg
 tags:
@@ -23,7 +22,7 @@ Vector databases solve this challenge using approximate nearest neighbour (ANN) 
 - **Embedding alignment:** Ensure the exact same embedding model and dimensions are used for both document ingestion and query vectors.
 {{< /tldr >}}
 
-In an [earlier post]({{< ref "02-07-how-to-use-text-embeddings" >}}) we generated embeddings and searched them by computing cosine similarity across a small in-memory list.
+In an [earlier post]({{< ref "02-07-how-to-use-text-embeddings" >}}), I generated embeddings and searched them by computing cosine similarity across a small in-memory list.
 That approach is perfect for learning and prototyping, but it doesn't scale.
 When your corpus grows to hundreds of thousands or millions of documents, iterating over every vector for each query becomes too slow and too memory-hungry to be practical.
 Vector databases are the solution to that problem.

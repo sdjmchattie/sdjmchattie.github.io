@@ -163,7 +163,7 @@ The agentic coding landscape has grown crowded quickly, and it's easy to confuse
 T3 Code isn't trying to replace your code editor or build its own proprietary language model; it sits above CLI agents as an orchestration and review control plane.
 
 - **Native CLI agents** like [Claude Code](https://claude.com/product/claude-code) and [OpenAI Codex](https://github.com/openai/codex) are the underlying execution engines: powerful in a single terminal tab, yet awkward when juggling multiple providers, manual worktrees, and separate review loops.
-- **AI-first IDEs** such as [Cursor](https://cursor.com/) and [Windsurf](https://windsurf.ai/) combine a full code editor with inline autocomplete and bundled billing, whereas T3 Code stays editor-agnostic and focuses on supervising agent threads, diffs, and worktrees with your existing subscriptions.
+- **AI-first IDEs** such as [Cursor](https://cursor.com/) and [Windsurf](https://windsurf.com/) combine a full code editor with inline autocomplete and bundled billing, whereas T3 Code stays editor-agnostic and focuses on supervising agent threads, diffs, and worktrees with your existing subscriptions.
 - **Parallel agent runners** like [Conductor](https://www.conductor.build/) also isolate concurrent agents with Git worktrees on macOS, while T3 Code adds MIT open-source licensing, cross-platform desktop, web, and mobile clients, remote access via T3 Connect, and thread transfers between machines.
 
 Here's how those layers compare at a glance:

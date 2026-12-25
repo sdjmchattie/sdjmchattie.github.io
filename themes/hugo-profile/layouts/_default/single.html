@@ -1,9 +1,6 @@
 {{ define "head" }}
 <meta name="description" content="{{ .Description }}">
 <link rel="stylesheet" href="{{.Site.Params.staticPath}}/css/single.css">
-
-<!-- fontawesome -->
-<script defer src="{{.Site.Params.staticPath}}/fontawesome-6/all-6.4.2.js"></script>
 {{ end }}
 
 {{ define "title" }}
@@ -33,14 +30,14 @@
             {{ if .Params.socialShare | default .Site.Params.singlePages.socialShare | default true }}
               <div class="social mb-3">
                 <p>{{ .Site.Params.terms.social | default "Social" }}:</p>
-                <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url={{ .Site.Params.hostName }}{{ .Permalink | absURL }}">
-                  <i class="fab fa-linkedin"></i>
+                <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url={{ .Site.Params.hostName }}{{ .Permalink | absURL }}" aria-label="Share on LinkedIn">
+                  {{ partial "icon.html" "fab fa-linkedin" }}
                 </a>
-                <a target="_blank" href="https://api.whatsapp.com/send?text={{ .Title }}: {{ .Site.Params.hostName }}{{ .Permalink | absURL }}">
-                  <i class="fab fa-whatsapp"></i>
+                <a target="_blank" href="https://api.whatsapp.com/send?text={{ .Title }}: {{ .Site.Params.hostName }}{{ .Permalink | absURL }}" aria-label="Share on WhatsApp">
+                  {{ partial "icon.html" "fab fa-whatsapp" }}
                 </a>
-                <a target="_blank" href='mailto:?subject={{ .Title }}&amp;body={{ .Site.Params.terms.emailText | default "Check out this site" }} {{ .Site.Params.hostName }}{{ .Permalink | absURL }}'>
-                  <i class="fa fa-envelope"></i>
+                <a target="_blank" href='mailto:?subject={{ .Title }}&amp;body={{ .Site.Params.terms.emailText | default "Check out this site" }} {{ .Site.Params.hostName }}{{ .Permalink | absURL }}' aria-label="Share via email">
+                  {{ partial "icon.html" "fa fa-envelope" }}
                 </a>
               </div>
             {{ end }}
@@ -97,8 +94,8 @@
       </div>
     </div>  */}}
   </div>
-  <button class="p-2 px-3" onclick="topFunction()" id="topScroll">
-    <i class="fas fa-angle-up"></i>
+  <button class="p-2 px-3" onclick="topFunction()" id="topScroll" aria-label="Scroll to top">
+    {{ partial "icon.html" "fas fa-angle-up" }}
   </button>
 </section>
 

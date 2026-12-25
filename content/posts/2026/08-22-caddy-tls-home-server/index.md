@@ -13,12 +13,12 @@ tags:
 
 {{< tldr >}}
 [Caddy](https://caddyserver.com/) simplifies reverse proxying your homelab services by automating HTTPS certificate procurement and renewals.
-Using [HTTP-01 challenges](https://letsencrypt.org/docs/challenge-types/#http-01-challenge), router port forwarding, and your own custom domain, you can serve home services over valid TLS and restrict private dashboards with `remote_ip` rules.
+Using [HTTP-01 challenges](https://letsencrypt.org/docs/challenge-types/#http-01-challenge) with ports 80 and 443 forwarded to your Raspberry Pi, you can serve your custom domain over valid TLS.
 
 - **Automated TLS:** Issue and renew trusted [Let's Encrypt](https://letsencrypt.org/) certificates automatically with zero certificate renewal scripts.
-- **HTTP-01 challenge:** Forward WAN ports 80 and 443 to your Raspberry Pi so Caddy can verify domain ownership and serve encrypted traffic.
-- **Concise Caddyfile:** Route subdomains to internal container ports in just three lines of clean configuration.
-- **Internal access control:** Restrict sensitive administrative dashboards to private local IP ranges using a reusable `remote_ip` snippet.
+- **HTTP-01 challenge:** Forward WAN ports 80 and 443 to your Raspberry Pi so Caddy can prove domain ownership and handle HTTPS traffic.
+- **Concise Caddyfile:** Route subdomains to internal services in just three lines of clean configuration.
+- **Internal access control:** Restrict sensitive administrative dashboards to private local IP ranges.
 {{< /tldr >}}
 
 Running self-hosted tools on your home network is immensely satisfying, but typing IP addresses and ignoring browser security warnings gets old fast.
@@ -77,23 +77,9 @@ Port 80 is essential because Caddy uses it to complete [Let's Encrypt HTTP-01 ch
 It also lets Caddy redirect plain HTTP requests to secure HTTPS connections seamlessly.
 Port 443 handles your encrypted HTTPS traffic.
 
-## Step 4: Verify HTTPS Access
+## Step 4: Configure the Caddyfile
 
-Before adding custom applications, verify that Caddy can request and receive a valid TLS certificate from Let's Encrypt.
-Ensure Caddy is running on your Raspberry Pi:
-
-```bash
-sudo systemctl status caddy
-```
-
-Open a web browser on a separate device, such as your mobile phone over cellular data, and visit your custom domain name.
-You should see the default "Welcome to Caddy" landing page loading over HTTPS with a valid padlock icon in the browser address bar.
-
-If the page loads over HTTPS, your port forwarding, DNS configuration, and automatic certificate issuance are working properly.
-
-## Step 5: Configure the Caddyfile
-
-With base connectivity confirmed, open Caddy's configuration file on your Raspberry Pi:
+With DNS, Caddy, and port forwarding in place, open Caddy's configuration file on your Raspberry Pi:
 
 ```bash
 sudo nano /etc/caddy/Caddyfile
@@ -158,12 +144,27 @@ private.your-domain.com {
 When external users attempt to open `private.your-domain.com`, Caddy blocks the connection with a 403 Access Denied response and cache-prevention headers.
 Devices connected to your local network or VPN can access the service without interruption.
 
-Once you have saved your edits, validate and reload Caddy to apply the changes:
+Once you've saved your edits, validate and reload Caddy to apply the changes:
 
 ```bash
 caddy validate --config /etc/caddy/Caddyfile
 sudo systemctl reload caddy
 ```
+
+## Step 5: Verify HTTPS Access
+
+Now that you've configured your domain blocks and reloaded Caddy, verify that it can serve your site with a valid TLS certificate from Let's Encrypt.
+Ensure Caddy is running cleanly on your Raspberry Pi:
+
+```bash
+sudo systemctl status caddy
+```
+
+Open a web browser on a separate device, such as your mobile phone over cellular data, and visit one of the subdomains you configured.
+You should see your site or proxied service loading over HTTPS with a valid padlock icon in the browser address bar.
+If you protected a subdomain with the `local_only` snippet, visiting it over cellular data should return a 403 Access Denied response over valid HTTPS.
+
+If the page loads over HTTPS as expected, your port forwarding, DNS configuration, Caddyfile, and automatic certificate issuance are working properly.
 
 ## Wrapping Up
 

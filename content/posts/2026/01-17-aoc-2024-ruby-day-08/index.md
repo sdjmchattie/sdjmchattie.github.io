@@ -23,7 +23,7 @@ Solving both parts in Ruby demonstrates the power of combination generation, vec
 {{< /tldr >}}
 
 Day 8 is about mapping antennas on a 2D grid and marking antinodes where signals resonate in straight lines, first at a single step beyond a pair and then across entire lines.
-We will walk through a vector-stepping approach in Ruby that keeps the implementation small, readable, and fast.
+I'll walk through a vector-stepping approach in Ruby that keeps the implementation small, readable, and fast.
 If you want the full problem statement can be read on the [Advent of Code puzzle page](https://adventofcode.com/2024/day/8).
 You can browse all entries in this series under [Advent of Code]({{< ref "/tags/advent-of-code" >}}), and my complete source for 2024's solutions can be found [on GitHub](https://github.com/sdjmchattie/AdventOfCode2024).
 
@@ -52,18 +52,18 @@ map.all_chars.each do |freq|
 end
 ```
 
-A separate `antinodes` grid holds only the detected antinode positions so that we can count unique locations cleanly at the end.
-Because we only ever count from the `antinodes` grid, writes that land out of bounds do not affect the result.
+A separate `antinodes` grid holds only the detected antinode positions so that you can count unique locations cleanly at the end.
+Because the final count only comes from the `antinodes` grid, writes that land out of bounds don't affect the result.
 
 ## Part 1: What Needs To Be Computed
 
 For every pair of antennas with the same frequency, compute the vector from the first to the second, and place antinodes one vector step beyond each antenna along that line.
 Only positions that fall inside the grid are counted, and overlapping antinodes or antinodes that coincide with antennas are allowed.
 
-### Part 1: Walking Through the Ruby Solution
+### Part 1: Walking through the Ruby solution
 
 The core of Part 1 is enumerating unordered antenna pairs and then applying a single add or subtract of the pairwise vector.
-We use `each_with_index` and slice `locs[i + 1..]` to avoid duplicate pairings and self-pairs.
+The solution uses `each_with_index` and slices `locs[i + 1..]` to avoid duplicate pairings and self-pairs.
 The vector components `dx` and `dy` come straight from the coordinate difference.
 
 ```ruby
@@ -87,14 +87,14 @@ Finally, the answer is simply `antinodes.count('#')`.
 ## Part 2: What Changes
 
 In Part 2, every grid position that is collinear with at least two antennas of the same frequency is an antinode.
-That means we extend the pairwise line in both directions across the whole grid using the same step vector.
+That means you extend the pairwise line in both directions across the whole grid using the same step vector.
 Antennas themselves become antinodes as long as there are at least two antennas for that frequency.
 
-### Part 2: Walking Through the Ruby Solution
+### Part 2: Walking through the Ruby solution
 
-We reuse the same pair enumeration and step vector, but now we walk repeatedly along the line in both directions.
-Starting at `loc2` and stepping by `-dx, -dy` marches back through `loc1` and beyond until we leave the grid.
-Starting at `loc1` and stepping by `+dx, +dy` marches forward through `loc2` and beyond until we leave the grid.
+This reuses the same pair enumeration and step vector, walking repeatedly along the line in both directions.
+Starting at `loc2` and stepping by `-dx, -dy` marches back through `loc1` and beyond until it leaves the grid.
+Starting at `loc1` and stepping by `+dx, +dy` marches forward through `loc2` and beyond until it leaves the grid.
 The `in_bounds?` check guards the loop, and each visited position is stamped into the `antinodes` grid.
 
 ```ruby
@@ -121,7 +121,7 @@ As in Part 1, uniqueness falls out from writing into a dedicated `antinodes` gri
 
 - `Grid::Grid2D` abstracts reading, indexing, bounds checks via `in_bounds?`, and counting cells with `count`.
 - `Grid::Point2D` is a simple coordinate value type used for addressing the grid.
-- `map.empty_dup` provides a clean writable grid for antinodes so we never risk mutating the original map.
+- `map.empty_dup` provides a clean writable grid for antinodes so you never risk mutating the original map.
 - Processing by `map.all_chars` combined with `map.find(freq)` guarantees only like-for-like characters are paired.
 - The pairwise loop uses `each_with_index` and a trailing slice to enumerate each unordered pair exactly once.
 

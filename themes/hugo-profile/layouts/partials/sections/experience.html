@@ -61,7 +61,7 @@
                                             data-bs-placement="top" 
                                             data-bs-original-title={{ .info.content | default (print "Working as a " .job " at " .company ) }}
                                         >
-                                            <i class="fas fa-info-circle fa-xs"></i>
+                                            {{ partial "icon.html" "fas fa-info-circle fa-xs" }}
                                         </span>
                                     </span>
                                     {{ end }}
@@ -100,7 +100,7 @@
                                             data-bs-placement="top" 
                                             data-bs-original-title={{ .info.content | default (print "Worked as a " .job " at " .company ) }}
                                         > 
-                                            <i class="fas fa-info-circle fa-xs"></i>
+                                            {{ partial "icon.html" "fas fa-info-circle fa-xs" }}
                                         </span>
                                     </span>
                                     {{ end }}

@@ -1,9 +1,6 @@
 {{ define "head" }}
 <meta name="description" content="{{ .Title }} of {{ .Site.Title }}">
 <link rel="stylesheet" href="{{ .Site.Params.staticPath }}/css/projects.css" media="all">
-
-<!-- fontawesome -->
-<script defer src="{{ .Site.Params.staticPath }}/fontawesome-6/all-6.4.2.js"></script>
 {{ end }}
 
 {{ define "title" }}
@@ -35,7 +32,7 @@
                     {{ range .Params.links }}
                     <span class="m-1 mx-2">
                         <a href="{{ .url }}" target="_blank">
-                            <i class="{{ .icon }}"></i>
+                            {{ partial "icon.html" .icon }}
                         </a>
                     </span>
                     {{ end }}

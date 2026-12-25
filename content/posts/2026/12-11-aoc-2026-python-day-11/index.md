@@ -2,8 +2,8 @@
 date: 2026-12-11
 title: "Advent of Code 2026: Day 11"
 description: |-
-  Day 11 of Advent of Code 2026 trades graph search for inverting a conditional single-register assembly program in Python.
-  See how switching from individual integers to merged closed intervals makes Part 2 run in around a tenth of a second, and how Google Gemini 4 Hydrogen went 11 for 11 with a linear two-pointer merge that shaved off another 39 milliseconds.
+  Invert a conditional assembly program in Advent of Code 2026 Day 11 using closed intervals.
+  Compare my Python solver with Gemini 4 Hydrogen's linear two-pointer merge.
 slug: aoc-2026-python-day-11
 image: /images/posts/2026/12-11-aoc-2026-python-day-11.jpg
 tags:
