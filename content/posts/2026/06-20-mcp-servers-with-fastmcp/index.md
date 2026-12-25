@@ -17,7 +17,7 @@ tags:
 The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) standardises how AI assistants connect to external tools, internal databases, and local system utilities.
 [FastMCP](https://gofastmcp.com/) lets you build Python MCP servers quickly using type hints, docstrings, and decorator-driven syntax instead of hand-crafted JSON schemas.
 
-- **Auto-generated schemas:** Decorate typed Python functions with [`@mcp.tool()`](https://gofastmcp.com/docs/servers/tools) so FastMCP derives the [JSON-RPC](https://www.jsonrpc.org/specification) schema from type hints and docstrings.
+- **Auto-generated schemas:** Decorate typed Python functions with [`@mcp.tool()`](https://gofastmcp.com/docs/servers/tools) so FastMCP derives the [JSON Schema](https://json-schema.org/) from type hints and docstrings.
 - **Resources and prompts:** Expose readable data sources via [`@mcp.resource()`](https://gofastmcp.com/docs/servers/resources) URI schemes and reusable prompt templates with [`@mcp.prompt()`](https://gofastmcp.com/docs/servers/prompts).
 - **Async context utilities:** Inject [`Context`](https://gofastmcp.com/docs/servers/context) into async tools to emit logs and send real-time progress updates to connected clients.
 - **Built-in developer tooling:** Launch the interactive [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) with [`fastmcp dev`](https://gofastmcp.com/docs/cli/running#development-with-the-inspector) or audit registered capabilities with [`fastmcp inspect`](https://gofastmcp.com/docs/cli/inspecting).
@@ -42,7 +42,7 @@ If you have used FastAPI or Flask, this pattern will feel instantly familiar.
 
 Normally, describing a tool to an LLM requires writing complex JSON schemas specifying parameter names, types, and descriptions.
 With FastMCP, you simply write a standard Python function and decorate it.
-FastMCP inspects your function's type hints (like `a: int`) and parses the docstring to dynamically build the [JSON-RPC](https://www.jsonrpc.org/specification) schemas.
+FastMCP inspects your function's type hints (like `a: int`) and parses the docstring to dynamically build the [JSON Schema](https://json-schema.org/) definitions.
 This means your code remains clean, readable, and self-documenting.
 
 ## Setting Up Your First Server
@@ -89,7 +89,7 @@ def add(a: int, b: int) -> int:
 
 When an LLM client connects to your server, FastMCP exposes this function as an available tool.
 The client's model will read the docstring and arguments, understand what the tool does, and generate the correct parameters to call it.
-FastMCP handles the underlying JSON-RPC communication and execution automatically.
+FastMCP handles the underlying [JSON-RPC](https://www.jsonrpc.org/specification) communication and execution automatically.
 
 ## Feature 2: Sharing Static Resources
 
