@@ -118,7 +118,7 @@ Each node tracks its key, its stored value, and pointers to its preceding and su
 
 To eliminate fiddly `None` pointer checks when updating the list boundaries, you establish two sentinel nodes: a dummy `head` and a dummy `tail`.
 
-```
+```text
   [Head Sentinel] <---> [Most Recent Node] <---> [Least Recent Node] <---> [Tail Sentinel]
 ```
 

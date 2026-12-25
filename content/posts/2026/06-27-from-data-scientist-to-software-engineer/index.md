@@ -42,7 +42,7 @@ Instead of copying and pasting code blocks across cells, you can organise your f
 
 For example, you'll want to structure your project with a clean separation of concerns:
 
-```
+```text
 my_project/
 ├── pyproject.toml
 ├── src/
