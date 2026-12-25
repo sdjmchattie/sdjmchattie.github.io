@@ -105,6 +105,10 @@ def part2(input: PuzzleInput) -> None:
 In Part 1, you walk every `(x, y)` coordinate as a candidate top-left corner and skip anything that isn't `#`.
 For each tree, you compute the largest side length `max_size` that still fits inside the grid, then test each distance `d` by checking the top-right `(x + d, y)`, bottom-left `(x, y + d)`, and bottom-right `(x + d, y + d)` corners.
 
+While writing up this post, I spotted a subtle bug in that `part1` snippet: `max_down` uses `input.width - y` instead of `input.height - y`.
+It only worked because my puzzle input happened to be a square grid, and on a rectangular grid it could either miss valid squares or raise an `IndexError`.
+I've left the code as originally written to match the repository: at least a slip like that proves I wrote it myself!
+
 In Part 2, you generalise the side step to a 2D vector `(d1, d2)` with `d1 >= 1` and `d2 >= 0`.
 Applying a 90-degree [rotation matrix](https://en.wikipedia.org/wiki/Rotation_matrix) turns `(d1, d2)` into `(-d2, d1)`, which gives the other three corners at `(x + d1, y + d2)`, `(x + d1 - d2, y + d1 + d2)`, and `(x - d2, y + d1)`.
 Because constraining `d1 > 0` and `d2 >= 0` picks a single canonical quadrant out of each square's four edges, every axis-aligned (`d2 == 0`) and rotated (`d2 > 0`) square is counted exactly once.
