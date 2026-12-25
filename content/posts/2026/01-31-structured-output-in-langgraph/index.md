@@ -14,12 +14,12 @@ tags:
 
 {{< tldr >}}
 Unstructured free-form text from LLMs introduces brittle parsing errors into backend pipelines.
-Leveraging [LangGraph](https://www.langchain.com/langgraph) with [Pydantic](https://docs.pydantic.dev/) models and structured output functions enforces strict typing and reliable schema adherence.
+Pairing a [Pydantic](https://docs.pydantic.dev/) model with [`PydanticOutputParser`](https://reference.langchain.com/python/langchain-core/output_parsers/pydantic/PydanticOutputParser), `PromptTemplate`, and a LangChain Expression Language (LCEL) chain turns model responses into validated, typed data.
 
-- **Enforce schemas:** Bind Pydantic models using `.with_structured_output()` to force models to return valid JSON structures.
-- **Type-safe agent state:** Store typed Pydantic instances inside LangGraph state keys rather than raw string outputs.
-- **Handle schema failures:** Implement fallback validation nodes or [`OutputFixingParser`](https://reference.langchain.com/python/langchain-classic/output_parsers/fix/OutputFixingParser) to catch and correct malformed outputs automatically.
-- **Cleaner downstream logic:** Pass validated domain models directly into databases and APIs without manual string slicing.
+- **Define a schema:** Model expected fields and types with Pydantic so formatting instructions and validation share one source of truth.
+- **Guide the prompt:** Inject `PydanticOutputParser` format instructions into a `PromptTemplate` and pipe it through `prompt | llm | parser`.
+- **Repair malformed outputs:** Wrap the base parser with [`OutputFixingParser`](https://reference.langchain.com/python/langchain-classic/output_parsers/fix/OutputFixingParser) to send invalid responses back to an LLM for automatic correction.
+- **Add bounded retries:** Pass `max_retries` to `OutputFixingParser.from_llm()` to allow multiple repair attempts while controlling LLM round trips.
 {{< /tldr >}}
 
 Large language models are incredibly versatile, but when your code depends on predictable data structures, free‑form text can be a headache.
@@ -29,10 +29,9 @@ In this post, I'll explore how to implement this workflow in [LangGraph](https:/
 
 ## What You'll Build
 
-You'll extract book metadata into a strongly‑typed Pydantic model with a normal LLM call.
-You'll inject format instructions into the prompt so the model knows exactly what JSON to return.
-You'll wrap the parser with an [`OutputFixingParser`](https://reference.langchain.com/python/langchain-classic/output_parsers/fix/OutputFixingParser) so malformed responses are automatically sent back to an LLM for correction, with optional retries for extra robustness.
-Finally, I'll show how to ask a prebuilt LangGraph agent to return structured results too.
+You'll extract book metadata into a strongly typed Pydantic model with a standard LLM call.
+You'll inject [`PydanticOutputParser`](https://reference.langchain.com/python/langchain-core/output_parsers/pydantic/PydanticOutputParser) format instructions into a `PromptTemplate` so the model knows exactly what JSON to return, then compose a simple LangChain Expression Language (LCEL) chain (`prompt | llm | parser`).
+Finally, you'll wrap the parser with an [`OutputFixingParser`](https://reference.langchain.com/python/langchain-classic/output_parsers/fix/OutputFixingParser) so malformed responses are automatically sent back to an LLM for correction, with optional retries for extra robustness.
 
 ## Define a Pydantic Model for Your Output
 
@@ -110,7 +109,7 @@ The `OutputFixingParser` wraps your base parser and uses an LLM to correct malfo
 Under the hood it takes the base parser’s formatting instructions and the bad text, asks an LLM to fix the text to satisfy the schema, and tries to parse again.
 You can use a different model and temperature for fixing than for generation, which is a handy way to mix a creative generator with a deterministic fixer.
 
-Note that while the `OutputFixingParser` used to exist as part of the `langchain-core` package, it has recently been moved to the `langchain-classic` package which you will need to add as a dependency of your project.
+Note that while the `OutputFixingParser` used to exist as part of the `langchain` package, it has recently been moved to the `langchain-classic` package which you will need to add as a dependency of your project.
 I've seen this parser move around quite a lot over the last year or two.
 The code below works at the time of writing, but you may have to find out where it's been moved to again if it isn't part of the `langchain-classic` package when you try to access it.
 
