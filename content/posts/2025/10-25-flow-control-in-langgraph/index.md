@@ -13,7 +13,7 @@ tags:
 ---
 
 Conditional edges let your LangGraph apps make decisions mid-flow, so today we will branch our simple joke generator to pick a pun or a one-liner while keeping `wrap_presentation` exactly as it was.
-In the [previous post]({{< ref "10-18-a-primer-in-langgraph" >}}) we built a two-node graph with `joke_writer` and `wrap_presentation`, and now we will insert a `choose_style` decision point and split into two specialised writers without changing the final presentation step.
+In the [previous post]({{< ref "10-18-a-primer-in-langgraph" >}}) we built a two-node graph with `write_joke` and `wrap_presentation`, and now we will insert a `choose_style` decision point and split into two specialised writers without changing the final presentation step.
 
 ## What Needs To Change
 
@@ -22,7 +22,7 @@ We will:
 - Add a `style` key to `JokeState` to carry a user choice or automatic branch selector.
 - Add a new deterministic node `choose_style` to decide which style of joke to tell.
 - Introduce two specialised LLM nodes `write_pun_joke` and `write_oneliner_joke` for clearer prompts and outputs.
-- Replace the direct `START` → `joke_writer` edge with conditional routing from `choose_style` via `add_conditional_edges`.
+- Replace the direct `START` → `write_joke` edge with conditional routing from `choose_style` via `add_conditional_edges`.
 
 ## Updated JokeState
 
@@ -64,11 +64,19 @@ However, for our demonstration purposes here, it will be fine.
 ## Style-Specific LLM Nodes
 
 Splitting joke writing into two nodes makes prompts easier to reason about and iterate on.
+Before defining the nodes, update the prompt template from the previous post to include a `{style}` placeholder so LangChain uses the style value instead of silently ignoring it.
 
 ```python
+from langchain_core.prompts import ChatPromptTemplate
+
+# Update the prompt from the previous post to accept a `style` variable.
+prompt = ChatPromptTemplate.from_template(
+    "Tell me a short, clean {style} joke about {topic}"
+)
+joke_chain = prompt | llm
+
 def write_pun_joke(state: "JokeState") -> dict:
-    # Reuse your existing LLM chain from the previous post.
-    # Pass the style so the prompt can steer generation.
+    # Pass the style so the updated prompt can steer generation.
     resp = joke_chain.invoke({"topic": state["topic"], "style": "pun"})
     return {"joke": f"(Pun) {resp.content}"}
 
@@ -173,11 +181,11 @@ choose_style
 
 ## Project Setup
 
-- Start from the previous project where you already had a two-node graph with `joke_writer` and `wrap_presentation`.
+- Start from the previous project where you already had a two-node graph with `write_joke` and `wrap_presentation`.
 - Add the `style` key to `JokeState` so it can be set by `choose_style` and read by the router.
 - Keep your existing LLM chain as `joke_chain` and ensure it accepts `topic` and `style` inputs, or swap to separate style prompts if you prefer.
 - Add the new nodes `choose_style`, `write_pun_joke`, and `write_oneliner_joke`.
-- Replace the direct `START` → `joke_writer` edge with `START` → `choose_style` plus `add_conditional_edges` for branching.
+- Replace the direct `START` → `write_joke` edge with `START` → `choose_style` plus `add_conditional_edges` for branching.
 
 ## Run It
 
@@ -187,15 +195,17 @@ Here is a minimal driver that routes to a pun when the topic contains “cat” 
 if __name__ == "__main__":
     initial = {"topic": "cats"}
     result = app.invoke(initial)
+    print(f"Chosen style: {result['style']}")
     print("Presentation:")
     print(result["presentation"])
 ```
 
-You should see a log of the chosen style and the formatted output.
+You should see the chosen style printed alongside the formatted output.
 
 Example:
 
 ```stdout
+Chosen style: pun
 Presentation:
 Hey, have you heard this one?
 (Pun) Why did the cat sit on the computer? To keep an eye on the mouse.
