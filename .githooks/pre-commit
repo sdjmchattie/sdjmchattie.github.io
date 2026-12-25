@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Skip image optimisation during merge commits so upstream images are not re-compressed.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then
+  exit 0
+fi
+
 # Ensure Homebrew binaries are available when invoked from GUI Git clients.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
