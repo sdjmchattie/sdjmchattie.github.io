@@ -151,7 +151,7 @@ embedding_fn = OpenAIEmbeddingFunction(
     model_name="text-embedding-3-small",
 )
 
-collection = client.create_collection(
+collection = client.get_or_create_collection(
     name="documents",
     embedding_function=embedding_fn,
 )
@@ -194,7 +194,7 @@ To persist it to disk, replace the client line with a path:
 client = chromadb.PersistentClient(path="./chroma_data")
 ```
 
-Everything else stays the same.
+Everything else stays the same because `get_or_create_collection` reopens the existing collection on later runs instead of failing.
 The collection survives restarts and you can add more documents incrementally without re-embedding the ones already stored.
 
 ## Wrapping Up
