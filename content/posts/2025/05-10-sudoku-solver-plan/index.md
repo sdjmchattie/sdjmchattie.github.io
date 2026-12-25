@@ -16,7 +16,7 @@ tags:
 Sudoku is one of those puzzles that captivates anyone who attempts to solve it.
 Sudoku puzzles can range from very easy to fiendishly difficult, despite the rules being relatively simple and unchanging.
 
-To be valid, a Sudoku puzzle must have only a single solution — and this constraint actually becomes part of the logic required to solve some of the harder puzzles.
+To be valid, a Sudoku puzzle must have only a single solution, and this constraint actually becomes part of the logic required to solve some of the harder puzzles.
 In other words, if you reach a point where the digits can be completed in more than one way without breaking the rules, the previous step was invalid.
 The techniques used to solve them are well-documented and definitive, which means we can write code that follows those same techniques to find that unique solution.
 
@@ -31,9 +31,9 @@ To make the content accessible to everyone, here’s a quick overview of the bas
 
 ![Areas of a Sudoku board](sudoku-areas.png)
 
-- Every row in the grid must contain each of the digits 1 to 9 exactly once — green area.
-- Every column in the grid must also contain the digits exactly once — yellow area.
-- Every 3×3 block on the grid must also contain the digits exactly once — blue area.
+- Every row in the grid must contain each of the digits 1 to 9 exactly once (green area).
+- Every column in the grid must also contain the digits exactly once (yellow area).
+- Every 3×3 block on the grid must also contain the digits exactly once (blue area).
 
 The game starts with some values already placed, and your task is to fill in the remaining digits correctly.
 The grid shown is for illustrative purposes only and does not represent a real puzzle.
@@ -53,7 +53,7 @@ This logic applies to rows and columns as well.
 Perhaps filling in that 5 means a row now only has one missing digit, and so we can work our way around the grid, completing the missing digits until the whole grid is complete.
 
 It's important to realise that this approach cannot solve very many Sudokus on its own,
-but it is the most basic rule of Sudoku — and we have to start somewhere.
+but it is the most basic rule of Sudoku, and we have to start somewhere.
 
 We will explore further approaches as the solution comes together.
 
@@ -166,7 +166,7 @@ This separation ensures that we can easily change how we load puzzles or display
 
 Testing is vital to ensure that our solver works as expected and to catch any potential bugs early on.
 
-For this project, we'll use unit testing to validate the behavior of our `Cell`, `Grid`, and `Solver` classes.
+For this project, we'll use unit testing to validate the behaviour of our `Cell`, `Grid`, and `Solver` classes.
 
 ### Test Cases
 
@@ -179,7 +179,7 @@ We’ll write tests for the following:
 
 #### `Grid` class
 
-- Test that the grid initializes correctly with all cells empty.
+- Test that the grid initialises correctly with all cells empty.
 - Verify that retrieving rows, columns, and blocks works as expected.
 - Check that the grid can detect if the puzzle is solved.
 

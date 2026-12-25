@@ -5,7 +5,7 @@
             {{ if not (hasPrefix .url "#") }} target="_blank" {{ end }}
             class="btn social-icon"
         >
-            <i class="{{ .icon }}"></i>
+            {{ partial "icon.html" .icon }}
         </a>
     </span>
     {{ end }}

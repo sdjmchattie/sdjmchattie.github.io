@@ -17,7 +17,7 @@ Here's how you can set one up with ease.
 If you like this post, check out more in the [IoT]({{< ref "/tags/iot" >}}) and [Self Hosting]({{< ref "/tags/self-hosting" >}}) tags.
 
 Running a server at home may seem like unnecessary work to some, but it opens up a world of possibilities.
-From network-wide ad-blocking, to home automation, to self-hosting applications — a Raspberry Pi can handle it all.
+From network-wide ad-blocking, to home automation, to self-hosting applications, a Raspberry Pi can handle it all.
 
 In this post, we'll walk through the basics of setting up a home server with a Raspberry Pi.
 We'll cover hardware recommendations, installation of the operating system, network configuration, and installing useful services like Pi-Hole, Home Assistant, and Docker.
@@ -28,7 +28,7 @@ Let’s get started.
 
 ## Choosing Your Raspberry Pi and Accessories
 
-You don't need the latest hardware for a home server — a Raspberry Pi 3B or newer is a good starting point.
+You don't need the latest hardware for a home server; a Raspberry Pi 3B or newer is a good starting point.
 We won't be running the graphical interface, so the requirements are quite low.
 
 The 3B is a particularly attractive choice because it uses much less power than newer models, making it cheaper to run and easier to power reliably.
@@ -128,7 +128,7 @@ Installation is as simple as:
     curl -sSL https://install.pi-hole.net | sudo bash
 
 Follow the instructions carefully and choose your ad-blocking needs.
-Once installed you can use the admin interface to change settings by going to [http://192.168.1.250/admin](http://192.168.1.250/admin) or whatever IP you set earlier.
+Once installed you can use the admin interface to change settings by going to `http://192.168.1.250/admin` or whatever IP you set earlier.
 
 Once pi-hole is running, you need to go to your regular network router and tell it to use a custom DNS server, pointing it at `192.168.1.250`.
 When devices next disconnect and reconnect to the network, they should start routing their DNS through pi-hole and receive ad-blocking by default.
@@ -151,7 +151,7 @@ Portainer is actually itself a container that runs in Docker, so you install it 
     docker volume create portainer_data
     docker run -d -p 9000:9000 --name portainer --restart always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce
 
-Once it's running, you can access the web admin page at [http://192.168.1.250:9000](http://192.168.1.250:9000) or whatever IP address your server is running at.
+Once it's running, you can access the web admin page at `http://192.168.1.250:9000` or whatever IP address your server is running at.
 
 ### Home Assistant as a Docker Stack
 
@@ -175,7 +175,7 @@ Now that we have Portainer, we can use the admin interface to set up an instance
 - Click "Deploy the Stack" and wait until it is up and running.
   This can take a while!
 
-Once Home Assistant is up and running, you can access it at [http://192.168.1.250:8123](http://192.168.1.250:8123) or whatever IP address you set up for the server.
+Once Home Assistant is up and running, you can access it at `http://192.168.1.250:8123` or whatever IP address you set up for the server.
 
 Config for Home Assistant will be stored locally on the Raspberry Pi OS system under `/var/lib/homeassistant/config` so you can use that when you want to add custom components or to backup your settings if needed.
 
@@ -190,7 +190,7 @@ Here are a few additional ideas:
 - **VPN**: Set up a VPN (e.g., OpenVPN or WireGuard) to securely access your home network remotely.
 - **Web Server**: Run a web server (e.g., Nginx or Apache) to host personal websites or blogs.
 
-The Raspberry Pi’s versatility means you can customize it to fit your needs and explore countless other use cases.
+The Raspberry Pi’s versatility means you can customise it to fit your needs and explore countless other use cases.
 Just keep in mind that some of these services require a bit more power than the 3B may be able to offer, so you might want to consider using a more powerful model.
 
 ## Wrapping Up

@@ -12,7 +12,7 @@ tags:
 ---
 
 In today’s landscape of privacy, speed, and cost-conscious development, running large language models (LLMs) locally is becoming essential for both enthusiasts and professionals.
-Whether you’re working on Mac, Windows, or Linux, this straightforward guide will show you how to set up Ollama—an intuitive platform that allows you to deploy and run powerful LLMs offline and for free.
+Whether you’re working on Mac, Windows, or Linux, this straightforward guide will show you how to set up Ollama, an intuitive platform that allows you to deploy and run powerful LLMs offline and for free.
 Discover the most popular models, their capabilities, and how to seamlessly integrate them with AI tools via Ollama’s API.
 Let’s unlock the potential of your own local AI hub!
 
@@ -28,8 +28,8 @@ But most importantly, it is completely free to use.
 ### Why Should You Run LLMs Locally?
 
 - **Privacy & Data Security**: Keep your sensitive data on your device; no third-party servers involved.
-- **Offline Accessibility**: Work anywhere—even in remote locations or low-bandwidth environments.
-- **Cost Efficiency**: No subscription fees—just the cost of running your computer.
+- **Offline Accessibility**: Work anywhere, even in remote locations or low-bandwidth environments.
+- **Cost Efficiency**: No subscription fees, just the cost of running your computer.
 
 ## Popular Ollama Models and Hardware Considerations
 
@@ -121,7 +121,7 @@ Responses will be displayed inline to allow you to try different models before c
 Ollama exposes a local API to facilitate automation and integration with tools like AutoGen, CrewAI, and LangGraph.
 This turns your machine into a powerful AI development hub.
 
-Ollama should already be running on your machine, and if so you can visit [http://localhost:11434](http://localhost:11434) in your local browser and it will tell you "Ollama is running".
+Ollama should already be running on your machine, and if so you can visit `http://localhost:11434` in your local browser and it will tell you "Ollama is running".
 If it turns out to not be running, you can start it in a terminal using the following command:
 
 ```bash
@@ -173,7 +173,7 @@ This opens automation possibilities, enabling complex workflows and AI-powered a
 
 In this guide, you’ve learned how to set up Ollama on Mac, Windows, or Linux to run powerful LLMs locally.
 You now understand the model options, resource requirements, and how to operate and automate them via Ollama’s API.
-Running models locally offers unmatched privacy, offline accessibility, and cost savings—ideal for experimentation and deployment.
+Running models locally offers unmatched privacy, offline accessibility, and cost savings, ideal for experimentation and deployment.
 
 And the best part?
 It’s completely free!

@@ -158,6 +158,10 @@ For Part 2, `_apply_loop_rule` brute-forces every horizontal and vertical pair o
 Using `_find_loop`, you walk along `State.ON` edges from each endpoint with [`next`](https://docs.python.org/3/library/functions.html#next) and [`iter`](https://docs.python.org/3/library/functions.html#iter) over a [`set`](https://docs.python.org/3/library/stdtypes.html#set) difference to gather its current connected chain.
 If both adjacent cells already belong to the same chain, connecting them would seal off a premature sub-loop, so you turn their shared edge `State.OFF` and hand control back to `_apply_pair_rules` until the whole board resolves.
 
+There's a subtle bug in `_apply_loop_rule` as written: it doesn't skip pairs whose shared edge is already known (`left.edges[Direction.E] != State.UNKNOWN` or `top.edges[Direction.S] != State.UNKNOWN`).
+It didn't stop my puzzle input from solving accurately, but in general an unguarded check can overwrite an already-`State.ON` shared edge with `State.OFF`, or repeatedly set `return_val = True` on an already-`State.OFF` edge and loop indefinitely.
+To be strictly correct, both `if` guards should also check that the shared edge is still `State.UNKNOWN` before comparing the two chains.
+
 ## Gemini 4 Hydrogen's Solution
 
 Despite being the weakest model in the Gemini 4 lineup, Gemini 4 Hydrogen on Medium effort solved Part 1 in 52 seconds and Part 2 in 42 seconds without needing to escalate to Neon or Carbon.

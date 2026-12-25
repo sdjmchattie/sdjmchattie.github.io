@@ -1,3 +1,8 @@
+:root {
+    --inline-code-border-color: rgb(220, 220, 220);
+    --divider-color: rgba(0, 0, 0, 0.15);
+}
+
 /* light mode */
 .light > *{
     background-color: var(--background-color) !important;
@@ -17,6 +22,8 @@
     --text-link-color: var(--text-link-color-dark) !important;
     --primary-color: var(--primary-color-dark);
     --secondary-color: var(--secondary-color-dark);
+    --inline-code-border-color: rgba(255, 255, 255, 0.2);
+    --divider-color: rgba(255, 255, 255, 0.15);
 }
 
 .dark #footer-socialNetworks-github-svg-path{
@@ -27,8 +34,14 @@
     color: var(--text-secondary-color) !important;
 }
 
-#theme-toggle:focus {
+#theme-toggle:focus:not(:focus-visible) {
     outline: 0;
+}
+
+#theme-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
 }
 
 #theme-toggle svg {
@@ -52,6 +65,37 @@ body:not(.dark) #sun {
 }
 
 body *::selection {
-    color: var(--text-color-dark) !important;
+    color: #ffffff !important;
     background-color: var(--primary-color) !important;
+}
+
+body.dark *::selection {
+    color: var(--background-color-dark) !important;
+    background-color: var(--primary-color) !important;
+}
+
+/* inline SVG icons */
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    overflow: visible;
+    vertical-align: -0.125em;
+    fill: currentColor;
+}
+
+.icon-xs {
+    font-size: 0.75em;
+    vertical-align: 0.125em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

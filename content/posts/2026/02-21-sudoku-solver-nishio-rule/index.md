@@ -14,7 +14,7 @@ tags:
 
 {{< tldr >}}
 When deterministic logical deduction rules stall on fiendish Sudoku puzzles, the Nishio rule resolves gridlock through proof by contradiction.
-By making a trial candidate assumption and reverting state if a rule contradiction emerges, our solver cracks 100% of standard puzzles.
+By making a trial candidate assumption and reverting state if a rule contradiction emerges, the solver cracks 100% of standard puzzles.
 
 - **Proof by contradiction:** Tentatively place a candidate into a bivalue cell and propagate deterministic rules.
 - **Detecting invalidity:** If any row, column, or block ends up with zero candidates for a remaining cell, the assumption is false.
@@ -29,7 +29,7 @@ If you like this post and you'd like to know more about how to plan and write Py
 
 ## What Is The Nishio Rule?
 
-Nishio is described as a last-resort approach [on Sudopedia](https://www.sudopedia.org/wiki/Nishio), and we will treat it as such.
+Nishio is described as a last-resort approach [on Sudopedia](https://www.sudopedia.org/wiki/Nishio), and I'll treat it as such.
 Effectively you employ this technique when you've exhausted all your other rules and you need to find another way to make progress.
 
 The rule considers candidates for cells that haven't been solved yet, with a particular focus on those with fewer candidates remaining.
@@ -74,7 +74,7 @@ def apply_nishio_rule(grid: Grid) -> bool:
     return False
 ```
 
-Let's go over how this works:
+Here's how this works:
 
 - Lines 2–5 sort unsolved cells by the number of candidates they have left.
 - Line 7 loops through the unsolved cells, focussing on the lower candidate count cells.
@@ -84,8 +84,8 @@ Let's go over how this works:
 - Lines 16–17 continue the solving process with Nishio turned off.
   This will result in either a solved grid or a new blocked state.
 - Lines 19–21 check whether the trial solve produced an invalid grid; if so, the candidate is removed from the original grid and `True` is returned.
-- If we reach line 23, we can't use Nishio for this solve.
-  This shouldn't happen, but we don't want an infinite loop.
+- If execution reaches line 23, Nishio can't be used for this solve.
+  This shouldn't happen, so returning `False` avoids an infinite loop.
 
 ### Adding the rule to the solver
 
@@ -119,16 +119,16 @@ def apply(grid: Grid, include_nishio: bool = True) -> bool:
 ```
 
 The key lines are 17 through 21.
-Note that we don't just apply the rule at the end of the existing rules as it involves extra checks.
-First, we don't want to use the rule if others were applied.
-Second, we don't want to apply the rule if `include_nishio` was `False`.
-This allows us to turn off Nishio when applying the Nishio rule.
+Note that the rule isn't just applied at the end of the existing rules, as it involves extra checks.
+First, I don't want to use the rule if others were applied.
+Second, I don't want to apply the rule if `include_nishio` was `False`.
+This lets you turn off Nishio when applying the Nishio rule.
 
-We also only import `apply_nishio_rule` if these conditions are satisfied.
-If we don't, we can't import this rule applying method from inside the `Solver` or we'd get a circular import.
+I also only import `apply_nishio_rule` if these conditions are satisfied.
+Without that conditional import, importing this rule-applying method from inside `Solver` would cause a circular import.
 `Solver` imports this method, which would import `apply_nishio_rule` which imports the `Solver` to apply the rule.
 
-## Testing Our Code
+## Testing the Code
 
 The tests are fairly similar to the ones created for previous rules.
 The only big changes here are about separating the `Solver` from the `apply` method which also simplifies those rules.
@@ -136,12 +136,12 @@ Claude did most of these test refactors for me.
 
 ## Solving Puzzles
 
-Running the new code against our puzzles shows that we can now solve all of them.
+Running the new code against my puzzles shows that the solver can now solve all of them.
 The ones that wouldn't solve before do take a short time longer than other solves, but this is the nature of brute-forcing a solution.
 This is why I wanted the solver to use human-like approaches instead of brute-forcing the whole puzzle.
 
 ## Wrapping Up
 
-We've implemented and applied the Nishio rule for our Sudoku solver.
-Given that it now solves all the puzzles we throw at it, this concludes our solver and I won't be coming back to this series for solving functionality.
+I've implemented and applied the Nishio rule for my Sudoku solver.
+Given that it now solves all the puzzles I throw at it, this concludes the solver and I won't be coming back to this series for solving functionality.
 I might come back to this to build a UI for the application.

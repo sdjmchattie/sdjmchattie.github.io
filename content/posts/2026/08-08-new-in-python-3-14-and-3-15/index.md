@@ -17,7 +17,7 @@ From [free-threaded execution](https://docs.python.org/3.14/howto/free-threading
 - **Free-threaded Python:** Run CPU-bound threads across multiple cores concurrently as GIL removal matures.
 - **Explicit lazy imports:** Reduce application startup times and memory footprints by deferring module loads until execution with [PEP 810](https://peps.python.org/pep-0810/).
 - **Template string literals:** Simplify structured string formatting and SQL/HTML injection protection with [PEP 750](https://peps.python.org/pep-0750/).
-- **Interpreter optimisations:** Benefit from tiered [JIT compilation](https://docs.python.org/3.13/whatsnew/3.13.html#whatsnew313-jit) improvements delivering faster runtime performance.
+- **Ergonomics and safety:** Benefit from deferred annotation evaluation with [PEP 649](https://peps.python.org/pep-0649/), a built-in `frozendict` via [PEP 814](https://peps.python.org/pep-0814/), and standardised sentinels via [PEP 661](https://peps.python.org/pep-0661/).
 {{< /tldr >}}
 
 Python continues to evolve at a breakneck pace, and the recent releases are bringing some of the most fundamental shifts the language has seen in years.
@@ -25,14 +25,14 @@ If you've been busy writing code, you might have missed the massive structural c
 In this post, I explore the most impactful new features that will change how you write and architect your Python applications.
 
 Specifically, I'll be covering:
-*   **Python 3.14**: The end of the GIL, template string literals, deferred evaluation of annotations, and REPL improvements.
-*   **Python 3.15**: Explicit lazy imports, the built-in `frozendict`, unpacking in comprehensions, and standardised sentinel objects.
+*   **Python 3.14**: The end of the GIL, template string literals, [deferred evaluation of annotations](https://peps.python.org/pep-0649/), and REPL improvements.
+*   **Python 3.15**: Explicit lazy imports, the built-in [`frozendict`](https://peps.python.org/pep-0814/), unpacking in comprehensions, and [standardised sentinel objects](https://peps.python.org/pep-0661/).
 
 ## Python 3.14
 
 Released in October 2025, Python 3.14 is the current stable release.
 It will receive official support and security updates for five years, until October 2030.
-As we are well into its patch lifecycle (currently around version 3.14.6), the ecosystem has fully caught up, making right now the perfect time to adopt it for any new, production-ready work.
+Now that it's well into its patch lifecycle (currently around version 3.14.6), the ecosystem has fully caught up, making right now the perfect time to adopt it for any new, production-ready work.
 It brings several massive architectural changes that you can start leveraging today.
 
 ### The end of the GIL

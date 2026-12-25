@@ -21,7 +21,7 @@ Adopting these lesser-known tools eliminates boilerplate code and boosts applica
 {{< /tldr >}}
 
 Following up on my previous post about [What's New in Python 3.14 and 3.15]({{< ref "08-08-new-in-python-3-14-and-3-15" >}}), I want to shift focus to the broader Python ecosystem.
-While everyone knows about Pandas and Requests, there is a treasure trove of lesser-known packages and modern patterns that can drastically improve your workflow.
+While everyone knows about [Pandas](https://pandas.pydata.org/) and [Requests](https://requests.readthedocs.io/), there is a treasure trove of lesser-known packages and modern patterns that can drastically improve your workflow.
 If you're tired of writing boilerplate code or struggling with complex configurations, you're in the right place.
 In this guide, I explore some of my favourite hidden gems that you can start using today to write cleaner, more efficient Python code.
 
