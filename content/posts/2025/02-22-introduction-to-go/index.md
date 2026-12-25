@@ -92,9 +92,9 @@ There is also the [package documentation](https://pkg.go.dev) which is useful on
 Try searching for `strings` to see the strings package from the standard library.
 Everything marked with the "Standard Library" tag is pre-installed in the Go language.
 Clicking into the strings package, you can see all the functions that you can execute on the package to work with strings.
-Things like [`ToTitle(s string)`](https://pkg.go.dev/strings#ToTitle) to convert a string into Title Case.
+Things like [`ToUpper(s string)`](https://pkg.go.dev/strings#ToUpper) to convert a string to uppercase.
 Note that these functions are not called on the string itself like you might expect coming from another language.
-In this case, you would use code like `strings.ToTitle("i want a title")` and you'd get "I Want A Title" come back.
+In this case, you would use code like `strings.ToUpper("i want a title")` and you'd get "I WANT A TITLE" come back.
 
 ## Wrapping Up
 

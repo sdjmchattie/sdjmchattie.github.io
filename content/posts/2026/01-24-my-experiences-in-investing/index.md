@@ -7,11 +7,13 @@ description: |-
 slug: my-experiences-in-investing
 image: /images/posts/2026/01-24-my-experiences-in-investing.jpg
 tags:
+  - Personal
+  - Investing
 ---
 
 {{< tldr >}}
 Transitioning from cash savings to stock market investing requires shifting from active stock-picking speculation to disciplined passive index tracking.
-Using UK tax wrappers alongside automated monthly contributions protects long-term compounding from behavioral missteps and tax drag.
+Using UK tax wrappers alongside automated monthly contributions protects long-term compounding from behavioural missteps and tax drag.
 
 - **Avoid stock picking:** Speculating on individual hot stocks often underperforms low-cost, globally diversified index funds.
 - **Maximise tax wrappers:** Prioritise Stocks & Shares ISAs and workplace pensions to shield investment gains and dividends from UK taxes.
@@ -31,7 +33,7 @@ I will share the specific choices that worked for me, the mistakes I will not re
 Savings accounts feel like the safe place to keep money, but many have offered lower-than-inflation interest rates, which means the spending power of that cash erodes over time.
 I wanted the chance to outpace inflation, so I chose to invest in the stock market rather than rely solely on a bank savings account.
 Research comparing cash ISAs and stocks and shares ISAs supports this trade-off, with analysis showing cash ISAs paid around 3.5% on average last year while a global equities stocks and shares ISA returned about 9.6%.
-That gap illustrates why longer-term goals often lean toward investing, while short-term needs still fit better in cash.
+That gap illustrates why longer-term goals often lean towards investing, while short-term needs still fit better in cash.
 
 I only started investing after building a sufficient buffer in cash.
 My personal rule is simple: never invest money I might need in the next few years.
@@ -66,7 +68,7 @@ In practice, I find the app straightforward, and withdrawals have been quick, wh
 
 In April 2025, a jump in tariff headlines from the US triggered a sharp market drop after a period of gains.
 I panicked and withdrew rather than leaving my investments alone.
-Not long after, tariff developments shifted and markets recovered quickly, with relief buying lifting major indices back toward highs.
+Not long after, tariff developments shifted and markets recovered quickly, with relief buying lifting major indices back towards highs.
 Because I had already pulled out, I missed a significant part of that rebound.
 
 ![My investment lesson in 2025](2025-mistake.jpg)

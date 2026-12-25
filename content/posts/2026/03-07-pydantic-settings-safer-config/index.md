@@ -12,8 +12,8 @@ tags:
 ---
 
 {{< tldr >}}
-Managing configuration solely through raw `os.environ` lookups is error-prone and delays missing-variable crashes until runtime.
-`pydantic-settings` provides typed, schema-validated configuration that fails fast at application startup.
+Managing configuration solely through raw [`os.environ`](https://docs.python.org/3/library/os.html#os.environ) lookups is error-prone and delays missing-variable crashes until runtime.
+[`pydantic-settings`](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) provides typed, schema-validated configuration that fails fast at application startup.
 
 - **Fail-fast validation:** Validate types and presence of mandatory environment variables when the service initialises.
 - **Hierarchical layering:** Seamlessly merge local `.env` files, environment variables, and Docker secrets in a predictable order.
@@ -21,19 +21,19 @@ Managing configuration solely through raw `os.environ` lookups is error-prone an
 - **IDE autocomplete:** Benefit from full type safety and editor code completion across your application's settings objects.
 {{< /tldr >}}
 
-Environment variables are the default way many Python apps handle configuration.
+Environment variables are the default way many [Python](https://www.python.org/) apps handle configuration.
 They are simple, portable, and work in every deployment environment.
 But as soon as you add more than a handful of settings, raw env vars become fragile and hard to reason about.
 
-Pydantic used to solve this with `BaseSettings` in v1.
-In v2 the approach moved to a dedicated package, `pydantic-settings`, which is what we will use here.
+[Pydantic](https://docs.pydantic.dev/) used to solve this with `BaseSettings` in v1.
+In v2 the approach moved to a dedicated package, [`pydantic-settings`](https://docs.pydantic.dev/latest/concepts/pydantic_settings/), which is what we will use here.
 If you want more Python posts, check the [Python]({{< ref "/tags/python" >}}) tag.
 
 ## Why Env Vars Alone Fall Short
 
 Env vars are all strings, which means type errors are easy to miss until runtime.
 Defaults often live in multiple places, and missing values can fail late in your startup path.
-You also end up with scattered config in `os.environ` lookups across the codebase, which makes change tracking and testing harder.
+You also end up with scattered config in [`os.environ`](https://docs.python.org/3/library/os.html#os.environ) lookups across the codebase, which makes change tracking and testing harder.
 
 ## What Pydantic Settings Gives You
 
@@ -145,7 +145,7 @@ For example, if `.env` contains `APP_LOG_LEVEL=INFO` and your deployment sets `A
 This is intentional: environment variables are the most reliable way for a platform to inject configuration at runtime.
 You can also pass a list of env files if you want layered config, with later files overriding earlier ones.
 
-Here is a small `.env` example to make the behavior concrete:
+Here is a small `.env` example to make the behaviour concrete:
 
 ```bash
 APP_DATABASE_URL=postgresql://localhost:5432/app
@@ -174,7 +174,7 @@ That lets you keep team defaults in `.env`, personal overrides in `.env.local`, 
 
 In production you should not store secrets in plain env files.
 Instead, use a cloud secret store and inject the values into your process at startup.
-AWS Secrets Manager, GCP Secret Manager, and Azure Key Vault all provide ways to fetch secrets securely.
+[AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/), [GCP Secret Manager](https://cloud.google.com/secret-manager), and [Azure Key Vault](https://azure.microsoft.com/en-us/products/key-vault) all provide ways to fetch secrets securely.
 
 Pydantic Settings can read from these systems directly by adding a secrets source with `settings_customise_sources`.
 This keeps the integration inside your settings class instead of spreading secret fetch logic across your app.

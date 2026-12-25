@@ -126,7 +126,7 @@ icon: mdi:rodent
 
 It has the following characteristics:
 
-- If the script is triggered more than once, it `repeat`s which means it stops the previous iteration and starts running a new one.
+- If the script is triggered more than once, `mode: restart` stops the previous iteration and starts running a new one.
 - The `sequence` section is a while loop that uses `true` as a condition, setting up an infinite loop of the steps inside the sequence.
 - First a check is done to see whether the time of day is between 08:00 and 22:00.
   If not, we don't do any notifications this hour.
@@ -168,7 +168,7 @@ description: ""
 trigger:
   - platform: state
     entity_id:
-      - input_button.cancel_mouse_trap_notifications
+      - input_button.mouse_trap_notifications_off
 condition: []
 action:
   - service: script.turn_off

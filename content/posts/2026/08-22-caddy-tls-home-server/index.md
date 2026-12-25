@@ -5,7 +5,7 @@ description: |-
   Learn how to set up Caddy on a Raspberry Pi to host your homelab services securely.
   Use your own custom domain name with automatic Let's Encrypt TLS certificates and simple local IP access controls.
 slug: "caddy-tls-home-server"
-image: "/images/posts/2026/08-22-caddy-tls-home-server.png"
+image: "/images/posts/2026/08-22-caddy-tls-home-server.jpg"
 tags:
   - "Self Hosting"
   - "IoT"

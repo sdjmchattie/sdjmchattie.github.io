@@ -6,7 +6,7 @@ description: |-
   In this guide, I explore the advantages of GraphQL over traditional REST APIs, specifically comparing it to FastAPI approaches.
   You'll learn how to implement a type-safe GraphQL endpoint in Python using the Strawberry library.
 slug: graphql-python-strawberry
-image: /images/posts/2026/07-18-graphql-python-strawberry.png
+image: /images/posts/2026/07-18-graphql-python-strawberry.jpg
 tags:
   - Python
   - APIs
@@ -145,7 +145,7 @@ uv add fastapi uvicorn "strawberry-graphql[fastapi]"
 ### Writing the application
 
 Open and edit the default `main.py` file created by `uv init` to implement your type-safe schema.
-You can download the completed, unified <a href="main.py" download="main.py">main.py</a> script directly to use as a reference.
+You can download the completed, unified {{< download "main.py" >}} script directly to use as a reference.
 
 First, you'll import the dependencies, define your `Book` data structure using the `@strawberry.type` decorator, and initialise an in-memory database:
 

@@ -14,21 +14,21 @@ tags:
 
 {{< tldr >}}
 Executing independent LLM tasks sequentially introduces unnecessary latency into complex agentic workflows.
-LangGraph enables parallel execution through fan-out and fan-in patterns, using state reducers to merge concurrent node outputs cleanly.
+[LangGraph](https://www.langchain.com/langgraph) enables parallel execution through fan-out and fan-in patterns, using state reducers to merge concurrent node outputs cleanly.
 
 - **Fan-out / Fan-in:** Trigger multiple downstream nodes simultaneously from a single parent node to perform work in parallel.
 - **State collision trap:** When concurrent nodes write to the same state key, LangGraph will fail unless a reducer is defined.
-- **Reducer functions:** Use `Annotated[list, operator.add]` or custom merger functions to combine parallel outputs safely.
+- **Reducer functions:** Use [`Annotated`](https://docs.python.org/3/library/typing.html#typing.Annotated)`[list, `[`operator.add`](https://docs.python.org/3/library/operator.html#operator.add)`]` or custom merger functions to combine parallel outputs safely.
 - **Latency reduction:** Substantially cut total agent execution time for multi-source research, search, and synthesis pipelines.
 {{< /tldr >}}
 
 Real-world agents rarely do one thing at a time.
 They fetch data from multiple sources, run independent checks in parallel, and combine the results before moving on.
-LangGraph supports this natively with concurrent nodes, but there is a subtle catch when those nodes all write to the same piece of state.
+[LangGraph](https://www.langchain.com/langgraph) supports this natively with concurrent nodes, but there is a subtle catch when those nodes all write to the same piece of state.
 In this post we will explore how concurrency works, what goes wrong when you are not careful, and how reducers fix it.
 
 This is part of a series of posts on LangGraph.
-If you are new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you are new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 
 ## When to Reach for Concurrency
 
@@ -125,9 +125,9 @@ Your graph will happily return half the information without telling you.
 ## The Solution: Reducers
 
 A reducer tells LangGraph how to combine values when multiple nodes write to the same state key, instead of letting one overwrite the other.
-You define a reducer by wrapping the type annotation with `Annotated` and providing a function that merges the old and new values.
+You define a reducer by wrapping the type annotation with [`Annotated`](https://docs.python.org/3/library/typing.html#typing.Annotated) and providing a function that merges the old and new values.
 
-The most common pattern is collecting results into a list using `operator.add`:
+The most common pattern is collecting results into a list using [`operator.add`](https://docs.python.org/3/library/operator.html#operator.add):
 
 ```python
 import operator

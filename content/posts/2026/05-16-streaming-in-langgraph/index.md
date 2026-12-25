@@ -15,7 +15,7 @@ tags:
 
 {{< tldr >}}
 Forcing users to wait for a complex, multi-node agent graph to finish executing leads to poor perceived latency and unresponsive UIs.
-LangGraph's streaming modes allow applications to stream intermediate node outputs, state updates, and raw LLM tokens in real time.
+[LangGraph](https://www.langchain.com/langgraph)'s streaming modes allow applications to stream intermediate node outputs, state updates, and raw LLM tokens in real time.
 
 - **Streaming modes:** Select `stream_mode="updates"` for node-level state deltas, `"values"` for full state snapshots, or `"messages"` for LLM tokens.
 - **Token-level streaming:** Stream LLM text chunks token-by-token directly into user interfaces as they are generated.
@@ -28,14 +28,14 @@ Every one of those examples used `.invoke()`, which means the caller waits in si
 That's fine for batch jobs or background pipelines, but it's a terrible experience for anything interactive.
 A user watching a chatbot stare blankly for fifteen seconds while it researches, reasons, and writes is a user wondering whether the application has crashed.
 
-LangGraph solves this with streaming.
+[LangGraph](https://www.langchain.com/langgraph) solves this with streaming.
 Instead of waiting for the final result, you can watch the graph work as it happens: node by node, or even word by word.
 This post walks through the streaming modes that matter most and shows how to use each one with practical code.
 
 This is part of a series of posts on LangGraph.
-If you're new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you're new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 All streaming examples use the synchronous `.stream()` method to keep things focused.
-If you need asynchronous execution, the same principles apply using `.astream()` instead, as covered in [Using Async Effectively in LangGraph]({{< relref "05-02-async-in-langgraph" >}}).
+If you need asynchronous execution, the same principles apply using `.astream()` instead, as covered in [Using Async Effectively in LangGraph]({{< ref "05-02-async-in-langgraph" >}}).
 
 ## The Example Graph
 
@@ -133,7 +133,7 @@ Running this, you'd see something like:
 
 This mode is ideal for building progress indicators.
 If your graph has five nodes, you can show the user which step is currently running and update a progress bar each time one completes.
-In a web application, you could push each update over a WebSocket or server-sent event stream so the frontend stays in sync with the backend.
+In a web application, you could push each update over a [WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) or [server-sent event](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) stream so the frontend stays in sync with the backend.
 
 The `values` mode is similar but heavier.
 Instead of yielding just the changes from each node, it yields the entire state snapshot after every step.

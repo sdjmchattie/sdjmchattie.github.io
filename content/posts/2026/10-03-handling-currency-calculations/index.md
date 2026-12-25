@@ -5,7 +5,7 @@ description: |-
   Discover why floating-point arithmetic is hazardous when currency accuracy is paramount.
   Explore binary float drift, statistical bias in rounding modes, the limits of integer cents, remainder allocation algorithms, and robust database storage patterns.
 slug: handling-currency-calculations
-image: /images/posts/2026/10-03-handling-currency-calculations.png
+image: /images/posts/2026/10-03-handling-currency-calculations.jpg
 tags:
   - Software Pitfalls
   - Python

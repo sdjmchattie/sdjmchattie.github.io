@@ -5,7 +5,7 @@ description: |-
   Discover the power of Infrastructure as Code and how Terraform revolutionises cloud provisioning.
   Learn the core concepts, compare alternatives like Ansible and cloud-native templates, and build your first configuration.
 slug: getting-started-with-terraform
-image: /images/posts/2026/09-19-getting-started-with-terraform.png
+image: /images/posts/2026/09-19-getting-started-with-terraform.jpg
 tags:
   - Cloud Computing
   - Developer Tools

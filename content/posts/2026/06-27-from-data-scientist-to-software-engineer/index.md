@@ -2,11 +2,10 @@
 date: 2026-06-27
 title: "From Insight to Production: Software Engineering Habits for Data Scientists"
 description: |-
-  Transitioning from exploratory data analysis to building robust software requires adopting key engineering practices.
-  In this guide, I share five fundamental software engineering habits that data scientists can adopt to make their code more modular, testable, and reproducible.
-  Learn how to build systems that others can run, extend, and deploy with confidence.
+  Adopt five software engineering habits to turn data science notebooks into production code.
+  Covers packages, logging, testing, config, and dependency pinning.
 slug: from-data-scientist-to-software-engineer
-image: /images/posts/2026/06-27-from-data-scientist-to-software-engineer.png
+image: /images/posts/2026/06-27-from-data-scientist-to-software-engineer.jpg
 tags:
   - Python
   - Developer Tools
@@ -16,8 +15,8 @@ tags:
 Transitioning from data science to software engineering requires shifting focus from exploratory notebooks to maintainable production architectures.
 Adopting software engineering rigour elevates your code from one-off analyses to robust, scalable services.
 
-- **Move beyond notebooks:** Refactor Jupyter scripts into testable, modular Python packages with strict type annotations.
-- **Embrace testing:** Write automated unit and integration tests using `pytest` to guarantee system reliability.
+- **Move beyond notebooks:** Refactor [Jupyter](https://docs.jupyter.org) scripts into testable, modular [Python](https://www.python.org/) packages with strict type annotations.
+- **Embrace testing:** Write automated unit and integration tests using [`pytest`](https://docs.pytest.org/) to guarantee system reliability.
 - **Master CI/CD:** Automate linting, testing, and deployment pipelines to catch bugs before production.
 - **Architect for operations:** Prioritise logging, observability, and reproducible environments over ad-hoc script runs.
 {{< /tldr >}}
@@ -25,7 +24,7 @@ Adopting software engineering rigour elevates your code from one-off analyses to
 If you come from a data science background, your core strength lies in translating complex, messy datasets into actionable business insights.
 You are likely a master of statistical modelling, feature engineering, and extracting patterns from noise.
 However, a common bottleneck arises when you need to transition your exploratory models into software that other developers, operational pipelines, or clients can reliably run.
-Sharing a Jupyter notebook is a fantastic way to communicate results, but it is rarely a robust strategy for delivering production software.
+Sharing a [Jupyter](https://docs.jupyter.org) notebook is a fantastic way to communicate results, but it is rarely a robust strategy for delivering production software.
 
 To expand your impact, you can adopt key software engineering practices that turn your local analyses into production-ready software systems.
 In my experience, this transition is not about changing your identity as a scientist.
@@ -38,7 +37,7 @@ Jupyter notebooks are unparalleled for exploratory data analysis, visualising pl
 However, they naturally encourage linear execution and global state, which makes code reuse difficult.
 When your logic is locked inside notebook cells, other systems cannot import or run it.
 
-I recommend starting your projects by moving core helper functions and data pipelines into modular Python files.
+I recommend starting your projects by moving core helper functions and data pipelines into modular [Python](https://www.python.org/) files.
 Instead of copying and pasting code blocks across cells, you can organise your functions into a standard Python package structure.
 
 For example, you'll want to structure your project with a clean separation of concerns:
@@ -85,7 +84,7 @@ When exploring data, a quick `print(df.shape)` or `print(mean_value)` is often t
 But when your code runs as a background job, inside a container, or on a remote runner, print statements quickly lose their utility.
 They pollute standard output and lack context, making it extremely difficult for others to debug failures.
 
-Replacing print statements with the standard Python `logging` module is a vital step in system reliability.
+Replacing print statements with the standard Python [`logging`](https://docs.python.org/3/library/logging.html) module is a vital step in system reliability.
 Logging allows you to assign levels of importance to your outputs and filter them depending on the environment.
 
 To set up basic logging for your pipeline:
@@ -122,7 +121,7 @@ While this confirms your model's behaviour for your current session, it does not
 As soon as another developer modifies a preprocessing helper, your model might silently fail or ingest corrupted inputs.
 
 Automated unit tests serve as a contract and a safety net for your codebase.
-Using a testing framework like `pytest` allows you to write assertions that check your code's logic automatically.
+Using a testing framework like [`pytest`](https://docs.pytest.org/) allows you to write assertions that check your code's logic automatically.
 
 To write a test for your text cleaning function:
 
@@ -160,7 +159,7 @@ Lines like `data_path = "/Users/username/Downloads/data.csv"` or `api_key = "my-
 To build portable software, you must separate your application configuration from its core logic.
 This allows you to change file locations, API endpoints, or security credentials depending on where the code is executing.
 
-I recommend using a configuration library like `pydantic-settings` to declare and validate your configurations.
+I recommend using a configuration library like [`pydantic-settings`](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) to declare and validate your configurations.
 This package parses environment variables and validates their types, failing fast if a required setting is missing.
 I wrote about configuring python applications in a [previous guide on Pydantic Settings]({{< ref "03-07-pydantic-settings-safer-config" >}}).
 
@@ -188,10 +187,10 @@ By defining a config object, you'll make it straightforward for operations teams
 
 When you run `pip install pandas` globally on your workstation, you are modifying your system's global Python environment.
 While this is convenient, it is a recipe for environment drift.
-If you share your code, the next user might have a different version of pandas, numpy, or scikit-learn installed, leading to runtime crashes or subtle differences in model predictions.
+If you share your code, the next user might have a different version of [pandas](https://pandas.pydata.org/), [numpy](https://numpy.org/doc/), or [scikit-learn](https://scikit-learn.org/stable/) installed, leading to runtime crashes or subtle differences in model predictions.
 
 To solve this "works on my machine" problem, you'll want to use a package manager that pins the exact versions of every library your project uses.
-I recommend using `uv`, an incredibly fast Python package manager and project manager.
+I recommend using [`uv`](https://docs.astral.sh/uv/), an incredibly fast Python package manager and project manager.
 You can read about my experiences with package managers in [Package Managers for Python]({{< ref "../2025/04-26-package-managers-for-python" >}}) or check out my guide on [Migrating from Poetry to UV]({{< ref "../2025/07-19-sudoku-solver-move-to-uv" >}}).
 
 To initialise a new project with `uv` and add dependencies:
@@ -204,7 +203,7 @@ uv init my-project
 uv add pandas scikit-learn
 ```
 
-This creates a `pyproject.toml` file containing your dependencies, along with a `uv.lock` file that locks the exact versions and sub-dependencies.
+This creates a [`pyproject.toml`](https://packaging.python.org/en/latest/specifications/pyproject-toml/) file containing your dependencies, along with a `uv.lock` file that locks the exact versions and sub-dependencies.
 When your colleague runs `uv sync`, they will get the exact same environment state, ensuring identical execution behaviour.
 
 ## Wrapping Up
