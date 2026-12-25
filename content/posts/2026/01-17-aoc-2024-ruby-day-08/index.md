@@ -19,7 +19,7 @@ Solving both parts in Ruby demonstrates the power of combination generation, vec
 - **Frequency grouping:** Group antenna coordinates by their alphanumeric frequency character before checking pairings.
 - **Vector mathematics:** Calculate the row and column delta vector between each unique antenna pair.
 - **Part 1 antinodes:** Place single antinodes at `p1 - delta` and `p2 + delta`, filtering out any points lying outside grid bounds.
-- **Part 2 resonance:** Step along the `gcd`-reduced slope vector repeatedly in both directions until leaving the grid, including the antennas themselves.
+- **Part 2 resonance:** Step along the slope vector repeatedly in both directions until leaving the grid, including the antennas themselves.
 {{< /tldr >}}
 
 Day 8 is about mapping antennas on a 2D grid and marking antinodes where signals resonate in straight lines, first at a single step beyond a pair and then across entire lines.
@@ -87,14 +87,14 @@ Finally, the answer is simply `antinodes.count('#')`.
 ## Part 2: What Changes
 
 In Part 2, every grid position that is collinear with at least two antennas of the same frequency is an antinode.
-That means you extend the pairwise line in both directions across the whole grid, after dividing `dx` and `dy` by their greatest common divisor (`gcd`) so you don't skip intermediate collinear grid points.
+That means we extend the pairwise line in both directions across the whole grid using the same step vector.
 Antennas themselves become antinodes as long as there are at least two antennas for that frequency.
 
 ### Part 2: Walking Through the Ruby Solution
 
-You reuse the same pair enumeration and difference vector, but reduce `(dx, dy)` by `gcd = dx.gcd(dy)` using Ruby's [`Integer#gcd`](https://docs.ruby-lang.org/en/master/Integer.html#method-i-gcd) before walking repeatedly along the line in both directions.
-Starting at `loc2` and stepping by `-dx, -dy` marches back through every collinear grid point between `loc2` and `loc1`, through `loc1`, and beyond until you leave the grid.
-Starting at `loc1` and stepping by `+dx, +dy` marches forward through every collinear grid point between `loc1` and `loc2`, through `loc2`, and beyond until you leave the grid.
+We reuse the same pair enumeration and step vector, but now we walk repeatedly along the line in both directions.
+Starting at `loc2` and stepping by `-dx, -dy` marches back through `loc1` and beyond until we leave the grid.
+Starting at `loc1` and stepping by `+dx, +dy` marches forward through `loc2` and beyond until we leave the grid.
 The `in_bounds?` check guards the loop, and each visited position is stamped into the `antinodes` grid.
 
 ```ruby
@@ -102,9 +102,6 @@ locs.each_with_index do |loc1, i|
   locs[i + 1..].each do |loc2|
     dx = loc2.x - loc1.x
     dy = loc2.y - loc1.y
-    gcd = dx.gcd(dy)
-    dx /= gcd
-    dy /= gcd
 
     point = loc2
     antinodes[point] = '#' while map.in_bounds?(point = Grid::Point2D.new(point.x - dx, point.y - dy))
@@ -117,9 +114,12 @@ end
 antinodes.count('#')
 ```
 
-Because reducing `(dx, dy)` by `gcd` yields the smallest integer step along the line, stepping backward from `loc2` reaches `loc1` after `gcd` steps and stepping forward from `loc1` reaches `loc2` after `gcd` steps.
-That ensures both paired antennas and every intermediate collinear grid point are included as antinodes.
+Because the very first backward step from `loc2` and the very first forward step from `loc1` land on the paired antennas, those antennas are correctly included as antinodes.
 As in Part 1, uniqueness falls out from writing into a dedicated `antinodes` grid and counting the `'#'` cells at the end.
+
+There's a subtle bug in the Part 2 loop above: it steps by the raw `(dx, dy)` vector without reducing it by the greatest common divisor (`dx.gcd(dy)`).
+That didn't affect accuracy on my puzzle input because every same-frequency antenna pair had coprime coordinate deltas, so no intermediate integer grid points existed along the line.
+For a fully general solution, you should divide both `dx` and `dy` by `dx.gcd(dy)` using Ruby's [`Integer#gcd`](https://docs.ruby-lang.org/en/master/Integer.html#method-i-gcd) before stepping, so every collinear grid point between and beyond the two antennas is visited.
 
 ## Notes on Utilities and Structure
 
