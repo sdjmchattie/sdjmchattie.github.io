@@ -237,7 +237,7 @@ If you omit `version="v2"`, the default `v1` format yields `(mode, data)` tuples
 
 ## A Note on the V2 Streaming API
 
-If you explore the LangGraph documentation, you'll encounter references to `astream_events()`, which is a lower-level API that emits fine-grained callback events for the entire execution lifecycle.
+If you explore the [LangGraph streaming documentation](https://docs.langchain.com/oss/python/langgraph/streaming), you'll encounter references to [`astream_events()`](https://reference.langchain.com/python/langchain-core/runnables/base/Runnable), which is a lower-level API that emits fine-grained callback events for the entire execution lifecycle.
 When using that method, always pass `version="v2"`.
 The v2 event format is the current standard and provides a much more consistent structure than the older v1 format.
 
@@ -247,9 +247,9 @@ The `astream_events()` API is worth reaching for when you need deep observabilit
 If you inherit a codebase using the v1 event format, migrating is straightforward.
 Update the `version` argument to `"v2"`, which still yields [`StreamEvent`](https://reference.langchain.com/python/langchain-core/runnables/schema/StreamEvent) dictionaries rather than tuples.
 
-Under `v2`, child events populate `parent_ids` with the ordered list of ancestor run IDs (while root events still have `[]`), and failed runs emit `on_*_error` events with `data["error"]` instead of ending with `on_*_end`.
-Output shapes in `data["output"]` are also standardised: `on_chat_model_end` returns a message object consistently, and `on_retriever_end` always returns a list of documents.
-Removed events such as `on_retriever_stream` and `on_tool_stream` are replaced by their corresponding `*_end` events.
+Under `v2`, child events populate [`parent_ids`](https://reference.langchain.com/python/langchain-core/runnables/schema/StreamEvent) with the ordered list of ancestor run IDs (while root events still have `[]`), and failed runs emit `on_*_error` events with [`data["error"]`](https://reference.langchain.com/python/langchain-core/runnables/schema/EventData) instead of ending with `on_*_end`.
+Output shapes in [`data["output"]`](https://reference.langchain.com/python/langchain-core/runnables/schema/EventData) are also standardised: `on_chat_model_end` returns a message object consistently, and `on_retriever_end` always returns a list of documents.
+Removed events such as `on_retriever_stream` and `on_tool_stream` are replaced by their corresponding `*_end` events (documented in the [`StreamEvent`](https://reference.langchain.com/python/langchain-core/runnables/schema/StreamEvent) reference).
 
 ## Choosing the Right Mode
 
