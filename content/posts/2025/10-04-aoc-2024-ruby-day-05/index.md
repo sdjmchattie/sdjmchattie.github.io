@@ -126,7 +126,9 @@ def part2(rules, print_jobs)
 end
 ```
 
-A neat property here is that reversing a sequence does not change its middle element, which means that even if multiple valid orderings exist, the chosen approach still yields the correct middle page for summation.
+There's a subtle bug in `fix_order` as written: `sort_by(&:last)` sorts in ascending order, placing pages with the fewest dependents first.
+On the AoC puzzle input, where every pair of pages in an update has a direct ordering rule between them, that produces the exact reverse of the valid sequence (which fails `pages_valid`), yet still yields the right answer because reversing an odd-length update leaves its middle element unchanged.
+On those complete pairwise inputs, sorting in descending order (`sort_by { |_, count| -count }`) produces the valid sequence, whereas a general solution for arbitrary partial orders would need a true [topological sort](https://en.wikipedia.org/wiki/Topological_sorting).
 
 ## Notes on Approach
 
