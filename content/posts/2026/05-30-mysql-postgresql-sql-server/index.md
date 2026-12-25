@@ -52,7 +52,7 @@ If you want the Swiss Army knife of relational databases, PostgreSQL is usually 
 
 **SQL Server** is the enterprise choice, especially in Microsoft-heavy environments.
 It bundles analytics, reporting, and tooling into a single platform.
-If your organisation already runs on Windows, [.NET](https://dotnet.microsoft.com/en-us/), and Azure, SQL Server often feels like the path of least resistance.
+If your organisation already runs on Windows, [.NET](https://dotnet.microsoft.com/en-us/), and [Azure](https://azure.microsoft.com/), SQL Server often feels like the path of least resistance.
 
 ## MySQL: Simple, Fast, Battle-Tested
 
@@ -65,7 +65,7 @@ MySQL's biggest strength is simplicity.
 It's easy to set up, easy to operate, and easy to find people who know it well.
 For read-heavy workloads, it's very fast out of the box.
 
-The InnoDB storage engine handles ACID transactions, row-level locking, and crash recovery well.
+The InnoDB storage engine handles [ACID](https://en.wikipedia.org/wiki/ACID) transactions, row-level locking, and crash recovery well.
 For most web applications, that's all you need.
 
 MySQL's replication is mature and well understood.
@@ -97,7 +97,7 @@ It's been around since the mid-1980s (as the Postgres project at Berkeley), and 
 ### PostgreSQL's strengths
 
 PostgreSQL's type system is remarkably rich.
-Beyond the usual integers and strings, you get native support for arrays, ranges, UUIDs, network addresses, and geometric types.
+Beyond the usual integers and strings, you get native support for arrays, ranges, [UUIDs](https://en.wikipedia.org/wiki/Universally_unique_identifier), network addresses, and geometric types.
 You also get excellent JSON support, which I'll cover in more detail shortly.
 
 The query planner is sophisticated.
@@ -115,7 +115,7 @@ For systems where data integrity is non-negotiable, that strictness is a genuine
 ### PostgreSQL's weaknesses
 
 PostgreSQL can be more complex to tune than MySQL, especially for high-connection workloads.
-The process-per-connection model means you'll probably want a connection pooler like PgBouncer in front of it for busy applications.
+The process-per-connection model means you'll probably want a connection pooler like [PgBouncer](https://www.pgbouncer.org/) in front of it for busy applications.
 
 Replication is solid but has historically been more involved to configure than MySQL's.
 Logical replication has improved this significantly, but the ecosystem of third-party replication tools is smaller.
@@ -160,7 +160,7 @@ There's a free Express edition, but it has limits on database size (10 GB), memo
 The Developer edition is free for non-production use, which helps with development and testing, but production deployments need Standard or Enterprise licences.
 
 Vendor lock-in is real.
-If you build heavily on T-SQL's proprietary extensions, SSIS packages, and SSRS reports, migrating away later is a significant project.
+If you build heavily on [T-SQL](https://learn.microsoft.com/sql/t-sql/language-reference)'s proprietary extensions, SSIS packages, and SSRS reports, migrating away later is a significant project.
 
 The community and ecosystem are smaller than MySQL's or PostgreSQL's in the open-source world.
 If you're building on Linux, running Kubernetes, or working in a startup environment, SQL Server can feel like a heavyweight choice.
@@ -364,10 +364,10 @@ This is where relational databases hit their natural limit.
 All three are fundamentally single-primary systems.
 If you need to scale writes beyond what a single server can handle, you're looking at application-level sharding, which is complex regardless of the engine.
 
-MySQL has the most mature sharding ecosystem, partly because companies like Meta and Vitess (originally from YouTube) have invested heavily in MySQL sharding tooling.
+MySQL has the most mature sharding ecosystem, partly because companies like Meta and [Vitess](https://vitess.io/docs/) (originally from YouTube) have invested heavily in MySQL sharding tooling.
 Vitess in particular provides a transparent sharding layer that can make MySQL scale horizontally for writes.
 
-PostgreSQL has Citus (now part of Microsoft and available on Azure) for distributed PostgreSQL.
+PostgreSQL has [Citus](https://docs.citusdata.com/) (now part of Microsoft and available on Azure) for distributed PostgreSQL.
 It's a strong option if you need horizontal write scaling while keeping the PostgreSQL query language and ecosystem.
 
 SQL Server doesn't have a directly comparable open sharding solution.

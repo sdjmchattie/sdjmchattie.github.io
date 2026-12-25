@@ -15,7 +15,7 @@ tags:
 
 {{< tldr >}}
 The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) standardises how AI assistants connect to external tools, internal databases, and local system utilities.
-[FastMCP](https://gofastmcp.com/) lets you build Python MCP servers quickly using type hints, docstrings, and decorator-driven syntax instead of hand-crafted JSON schemas.
+[FastMCP](https://gofastmcp.com/) lets you build [Python](https://www.python.org/) MCP servers quickly using type hints, docstrings, and decorator-driven syntax instead of hand-crafted JSON schemas.
 
 - **Auto-generated schemas:** Decorate typed Python functions with [`@mcp.tool()`](https://gofastmcp.com/docs/servers/tools) so FastMCP derives the [JSON Schema](https://json-schema.org/) from type hints and docstrings.
 - **Resources and prompts:** Expose readable data sources via [`@mcp.resource()`](https://gofastmcp.com/docs/servers/resources) URI schemes and reusable prompt templates with [`@mcp.prompt()`](https://gofastmcp.com/docs/servers/prompts).
@@ -30,13 +30,13 @@ This fragmentation makes agentic workflows fragile and difficult to scale.
 Enter the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/), an open standard developed to serve as the universal "USB-C port" for AI agents.
 Instead of building custom pipes for each tool, MCP provides a standard way for clients to discover and execute capabilities.
 To make building these servers as fast and Pythonic as possible, the high-level framework [FastMCP](https://gofastmcp.com/) was created.
-I'll show you how you can use FastMCP to turn standard Python functions into powerful tools for your AI assistant.
+I'll show you how you can use FastMCP to turn standard [Python](https://www.python.org/) functions into powerful tools for your AI assistant.
 
 ## The Magic of Python Type Hints and Decorators
 
 Before you write any code, it is worth understanding the design philosophy that makes FastMCP so elegant.
 At its core, FastMCP leverages modern Python type hints and function decorators to automate the hardest parts of API design.
-If you have used FastAPI or Flask, this pattern will feel instantly familiar.
+If you have used [FastAPI](https://fastapi.tiangolo.com/) or [Flask](https://flask.palletsprojects.com/), this pattern will feel instantly familiar.
 
 ### Understanding how schemas are auto-generated
 
@@ -48,7 +48,7 @@ This means your code remains clean, readable, and self-documenting.
 ## Setting Up Your First Server
 
 To get started, you will need to install the FastMCP library.
-I recommend using `uv`, the fast Python package manager, to manage your dependencies.
+I recommend using [`uv`](https://docs.astral.sh/uv/), the fast Python package manager, to manage your dependencies.
 
 To install FastMCP:
 

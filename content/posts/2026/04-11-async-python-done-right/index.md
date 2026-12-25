@@ -23,7 +23,7 @@ Avoiding common [`asyncio`](https://docs.python.org/3/library/asyncio.html) pitf
 - **Track every coroutine and task:** Always `await` coroutines, keep references to tasks created with [`asyncio.create_task()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task), or attach done callbacks so exceptions aren't swallowed.
 {{< /tldr >}}
 
-Adding `async` and `await` to a Python function feels like an easy win.
+Adding `async` and `await` to a [Python](https://www.python.org/) function feels like an easy win.
 You've heard it makes code faster, so you sprinkle the keywords in, run your program, and it seems to work.
 But async Python has a habit of looking correct while quietly running no better or even worse than the synchronous version.
 This post covers seven practical tips to help you avoid the common pitfalls and write async code that delivers the concurrency it promises.
@@ -109,7 +109,7 @@ await asyncio.sleep(5)
 ```
 
 When choosing libraries for an async project, look for ones with an `aio` prefix or an `async`/`await` API.
-Popular async-native options include `aiohttp` for HTTP, `aiofiles` for file I/O, and `asyncpg` or `databases` for database access.
+Popular async-native options include `aiohttp` for HTTP, [`aiofiles`](https://github.com/Tinche/aiofiles) for file I/O, and [`asyncpg`](https://magicstack.github.io/asyncpg/) or `databases` for database access.
 
 ## Tip 2: Offload Blocking Code to a Thread
 
@@ -134,7 +134,7 @@ async def main():
 `asyncio.to_thread()` runs the function in a thread pool executor and returns an awaitable.
 The event loop continues processing other tasks while the thread does its work, and picks up the result when it's ready.
 
-For older Python versions, or when you need more control over the thread pool, use `loop.run_in_executor()` directly:
+For older Python versions, or when you need more control over the thread pool, use [`loop.run_in_executor()`](https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.run_in_executor) directly:
 
 ```python
 import asyncio
@@ -147,7 +147,7 @@ async def main():
 
 Passing `None` as the first argument uses the default thread pool executor.
 
-This approach works for reading files, calling synchronous HTTP clients, interacting with boto3, or any other blocking operation you can't replace.
+This approach works for reading files, calling synchronous HTTP clients, interacting with [boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html), or any other blocking operation you can't replace.
 
 ## Tip 3: Always Await Your Coroutines
 
@@ -196,7 +196,7 @@ async def main():
 If each fetch takes one second, `main()` takes two seconds total.
 Async adds no benefit. This is behaviorally identical to synchronous code.
 
-`asyncio.gather()` runs multiple coroutines concurrently:
+[`asyncio.gather()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather) runs multiple coroutines concurrently:
 
 ```python
 async def main():
@@ -284,7 +284,7 @@ This lets you tune throughput to what the target system can handle, without chan
 
 ## Tip 7: Never Lose Task Exceptions
 
-`asyncio.create_task()` schedules a coroutine to run concurrently without blocking the current function.
+[`asyncio.create_task()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task) schedules a coroutine to run concurrently without blocking the current function.
 It's useful, but there's a trap.
 
 If you don't keep a reference to the task and await it, any exception it raises is silently swallowed:
@@ -339,7 +339,7 @@ This is where the difference between concurrency and parallelism matters.
 Async gives you concurrency: multiple tasks progressing by taking turns on one thread.
 For CPU work you need parallelism: multiple cores running simultaneously.
 
-Python threads can help in some cases, since the GIL is released during I/O and C extensions, and Python 3.13 introduced a free-threaded mode that reduces GIL contention further.
+Python threads can help in some cases, since the [GIL](https://wiki.python.org/moin/GlobalInterpreterLock) is released during I/O and C extensions, and Python 3.13 introduced a [free-threaded mode](https://docs.python.org/3.14/howto/free-threading-python.html) that reduces GIL contention further.
 But for pure Python CPU work, threads compete on the GIL and don't truly run in parallel.
 
 The right tool for CPU-bound parallelism is [`concurrent.futures.ProcessPoolExecutor`](https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.ProcessPoolExecutor), which distributes work across multiple processes:

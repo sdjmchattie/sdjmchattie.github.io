@@ -13,24 +13,24 @@ tags:
 ---
 
 {{< tldr >}}
-Amazon DynamoDB delivers single-digit millisecond latency and hands-off serverless scaling, but demands a fundamental shift in data modelling.
+[Amazon DynamoDB](https://aws.amazon.com/dynamodb/) delivers single-digit millisecond latency and hands-off serverless scaling, but demands a fundamental shift in data modelling.
 Understanding its rigid access-pattern trade-offs prevents expensive architectural rewrites down the line.
 
 - **Predictable performance:** Delivers consistent latency at virtually any traffic scale with zero server provisioning or maintenance.
-- **Know queries upfront:** Unlike flexible relational SQL databases, you must design DynamoDB tables around known, fixed query patterns.
+- **Know queries upfront:** Unlike flexible relational [SQL](https://en.wikipedia.org/wiki/SQL) databases, you must design DynamoDB tables around known, fixed query patterns.
 - **Primary key design:** Master partition keys (PK) and sort keys (SK) to distribute data evenly and enable fast range queries.
-- **When to avoid:** Choose relational options (Postgres/MySQL) when your application requires ad-hoc queries, joins, or flexible aggregations.
+- **When to avoid:** Choose relational options ([Postgres](https://www.postgresql.org/)/[MySQL](https://www.mysql.com/)) when your application requires ad-hoc queries, joins, or flexible aggregations.
 {{< /tldr >}}
 
-The first time I looked at DynamoDB, it felt like a golden unicorn.
+The first time I looked at [Amazon DynamoDB](https://aws.amazon.com/dynamodb/), it felt like a golden unicorn.
 It promised fast access, huge scale, and very little operational effort.
-If you're already building on AWS, it also feels like the natural choice because it fits so neatly into the rest of the platform.
+If you're already building on [AWS](https://aws.amazon.com/), it also feels like the natural choice because it fits so neatly into the rest of the platform.
 
 Then the catch becomes clear.
 DynamoDB isn't magical because it answers every possible query quickly.
 It's magical because it can answer the queries you planned for very quickly.
 
-If you come from PostgreSQL, MySQL, or even MongoDB, DynamoDB can feel less flexible than you expected at first.
+If you come from [PostgreSQL](https://www.postgresql.org/), [MySQL](https://www.mysql.com/), or even [MongoDB](https://www.mongodb.com/docs/), DynamoDB can feel less flexible than you expected at first.
 Once you understand that trade-off, it becomes much easier to see where DynamoDB shines and where another database is the better fit.
 
 ## Why DynamoDB Looks So Good in AWS
@@ -40,7 +40,7 @@ There's a lot to like.
 - It's fully managed, so there's no server patching, vacuuming, or cluster babysitting.
 - It's built for very high throughput and low-latency lookups.
 - It scales horizontally without you having to plan sharding yourself.
-- It integrates nicely with AWS features such as Lambda, IAM, Streams, TTL, and Global Tables.
+- It integrates nicely with AWS features such as [Lambda](https://docs.aws.amazon.com/lambda/), [IAM](https://docs.aws.amazon.com/iam/), Streams, [TTL](https://en.wikipedia.org/wiki/Time_to_live), and Global Tables.
 - It works especially well for event-driven and serverless architectures where you want the database to disappear into the background.
 
 That's a powerful set of selling points.
@@ -56,7 +56,7 @@ The important thing to understand is that DynamoDB isn't giving you arbitrary qu
 It's giving you excellent performance for access patterns you designed for up front.
 
 That means the real design work moves earlier in the project.
-With PostgreSQL or MySQL, you can often start with a sensible schema, add a few indexes, and answer new questions later with SQL joins, filters, and aggregations.
+With PostgreSQL or MySQL, you can often start with a sensible schema, add a few indexes, and answer new questions later with [SQL](https://en.wikipedia.org/wiki/SQL) joins, filters, and aggregations.
 With DynamoDB, your partition key, sort key, and secondary indexes have a much bigger influence on what's easy, what's awkward, and what's expensive.
 
 That's the trade-off.
@@ -115,7 +115,7 @@ DynamoDB rewards you for knowing your important questions earlier.
 ## DynamoDB Versus PostgreSQL and MySQL
 
 For many readers, this is the most useful comparison because PostgreSQL and MySQL are the baseline databases people already know.
-In AWS terms, that often means comparing DynamoDB with Amazon RDS or Aurora running one of those engines.
+In AWS terms, that often means comparing DynamoDB with [Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) or [Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Aurora.html) running one of those engines.
 
 The relational options are usually better when:
 
@@ -153,7 +153,7 @@ That's the kind of detail that rarely matters in a relational database compariso
 
 ## Where MongoDB and Cosmos DB Fit
 
-MongoDB and Cosmos DB sit closer to DynamoDB in spirit because they're both happy to move away from a classic relational model.
+MongoDB and [Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/introduction) sit closer to DynamoDB in spirit because they're both happy to move away from a classic relational model.
 Even so, they don't feel the same in practice.
 
 MongoDB usually feels more flexible than DynamoDB.
@@ -166,13 +166,13 @@ It's also not the same thing operationally or architecturally.
 DynamoDB is more opinionated, but that opinionation is part of how AWS delivers its scaling and operational simplicity.
 
 Cosmos DB is probably the closest cloud-provider analogue to DynamoDB.
-If DynamoDB is the AWS-flavoured answer to globally distributed NoSQL, Cosmos DB is the Azure-flavoured one.
+If DynamoDB is the AWS-flavoured answer to globally distributed NoSQL, Cosmos DB is the [Azure](https://azure.microsoft.com/)-flavoured one.
 Both care deeply about partitioning.
 Both reward good access-pattern design.
 Both are strongest when you embrace their distributed nature instead of pretending they're just drop-in replacements for a relational database.
 
 The differences are still worth noting.
-Cosmos DB exposes multiple APIs, has explicit consistency-level choices, and scopes ACID transactions to a single logical partition in its transactional batch model.
+Cosmos DB exposes multiple APIs, has explicit consistency-level choices, and scopes [ACID](https://en.wikipedia.org/wiki/ACID) transactions to a single logical partition in its transactional batch model.
 DynamoDB has its own shape of trade-offs around partition keys, GSIs, and consistency, but inside AWS it tends to feel more native and more obvious as the default managed NoSQL option.
 
 If you're building mainly on AWS, DynamoDB is usually the more natural choice.
