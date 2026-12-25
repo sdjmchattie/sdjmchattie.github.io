@@ -12,15 +12,15 @@
                 <h3>
                     {{ .Site.Params.hero.subtitle }}
                 </h3>
-                <p class="hero-content">
+                <div class="hero-content">
                     {{ .Site.Params.hero.content | markdownify }}
-                </p>
+                </div>
                 <div class="row">
                     <div class="col-auto h-100">
                         {{ if .Site.Params.hero.button.enable }}
                         <a href="{{ .Site.Params.hero.button.url }}" class="btn" {{ cond .Site.Params.hero.button.download "download" "" }}
 			  {{ if .Site.Params.hero.button.newPage | default true }}
-                          target="_blank"
+                          target="_blank" rel="noopener noreferrer"
                           {{ end }}>
                             {{ .Site.Params.hero.button.name }}
                         </a>

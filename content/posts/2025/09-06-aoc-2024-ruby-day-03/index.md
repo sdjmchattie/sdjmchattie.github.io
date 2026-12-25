@@ -66,7 +66,7 @@ end
 - The `scan` method uses the expression `mul\((\d+),(\d+)\)` to find every genuine match: only instances precisely following `mul(`, an integer number, comma, another integer number, and `)`.
 - `scan` creates an array of paired digits for each match and those are passed to an outer `reduce` function.
 - `reduce` accumulates a single value, starting with `0` and adding a new value for each pair of numbers `scan` found.
-- The outer `reduce` takes each pair of numbers, `map`s the strings into integers using `to_i`, then passes them to an inner `reduce` function which uses the multiplication operator (`&;*`) to multiply the numbers together.
+- The outer `reduce` takes each pair of numbers, `map`s the strings into integers using `to_i`, then passes them to an inner `reduce` function which uses the multiplication operator (`&:*`) to multiply the numbers together.
 - The outer `reduce` finishes its job by adding this new product to the running total.
 
 This matches the puzzle’s requirement to only process the legitimate instructions and skip over the noise.
@@ -108,13 +108,16 @@ end
 Here’s what this does:
 
 - The pattern `don't\(\).*?do\(\)` matches every section starting with `don't()` and ending at the immediately following `do()`.
-  Everything in those sections—including any `mul` instructions—should be ignored for scoring.
+  Everything in those sections, including any `mul` instructions, should be ignored for scoring.
 - All disabled chunks are gathered, merged together as one block (`disabled`).
 - First, compute the total sum for all `mul` instructions in the full input.
 - Next, compute the sum for all `mul` instructions found inside those disabled blocks.
 - The correct answer for part two is then the total sum minus the disabled sum.
 
 This technique is both succinct and effective, sidestepping the need for manual input processing by letting regular expressions exclude everything that shouldn’t count.
+
+There are two subtle regex bugs in `part2` as written: without Ruby's multiline `/m` flag, `.` doesn't match newlines across multi-line disabled spans, and without matching the end of the string (`\z`), a trailing `don't()` with no closing `do()` goes unmatched.
+Neither edge case affected accuracy on my puzzle input, but to handle arbitrary inputs reliably the pattern should be `/don't\(\).*?(?:do\(\)|\z)/m` (using a non-capturing group so `scan` still returns full match strings).
 
 ## Wrapping Up
 

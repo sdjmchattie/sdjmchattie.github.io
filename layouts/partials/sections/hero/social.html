@@ -1,0 +1,38 @@
+<span>
+    {{ range .Site.Params.hero.socialLinks.fontAwesomeIcons }}
+    {{- $label := .name -}}
+    {{- if not $label -}}
+        {{- if in .icon "github" }}{{ $label = "GitHub" }}
+        {{- else if in .icon "linkedin" }}{{ $label = "LinkedIn" }}
+        {{- else if in .icon "mastodon" }}{{ $label = "Mastodon" }}
+        {{- else if in .icon "stack-overflow" }}{{ $label = "Stack Overflow" }}
+        {{- else if in .icon "twitter" }}{{ $label = "Twitter" }}
+        {{- else if in .icon "envelope" }}{{ $label = "Email" }}
+        {{- else }}
+            {{- $parts := split (trim .icon " ") " " -}}
+            {{- $label = humanize (strings.TrimPrefix "fa-" (index $parts (sub (len $parts) 1))) -}}
+        {{- end -}}
+    {{- end -}}
+    <span class="px-1">
+        <a href="{{ .url }}"
+            {{ if not (hasPrefix .url "#") }} target="_blank" rel="noopener noreferrer" {{ end }}
+            aria-label="{{ $label }}"
+            class="btn social-icon"
+        >
+            <i class="{{ .icon }}" aria-hidden="true"></i>
+        </a>
+    </span>
+    {{ end }}
+
+    {{ range .Site.Params.hero.socialLinks.customIcons }}
+    <span class="px-1">
+        <a href="{{ .url }}"
+            {{ if not (hasPrefix .url "#") }} target="_blank" rel="noopener noreferrer" {{ end }}
+            aria-label="{{ .name | default "Social link" }}"
+            class="btn social-icon"
+        >
+            <img src="{{ .icon }}" alt="">
+        </a>
+    </span>
+    {{ end }}
+</span>

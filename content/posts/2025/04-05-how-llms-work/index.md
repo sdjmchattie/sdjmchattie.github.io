@@ -30,7 +30,7 @@ But that's not a great explanation, so we should look at an example.
 
 LLMs use a deterministic function for tokens called the tokeniser, but each model has its own one.
 The tokeniser takes text and slices it into predefined chunks (tokens) that the model understands.
-It also performs the reverse process — converting tokens back into human-readable text.
+It also performs the reverse process: converting tokens back into human-readable text.
 The tokens are defined early on during the creation of the LLM and do not change, like a dictionary.
 
 The easiest way to see this in action is to use an [online tokeniser playground](https://gpt-tokenizer.dev).
@@ -48,7 +48,7 @@ In other words, the LLM is trained to recognise sequences of IDs that form a con
 
 ## Prediction of the next token
 
-Now that we understand tokens, let's explore how LLMs generate responses — one token at a time.
+Now that we understand tokens, let's explore how LLMs generate responses, one token at a time.
 Let's look at an example conversation to better explain this.
 
 Let's say you had the following question and response with ChatGPT 4o:
@@ -72,10 +72,10 @@ Once a token is selected, it’s added to the response, and the updated sequence
 Only one token at a time gets added.
 
 "July" was selected because, in the training data, similar sequences frequently led to that token.
-The model doesn’t *know* the correct answer — it simply predicts what is most statistically likely.
+The model doesn’t *know* the correct answer; it simply predicts what is most statistically likely.
 
 It is probably quite likely that the token for " July" with a space at the front was somewhere among the top tokens that could have been selected.
-This token-by-token process is what allows LLMs to generate coherent responses — but it also means they don’t truly "understand" meaning, only patterns in data.
+This token-by-token process is what allows LLMs to generate coherent responses, but it also means they don’t truly "understand" meaning, only patterns in data.
 
 What is remarkable is that no-one taught the LLM how to do any of this and we're still not able to definitively explain how the responses are even remotely coherent.
 What we do know is that the more training data and the larger the transformer model, the more capable the LLM seems to become.
@@ -83,7 +83,8 @@ What we do know is that the more training data and the larger the transformer mo
 ## The same input doesn't always give the same output
 
 If you’ve ever asked ChatGPT the same question twice, you might have noticed that the responses are sometimes different.
-This might seem surprising — after all, the input hasn’t changed, so why should the output?
+This might seem surprising.
+After all, the input hasn’t changed, so why should the output?
 
 The reason is that LLMs don’t always pick the single most probable next token.
 Instead, they use a combination of probabilities and controlled randomness to make responses more natural and varied.
@@ -133,7 +134,7 @@ Beyond temperature, there are other techniques that affect response variation:
 Both methods help balance randomness and coherence, making responses diverse but still meaningful.
 
 The fact that LLMs don’t always generate identical responses is both a strength and a challenge.
-It allows for dynamic, engaging conversations, but it also means LLMs aren’t perfectly deterministic—which is important to remember when using them for critical tasks.
+It allows for dynamic, engaging conversations, but it also means LLMs aren’t perfectly deterministic, which is important to remember when using them for critical tasks.
 
 If you need maximum consistency, lowering temperature and enabling deterministic settings helps.
 But if you want creativity, keeping some randomness makes responses more interesting.
@@ -179,12 +180,12 @@ Here are a few key situations where you should look elsewhere:
 ## Wrapping Up
 
 Large Language Models are an impressive achievement in artificial intelligence, capable of generating text that can feel almost human.
-However, as we’ve seen, they don’t truly understand the world — they predict text based on patterns from training data.
+However, as we’ve seen, they don’t truly understand the world; they predict text based on patterns from training data.
 
 When used in the right contexts, they can be powerful tools for content creation, coding assistance, and language processing.
 But they are not fact-checkers, reasoning engines, or decision-makers.
 
 LLMs are best used as assistants, not authorities.
-They can enhance productivity and creativity, but their outputs should always be reviewed with a critical eye — especially when accuracy, security, or ethics are at stake.
+They can enhance productivity and creativity, but their outputs should always be reviewed with a critical eye, especially when accuracy, security, or ethics are at stake.
 
 By understanding how they work and where they fail, we can use them wisely and avoid the pitfalls of blind reliance.

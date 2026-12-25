@@ -25,10 +25,10 @@ Executing independent LLM tasks sequentially introduces unnecessary latency into
 Real-world agents rarely do one thing at a time.
 They fetch data from multiple sources, run independent checks in parallel, and combine the results before moving on.
 [LangGraph](https://www.langchain.com/langgraph) supports this natively with concurrent nodes, but there is a subtle catch when those nodes all write to the same piece of state.
-In this post we will explore how concurrency works, what goes wrong when you are not careful, and how reducers fix it.
+In this post, I'll explore how concurrency works, what goes wrong when you're not careful, and how reducers fix it.
 
 This is part of a series of posts on LangGraph.
-If you are new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you are new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 
 ## When to Reach for Concurrency
 
@@ -79,8 +79,8 @@ If a node has multiple outgoing edges to nodes that have no dependency on each o
 
 ## The Problem: Overwriting State Keys
 
-Let's build a concrete example to see what can go wrong.
-We will create two concurrent nodes that each write a summary string to the same state key.
+Here's a concrete example showing what can go wrong.
+You'll create two concurrent nodes that each write a summary string to the same state key.
 
 ```python
 from typing import TypedDict
@@ -114,17 +114,19 @@ result = app.invoke({"city": "Edinburgh"})
 print(result["summary"])
 ```
 
-Run this and you will see only one of the two summaries.
-The default behaviour for state updates in LangGraph is last-write-wins: when two nodes write to the same key, whichever finishes last overwrites the other.
-Because concurrent execution is non-deterministic, the "winner" can change between runs.
+Run this and LangGraph raises an `InvalidUpdateError` instead of returning one of the summaries:
 
-The dangerous part is that this is completely silent.
-There is no error, no warning, and no indication that data was lost.
-Your graph will happily return half the information without telling you.
+```text
+langgraph.errors.InvalidUpdateError: At key 'summary': Can receive only one value per step. Use an Annotated key to handle multiple values.
+```
+
+By default, each state key uses a `LastValue` channel, which accepts only one value per step.
+When two sequential nodes update the same key in separate steps, the newer value overwrites the older one.
+When two concurrent nodes try to write to the same key in the same superstep, LangGraph rejects the conflicting updates and fails immediately rather than silently dropping data.
 
 ## The Solution: Reducers
 
-A reducer tells LangGraph how to combine values when multiple nodes write to the same state key, instead of letting one overwrite the other.
+A reducer tells LangGraph how to combine values when multiple nodes write to the same state key, instead of raising an `InvalidUpdateError`.
 You define a reducer by wrapping the type annotation with [`Annotated`](https://docs.python.org/3/library/typing.html#typing.Annotated) and providing a function that merges the old and new values.
 
 The most common pattern is collecting results into a list using [`operator.add`](https://docs.python.org/3/library/operator.html#operator.add):
@@ -142,7 +144,7 @@ With this definition, when a node returns `{"summaries": ["some text"]}`, LangGr
 Instead it calls `operator.add(existing_list, new_list)` to concatenate the new items onto the existing ones.
 Both concurrent nodes can now write to `summaries` and both results will be preserved.
 
-Let's update our earlier example to use a reducer:
+Update the earlier example to use a reducer:
 
 ```python
 import operator
@@ -186,7 +188,7 @@ For example, you could write a custom reducer that deduplicates items, merges di
 
 ## A Practical Example
 
-Let's bring everything together with a more realistic graph.
+Here's everything brought together in a more realistic graph.
 An agent takes a city name, concurrently fetches a weather summary and a tourist attractions summary, then a final node combines them into a travel brief.
 
 ```python
@@ -266,8 +268,8 @@ Concurrent nodes speed up your graphs by running independent work in parallel in
 The signal to use them is straightforward: if two nodes do not need each other's output, they can run at the same time.
 
 The critical thing to remember is reducers.
-When concurrent nodes write to the same state key, the default last-write-wins behaviour silently drops data.
-By using `Annotated` with a reducer function like `operator.add`, you tell LangGraph how to merge values instead of overwriting them.
+When concurrent nodes write to the same state key without a reducer, the default `LastValue` channel raises an `InvalidUpdateError`.
+By using `Annotated` with a reducer function like `operator.add`, you tell LangGraph how to merge values instead of failing on conflicting updates.
 
 Browse the [LangGraph]({{< ref "/tags/langgraph" >}}) tag for more posts in this series.
 Happy coding!

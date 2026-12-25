@@ -2,7 +2,7 @@
 date: 2026-04-04
 title: "Building a Pipeline in LangGraph"
 description: |-
-  Most real workflows aren't a single graph — they're a sequence of stages that build on each other.
+  Most real workflows aren't a single graph; they're a sequence of stages that build on each other.
   Learn how to compose multiple LangGraph graphs into a stateful pipeline where each stage consumes the outputs of the last.
 slug: pipeline-pattern-in-langgraph
 image: /images/posts/2026/04-04-pipeline-pattern-in-langgraph.jpg
@@ -25,10 +25,10 @@ Composing separate, specialised LangGraph graphs into a multi-stage pipeline pro
 
 The earlier posts in this series built self-contained graphs: one graph, one task, one run.
 But real workflows often span multiple stages, where each stage produces output that the next stage needs.
-The pipeline pattern I describe here isn't an official LangGraph pattern — it's an architecture I've designed to solve that coordination problem, using LangGraph's building blocks to compose several smaller graphs into a larger system with a shared state model that carries results forward across all of them.
+The pipeline pattern I describe here isn't an official LangGraph pattern: it's an architecture I've designed to solve that coordination problem, using LangGraph's building blocks to compose several smaller graphs into a larger system with a shared state model that carries results forward across all of them.
 
 This is part of a series of posts on LangGraph.
-If you are new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you are new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 All code examples are drawn from my [LangGraphPipeline](https://github.com/sdjmchattie/LangGraphPipeline) repository, where you can explore the full implementation.
 
 ## What Is the Pipeline Pattern?
@@ -113,7 +113,7 @@ def process_face_selection(state: Step1State) -> dict:
     return {"selected_images": selected, "messages": messages}
 ```
 
-Wiring the graph is straightforward — a single node straight from `START` to `END`:
+Wiring the graph is straightforward: a single node straight from `START` to `END`:
 
 ```python
 from langgraph.graph import StateGraph, START, END
@@ -136,13 +136,13 @@ def run(query: str) -> Step1State:
 ```
 
 Stages 2 and 3 follow exactly the same structure: their own state type, their own processing node, and the same single-node graph layout.
-The step graphs themselves have no knowledge of the wider pipeline — they are pure, isolated units that you can invoke and test on their own.
+The step graphs themselves have no knowledge of the wider pipeline; they are pure, isolated units that you can invoke and test on their own.
 
 ## Routing with an Intent Graph
 
 Before a stage can run, the pipeline needs to know which stage the user is asking for.
 In a production system this would be an LLM call: you would pass the user's message to a model and ask it to classify the intent and extract the relevant query.
-The example here uses keyword matching instead, so the pipeline runs without requiring an API key or any LLM access — making it easy to try locally.
+The example here uses keyword matching instead, so the pipeline runs without requiring an API key or any LLM access, making it easy to try locally.
 
 The important point is that intent identification is itself a `StateGraph`, keeping it separated from the pipeline stages and easy to swap out for an LLM-backed version later.
 
@@ -244,7 +244,7 @@ The orchestrator itself never needs to be touched.
 
 Because the orchestrator selects which stage to run based solely on the user's intent, there is no enforced execution order.
 A user can re-run Stage 1 with different search criteria at any point, and when Stage 2 or 3 runs next it will automatically pick up the fresh results.
-Equally, a user can skip a stage entirely — jumping straight from Stage 1 to Stage 3, for example — and the fallback logic in each step handles missing inputs gracefully.
+Equally, a user can skip a stage entirely (jumping straight from Stage 1 to Stage 3, for example) and the fallback logic in each step handles missing inputs gracefully.
 This is a meaningful advantage over a fixed sequential graph: the pipeline follows the user's intent, not a hard-coded path.
 
 The key architectural principle here is the two-tier state model.
@@ -289,12 +289,12 @@ The ideas to take away are:
 
 - Keep step graphs small and focused, each with its own state type.
 - Design a durable `PipelineState` that accumulates outputs rather than overwriting them.
-- Use a separate intent graph to classify user input and route to the right stage — and design it to be replaceable with an LLM-backed version when you're ready.
+- Use a separate intent graph to classify user input and route to the right stage, and design it to be replaceable with an LLM-backed version when you're ready.
 - Build an orchestrator to thread state in and out of each step graph and persist it between sessions.
 
-Because each step graph is isolated, you can add [human-in-the-loop interrupts]({{< relref "11-29-human-feedback-in-langgraph" >}}),
-[structured output]({{< relref "01-31-structured-output-in-langgraph" >}}),
-or [tools]({{< relref "03-14-using-tools-in-langgraph" >}}) to any individual stage without touching the others.
+Because each step graph is isolated, you can add [human-in-the-loop interrupts]({{< ref "11-29-human-feedback-in-langgraph" >}}),
+[structured output]({{< ref "01-31-structured-output-in-langgraph" >}}),
+or [tools]({{< ref "03-14-using-tools-in-langgraph" >}}) to any individual stage without touching the others.
 
 Browse the [LangGraph]({{< ref "/tags/langgraph" >}}) tag for more posts in this series.
 Happy coding!

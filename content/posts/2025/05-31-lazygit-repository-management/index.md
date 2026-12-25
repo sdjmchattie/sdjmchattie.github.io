@@ -15,18 +15,18 @@ This is the first post in a new series about the Git GUI tool that works directl
 You can see a list of all of the posts in this series by visiting the [Lazygit Series]({{< ref "/tags/lazygit-series" >}}) tag.
 
 Let’s face it: managing Git repositories via command-line commands can sometimes feel cumbersome and repetitive.
-You might be familiar with the basic commands, but as your projects grow, so do your Git management tasks — staging, branching, rebasing, merging, resolving conflicts, and more.
+You might be familiar with the basic commands, but as your projects grow, so do your Git management tasks: staging, branching, rebasing, merging, resolving conflicts, and more.
 
-Imagine a tool that brings a visual, interactive interface right into your terminal, making Git operations faster, clearer, and more intuitive — all without leaving your command line environment.
+Imagine a tool that brings a visual, interactive interface right into your terminal, making Git operations faster, clearer, and more intuitive, all without leaving your command line environment.
 
 Enter **Lazygit**, a terminal-based Git UI that simplifies and streamlines Git management, transforming your workflow into a more relaxed and efficient experience.
 
-In this guide, we'll explore what Lazygit is, how to install it, and how to leverage its features to supercharge your Git process — whether you're a beginner or a seasoned developer.
+In this guide, we'll explore what Lazygit is, how to install it, and how to leverage its features to supercharge your Git process, whether you're a beginner or a seasoned developer.
 
 ## What is Lazygit?
 
 Lazygit is a lightweight, open-source terminal UI for Git.
-It provides a visual, easy-to-understand interface that allows you to perform common Git operations — like staging files, creating branches, rebasing, and pushing — with simple keystrokes.
+It provides a visual, easy-to-understand interface that allows you to perform common Git operations (like staging files, creating branches, rebasing, and pushing) with simple keystrokes.
 
 Think of Lazygit as your Git dashboard right inside your terminal.
 It displays commit history, branch trees, status updates, and diffs visually, so you understand your repository’s state at a glance.
@@ -86,12 +86,12 @@ lazygit
 
 This opens the interactive terminal UI, divided into several key panels:
 
-1. **Status Panel** — Displays your current branch, staged, unstaged, and untracked files. Press `1` to toggle.
-1. **Files Panel** — Shows all modified files with options to stage/unstage individual lines or entire files. Press `2` to toggle.
-1. **Branches Panel** — Lists local and remote branches with options to create, switch, delete, or rebase branches. Press `3` to toggle.
-1. **Commits Panel** — Shows recent commit history. Press `4` to toggle.
-1. **Stash Panel** — Manage your stash: save changes or apply stashed content. Press `5` to toggle.
-1. **Preview / Diff Panel** — Allows you to preview changes, diffs, or logs, helping you understand exactly what’s being committed or changed.
+1. **Status Panel**: Displays your current branch, staged, unstaged, and untracked files. Press `1` to toggle.
+1. **Files Panel**: Shows all modified files with options to stage/unstage individual lines or entire files. Press `2` to toggle.
+1. **Branches Panel**: Lists local and remote branches with options to create, switch, delete, or rebase branches. Press `3` to toggle.
+1. **Commits Panel**: Shows recent commit history. Press `4` to toggle.
+1. **Stash Panel**: Manage your stash: save changes or apply stashed content. Press `5` to toggle.
+1. **Preview / Diff Panel**: Allows you to preview changes, diffs, or logs, helping you understand exactly what’s being committed or changed.
 
 You can also use the mouse to choose items in the panels.
 When you're inside a panel, use `[` and `]` to move between the tabs inside that panel.
@@ -118,11 +118,11 @@ A dialog appears asking you to provide your commit message and description.
 
 Navigate to the Branches panel (`3`).
 Use shortcuts to create (`n`), delete (`d`), or switch/checkout branches (`Space`).
-To rebase onto another branch, select your branch, press `r`, and choose the upstream branch.
+To rebase your currently checked-out branch onto another branch, highlight the target branch and press `r`.
 
 ### Rebasing and Amends
 
-Rebase interactively with `r`, selecting commits to reapply as needed.
+Rebase interactively with `i`, selecting commits to reapply as needed.
 When the Files panel is in focus, `A` amends the most recent commit.
 If the Commits panel is in focus, `A` amends the highlighted commit.
 
@@ -133,13 +133,13 @@ Push your current branch with `P`, or else use lowercase `p` to pull in latest c
 ### Conflict Resolution
 
 Lazygit detects conflicts during merges.
-It guides you through resolving conflicts by showing markers and offering commands — all within the UI.
+It guides you through resolving conflicts by showing markers and offering commands, all within the UI.
 
 ## Customising Lazygit
 
 Lazygit can be tailored to your workflow:
 
-- **Bindings:** Change key shortcuts in `.config/lazygit/config.toml`.
+- **Bindings:** Change key shortcuts in your [Lazygit `config.yml`](https://lazygit.dev/docs/configuration/) (`~/.config/lazygit/config.yml` on Linux, `~/Library/Application Support/lazygit/config.yml` on macOS, or `%LOCALAPPDATA%\lazygit\config.yml` on Windows).
 - **Commands & Aliases:** Automate recurring tasks.
 - **Theme & layout:** Adjust colours and layout for personal comfort.
 
@@ -157,7 +157,7 @@ Check the [Official Documentation](https://github.com/jesseduffield/lazygit/wiki
 Lazygit elevates Git from a command-line chore into a visual, manageable process right inside your terminal.
 Its intuitive interface, combined with powerful features like staging, rebasing, conflict resolution, and branch management, makes Git workflows faster and less error-prone.
 
-If you spend significant time working with Git, give Lazygit a try — you might wonder how you ever managed without it.
+If you spend significant time working with Git, give Lazygit a try; you might wonder how you ever managed without it.
 
 Explore its capabilities, customise to your needs, and see how your Git productivity skyrockets.
 

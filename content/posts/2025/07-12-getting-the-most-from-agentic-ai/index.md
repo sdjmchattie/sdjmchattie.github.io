@@ -20,7 +20,7 @@ We'll explore what agentic AI is, why you might choose to build an agentic syste
 
 ## What Is Agentic AI?
 
-Agentic AI refers to AI systems designed to act autonomously — that is, they can make decisions, plan, execute tasks, and adapt without requiring constant human intervention.
+Agentic AI refers to AI systems designed to act autonomously: that is, they can make decisions, plan, execute tasks, and adapt without requiring constant human intervention.
 
 Unlike a single LLM instance that generates responses based on an input prompt in isolation, agentic AI combines multiple specialised components (or "agents") each handling a portion of the workflow.
 
@@ -40,7 +40,7 @@ While single LLMs are powerful, they have some downsides that agentic AI helps t
 
 - **Limited error handling**: If a model’s output is incorrect, single-step LLMs rarely have built-in ways to validate and correct themselves.
 
-Agentic AI introduces key patterns to overcome these challenges — splitting workflows into sub-tasks, validating and reflecting on outputs, involving humans in the loop where necessary, and orchestrating the sequence of actions dynamically.
+Agentic AI introduces key patterns to overcome these challenges: splitting workflows into sub-tasks, validating and reflecting on outputs, involving humans in the loop where necessary, and orchestrating the sequence of actions dynamically.
 
 ## Common Patterns in Agentic AI
 

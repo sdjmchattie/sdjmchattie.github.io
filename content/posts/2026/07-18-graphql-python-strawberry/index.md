@@ -23,7 +23,7 @@ Strawberry brings modern Python type hints and dataclasses to GraphQL schemas, d
 {{< /tldr >}}
 
 Connecting client applications to database records requires a clear, reliable communication contract.
-For years, Representative State Transfer (REST) has served as the default architecture for modern web applications.
+For years, Representational State Transfer (REST) has served as the default architecture for modern web applications.
 If you read my previous guide, [Building Modern APIs with FastAPI and Python]({{< ref "06-13-building-apis-with-fastapi" >}}), you saw how easy it is to define clear routes and return structured Pydantic models.
 However, as client interfaces grow more complex, the rigid response shapes of REST can introduce development friction and performance bottlenecks.
 
@@ -293,10 +293,11 @@ from app.users.queries import UserQuery
 Query = merge_types("Query", (BookQuery, UserQuery))
 ```
 
-Under the hood, Strawberry inspects the fields of each input class, copies their resolver logic, and dynamically creates a new, unified type.
-Importantly, this helper provides strict validation.
-If two of your classes define fields with identical names, `merge_types` will immediately raise a validation error during application startup.
-This prevents silent shadowing and helps you catch name clashes early in the development cycle.
+Under the hood, Strawberry checks the fields of each input class for duplicate names and dynamically creates a new, unified type using the supplied classes as its bases.
+For ordinary duplicate fields, `merge_types` doesn't raise a validation error: it emits a [`UserWarning`](https://docs.python.org/3/library/exceptions.html#UserWarning) (`"<Name> has overridden fields: ..."`) and overrides duplicates following Python's MRO, so the class listed first in the tuple takes precedence.
+
+From Strawberry 0.343 onwards, there is an important security exception: if merged classes declare the same field with different `permission_classes` or `extensions`, Strawberry raises `ConflictingInheritedFieldsError` rather than silently letting the first base win (see [Strawberry's 0.343.0 breaking-change notes](https://strawberry.rocks/docs/breaking-changes/0.343.0)).
+If you want all other duplicate field names to fail startup as well, you can promote warnings to exceptions with Python's `-W error` flag or [`warnings.filterwarnings("error", category=UserWarning)`](https://docs.python.org/3/library/warnings.html#warnings.filterwarnings).
 Once you've generated your merged query and mutation classes, you pass them directly to `strawberry.Schema` to initialise your endpoint.
 
 By using these scaling techniques, you ensure your codebase remains highly modular.

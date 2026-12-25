@@ -25,7 +25,7 @@ Consistency and quality are the foundations of maintainable Python code.
 As projects grow and teams expand, maintaining these standards becomes increasingly challenging without the right tools.
 [Ruff](https://docs.astral.sh/ruff/) is an extremely fast linter and code formatter written in [Rust](https://www.rust-lang.org/) that helps teams improve their code quality while ensuring consistency across the entire codebase.
 It replaces multiple tools like [Flake8](https://flake8.pycqa.org/), [isort](https://pycqa.github.io/isort/), and [Black](https://black.readthedocs.io/) with a single unified solution.
-In this post, we'll explore how to install Ruff, configure it for your projects, and integrate it into CI/CD pipelines to automatically enforce quality standards.
+In this post, I'll explore how to install Ruff, configure it for your projects, and integrate it into CI/CD pipelines to automatically enforce quality standards.
 
 If you're interested in Python tooling, you may also enjoy reading about [Python package managers]({{< ref "04-26-package-managers-for-python" >}}).
 
@@ -34,7 +34,7 @@ If you're interested in Python tooling, you may also enjoy reading about [Python
 Ruff is a modern Python linter and formatter that stands out for its exceptional speed and comprehensive feature set.
 Written in Rust, it can check and format code 10-100x faster than traditional Python-based tools.
 
-### Key Benefits of Ruff
+### Key benefits of Ruff
 
 **Speed**: Ruff is incredibly fast, often completing in milliseconds what would take seconds with other tools.
 This makes it practical to run on every file save or as a [pre-commit](https://pre-commit.com/) hook without frustrating delays.
@@ -49,7 +49,7 @@ You can enable exactly the checks that matter for your project.
 
 **Active development**: Ruff is actively maintained with frequent updates, bug fixes, and new features being added regularly.
 
-### When to Use Ruff
+### When to use Ruff
 
 Ruff is valuable for any Python project where code quality matters.
 This includes web applications, data science projects, CLI tools, libraries, and microservices.
@@ -184,7 +184,7 @@ ruff format src/main.py
 Ruff can be configured using a [`pyproject.toml`](https://packaging.python.org/en/latest/specifications/pyproject-toml/) file or a dedicated `ruff.toml` file.
 Most Python projects already use `pyproject.toml`, so that's typically the best choice.
 
-### Basic Configuration
+### Basic configuration
 
 Here's a minimal configuration to get started:
 
@@ -203,7 +203,7 @@ This configuration:
 - Targets Python 3.12
 - Enables [pycodestyle](https://pycodestyle.pycqa.org/) errors (E), [Pyflakes](https://github.com/PyCQA/pyflakes) (F), and isort (I) rules
 
-### Selecting Rules
+### Selecting rules
 
 Ruff organises its rules into categories. You can enable entire categories or individual rules:
 
@@ -228,7 +228,7 @@ You can also ignore specific rules:
 ignore = ["E501"]  # Ignore line-too-long errors
 ```
 
-### Excluding Files
+### Excluding files
 
 To exclude certain files or directories from checking:
 
@@ -244,7 +244,7 @@ exclude = [
 ]
 ```
 
-### Per-File Ignores
+### Per-file ignores
 
 Sometimes you need to ignore specific rules in certain files:
 
@@ -254,7 +254,7 @@ Sometimes you need to ignore specific rules in certain files:
 "tests/*" = ["S101"]      # Allow assert statements in tests
 ```
 
-### Import Sorting Configuration
+### Import sorting configuration
 
 Ruff includes isort functionality for organising imports:
 
@@ -263,7 +263,7 @@ Ruff includes isort functionality for organising imports:
 known-first-party = ["myapp"]
 ```
 
-### A Comprehensive Example
+### A comprehensive example
 
 Here's a more complete configuration suitable for most projects:
 
@@ -369,7 +369,7 @@ ruff:
     - ruff format --check .
 ```
 
-### Pre-commit Hooks
+### Pre-commit hooks
 
 Running Ruff before every commit catches issues even earlier.
 Create a `.pre-commit-config.yaml` file:
@@ -393,7 +393,7 @@ pre-commit install
 
 Now Ruff will run automatically before each commit, fixing issues where possible and blocking commits if unfixable issues remain.
 
-### Docker Integration
+### Docker integration
 
 If you're using [Docker](https://www.docker.com/), add Ruff to your development image:
 
@@ -417,7 +417,7 @@ RUN ruff format --check .
 
 ## Common Workflows
 
-### Local Development
+### Local development
 
 Create a shell script `lint.sh` to run all checks:
 
@@ -446,7 +446,7 @@ Run before committing:
 ./lint.sh
 ```
 
-### Automatic Fixing
+### Automatic fixing
 
 For quick fixes during development:
 
@@ -456,7 +456,7 @@ ruff check --fix . && ruff format .
 
 This fixes all auto-fixable issues and formats your code in one command.
 
-### Editor Integration
+### Editor integration
 
 Most editors support Ruff through extensions:
 

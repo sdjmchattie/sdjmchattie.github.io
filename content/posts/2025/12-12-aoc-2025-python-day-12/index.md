@@ -32,7 +32,7 @@ The general problem of packing polyominoes can be expressed as an exact cover, a
 In this input, the only constraint we need to evaluate is whether the sum of occupied cells across all requested presents fits within the region area.
 
 If the total requested area exceeds the region area then the region cannot possibly fit the presents.
-If it does not exceed the region area then this solution treats the region as a fit.
+If it is strictly less than the region area then this solution treats the region as a fit.
 This is based on an assumption because the 6 shapes in this input almost entirely fill the square area that contains them when you have them in pair.
 
 That means we can solve Part 1 by counting the number of filled cells per shape once, and then checking each region’s requested quantities against its area.
@@ -69,7 +69,7 @@ def prepare_input(file_content: list[str]) -> PuzzleInput:
 ```
 
 - Shapes are recorded verbatim so we can count their occupied cells.
-- Regions are stored as `((width, height), [count_per_shape...])` for straightforward arithmetic later.
+- Regions are stored as `([width, height], [count_per_shape...])` for straightforward arithmetic later.
 
 ## Part 1: Count regions that can fit the requested presents
 
