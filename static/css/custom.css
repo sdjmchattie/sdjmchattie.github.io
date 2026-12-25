@@ -45,3 +45,13 @@
   font-size: clamp(40px, 8vw, 80px);
   color: var(--primary-color) !important;
 }
+
+/* Centre hero social icons and match blog post social share button proportions */
+#hero a.btn.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem;
+  font-size: 17px;
+  line-height: 1;
+}
