@@ -136,9 +136,12 @@ class Part2:
 - For a vertical edge the `aligned` field holds the shared `x`, and the `y` interval is `perp_min..perp_max`.
 - For a horizontal edge the `aligned` field is the shared `y`, with its `x` interval in the perpendicular fields.
 
+There's a subtle bug in `_find_edges` as written: pairing every vertex combination with `combinations(self.points, 2)` can fabricate phantom interior edges whenever more than two corners share an `x` or `y` coordinate.
+It didn't affect accuracy on my puzzle input, but a strictly correct implementation should pair only consecutive vertices around the closed loop using [`itertools.pairwise`](https://docs.python.org/3/library/itertools.html#itertools.pairwise) over `(*self.points, self.points[0])`.
+
 ### Reject rectangles that are crossed by edges
 
-A valid rectangle cannot strictly contain any edge tiles in its interior,.
+A valid rectangle cannot strictly contain any edge tiles in its interior.
 
 ```python
 def _area_contains_no_edges(self, a: Point, b: Point) -> bool:
@@ -166,6 +169,9 @@ def _area_contains_no_edges(self, a: Point, b: Point) -> bool:
 
 - Vertical edges are not allowed to sit strictly between the rectangle’s left and right sides while overlapping on `y`.
 - Horizontal edges are not allowed to sit strictly between the top and bottom while overlapping on `x`.
+
+There's also a second bug here: checking only that no boundary edges cross the rectangle's interior doesn't verify that the rectangle actually sits inside the polygon rather than in an empty concave pocket outside it.
+Again, this didn't affect my puzzle input, but to handle arbitrary polygons accurately you should also check that the rectangle's midpoint lies on a boundary edge or inside the loop using half-open [ray casting](https://en.wikipedia.org/wiki/Point_in_polygon#Ray_casting_algorithm).
 
 ### Bringing it together
 
