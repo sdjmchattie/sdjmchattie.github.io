@@ -184,6 +184,12 @@ end
 
 I found this jump‑based model easier to reason about than stepwise simulation across thousands of candidate placements.
 
+There are a few subtle edge-case bugs in this jump-map implementation that didn't affect accuracy on my puzzle input, but would break on more adversarial grids:
+
+- **Keying only by cell:** Storing `jumps[turn_point]` without the guard's arrival direction causes collisions whenever a cell sits adjacent to more than one `#`; a strictly correct jump map should key by `[turn_point, dir]` and track `[loc, dir]` states in `seen`.
+- **Chained right turns and off-grid shadowing:** `jumps_from_blockage` skips entries where `turn_point == dest` or `went_off_grid` instead of resolving chained right turns (accounting for the candidate blockage) and storing explicit `nil` overrides so `jumps.merge(override_jumps)` shadows stale pre-blockage jumps.
+- **Initial walk and override rays:** The initial northward walk from `start_loc` should guard against stepping off the grid (`grid[n_loc].nil?`), and the override pass should trace backwards along each ray from the candidate blockage across every approach direction that turns into that ray.
+
 ## Wrapping Up
 
 Day 6 looks like a simple grid walk, but the search space in part two makes a direct brute force approach less attractive, and a jump map over turn points kept things neat and quick.
