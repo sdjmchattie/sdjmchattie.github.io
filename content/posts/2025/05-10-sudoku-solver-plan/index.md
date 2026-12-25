@@ -166,7 +166,7 @@ This separation ensures that we can easily change how we load puzzles or display
 
 Testing is vital to ensure that our solver works as expected and to catch any potential bugs early on.
 
-For this project, we'll use unit testing to validate the behavior of our `Cell`, `Grid`, and `Solver` classes.
+For this project, we'll use unit testing to validate the behaviour of our `Cell`, `Grid`, and `Solver` classes.
 
 ### Test Cases
 
@@ -179,7 +179,7 @@ We’ll write tests for the following:
 
 #### `Grid` class
 
-- Test that the grid initializes correctly with all cells empty.
+- Test that the grid initialises correctly with all cells empty.
 - Verify that retrieving rows, columns, and blocks works as expected.
 - Check that the grid can detect if the puzzle is solved.
 

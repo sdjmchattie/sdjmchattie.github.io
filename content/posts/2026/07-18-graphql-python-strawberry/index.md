@@ -145,7 +145,7 @@ uv add fastapi uvicorn "strawberry-graphql[fastapi]"
 ### Writing the application
 
 Open and edit the default `main.py` file created by `uv init` to implement your type-safe schema.
-You can download the completed, unified <a href="main.py" download="main.py">main.py</a> script directly to use as a reference.
+You can download the completed, unified {{< download "main.py" >}} script directly to use as a reference.
 
 First, you'll import the dependencies, define your `Book` data structure using the `@strawberry.type` decorator, and initialise an in-memory database:
 

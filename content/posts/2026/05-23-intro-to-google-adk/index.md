@@ -2,9 +2,8 @@
 date: 2026-05-23
 title: "Beyond Graphs: An Introduction to Google's Agent Development Kit (ADK)"
 description: |-
-  LangGraph has dominated the agentic AI landscape with its robust state management and graph-based orchestration.
-  But a new contender from Google, the Agent Development Kit (ADK), offers a different philosophy: hierarchical, code-first modularity.
-  This post explores ADK's agent types, its "agents all the way down" approach, and the powerful Dev UI that makes debugging multi-agent systems a breeze.
+  Meet Google's Agent Development Kit (ADK), a code-first alternative to LangGraph.
+  Explore its agent composition patterns, workflow types, and visual Dev UI.
 slug: intro-to-google-adk
 image: /images/posts/2026/05-23-intro-to-google-adk.jpg
 tags:
@@ -15,23 +14,23 @@ tags:
 ---
 
 {{< tldr >}}
-Google's Agent Development Kit (ADK) introduces a hierarchical, code-first approach to building multi-agent AI applications.
+[Google's Agent Development Kit (ADK)](https://google.github.io/adk-docs/) introduces a hierarchical, code-first approach to building multi-agent AI applications.
 By adopting an "agents all the way down" philosophy and providing a visual Dev UI, it offers a modular alternative to graph-based frameworks.
 
 - **Hierarchical modularity:** Structure complex workflows as trees of sub-agents rather than managing flat graph state dictionaries.
 - **Code-first architecture:** Define agent behaviour and tools cleanly in standard Python classes extending `BaseAgent`.
 - **Integrated Dev UI:** Inspect conversation histories, model prompts, and tool invocations visually using the built-in debugging interface.
-- **Gemini ecosystem fit:** Built from the ground up to capitalise on Gemini's massive context windows and function calling strengths.
+- **Gemini ecosystem fit:** Built from the ground up to capitalise on [Gemini](https://deepmind.google/technologies/gemini/)'s massive context windows and function calling strengths.
 {{< /tldr >}}
 
-If you've spent any time building agentic systems lately, you're likely familiar with LangGraph.
+If you've spent any time building agentic systems lately, you're likely familiar with [LangGraph](https://www.langchain.com/langgraph).
 It's a powerful framework that treats agents as nodes in a graph, connected by edges that define the flow of execution and state.
 It's robust, explicit, and extremely capable once you get the hang of it.
 
-Google recently released the **Agent Development Kit (ADK)**, and it brings a refreshingly different perspective.
+Google recently released the **[Agent Development Kit (ADK)](https://google.github.io/adk-docs/)**, and it brings a refreshingly different perspective.
 Where LangGraph feels like building a circuit board, ADK feels like building a library.
 It's a code-first, modular framework that prioritises clean separation and hierarchical delegation.
-ADK is model-agnostic in principle, but it's Google's own framework and is heavily optimised for Gemini models and Vertex AI.
+ADK is model-agnostic in principle, but it's Google's own framework and is heavily optimised for [Gemini](https://deepmind.google/technologies/gemini/) models and [Vertex AI](https://cloud.google.com/vertex-ai).
 
 In this post, we'll look at how ADK works and why it might be a compelling alternative for those already comfortable with LangGraph.
 
@@ -73,7 +72,7 @@ If the routing needs to adapt based on the content of the conversation, `AgentTo
 
 ## The Dev UI: Debugging Made Visual
 
-If you've ever tried to debug a complex LangGraph execution, you know it can involve a lot of log-diving or reliance on external tracing tools like LangSmith.
+If you've ever tried to debug a complex LangGraph execution, you know it can involve a lot of log-diving or reliance on external tracing tools like [LangSmith](https://docs.smith.langchain.com/).
 ADK simplifies this with its built-in **Dev UI**, launched via `adk web`.
 
 The Dev UI provides a local website (served on port 4200) where you can have a direct conversation with your agents.

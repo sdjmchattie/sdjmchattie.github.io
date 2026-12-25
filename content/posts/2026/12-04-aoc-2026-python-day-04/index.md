@@ -2,8 +2,8 @@
 date: 2026-12-04
 title: "Advent of Code 2026: Day 04"
 description: |-
-  Day 4 of Advent of Code 2026 challenges you to find the shortest repeating instruction sequence for damaged colour barcodes in Python, pitting my hand-written modulo check against Gemini 4 Hydrogen on Medium effort.
-  See how early returns and strided residue-class checks make Gemini over 4,780x faster on Part 2, even though its nested loops are harder to read at a glance.
+  Tackle Advent of Code 2026 Day 4's damaged colour barcodes in Python.
+  Compare my modulo check with Gemini 4 Hydrogen's strided loops, over 4,780x faster in Part 2.
 slug: aoc-2026-python-day-04
 image: /images/posts/2026/12-04-aoc-2026-python-day-04.jpg
 tags:
