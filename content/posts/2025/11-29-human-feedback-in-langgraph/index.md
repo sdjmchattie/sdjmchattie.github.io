@@ -52,6 +52,8 @@ It is assumed you have the OpenAI key already set up in your environment from on
 
 from langchain_openai import ChatOpenAI
 
+from state import ReviewState
+
 llm = ChatOpenAI(model="gpt-4o", temperature=0.3)
 
 def draft_with_llm(state: ReviewState) -> dict:
@@ -78,6 +80,8 @@ Notice how this node doesn't make any calls to the LLM at all.
 
 from langgraph.types import interrupt
 
+from state import ReviewState
+
 def human_feedback(state: ReviewState) -> dict:
     feedback = interrupt("Please provide feedback on the draft:")
 
@@ -92,6 +96,12 @@ This node applies the feedback to produce the final text.
 
 ```python
 # revise_with_llm.py
+
+from langchain_openai import ChatOpenAI
+
+from state import ReviewState
+
+llm = ChatOpenAI(model="gpt-4o", temperature=0.3)
 
 def revise_with_llm(state: ReviewState) -> dict:
     draft = state["draft"].strip()
