@@ -231,7 +231,7 @@ for event in app.stream(
         print(f"Status: {event['data']['status']}")
 ```
 
-Passing `version="v2"` (available in LangGraph 1.1+) ensures each event arrives as a uniform `StreamPart` dictionary with a `type` field naming the mode, an `ns` field for subgraph namespaces, and a `data` field containing the payload.
+Passing `version="v2"` (available in LangGraph 1.1+) ensures each event arrives as a uniform [`StreamPart`](https://reference.langchain.com/python/langgraph/types/StreamPart) dictionary with a `type` field naming the mode, an `ns` field for subgraph namespaces, and a `data` field containing the payload.
 This makes it straightforward to dispatch events to different handlers in your application.
 If you omit `version="v2"`, the default `v1` format yields `(mode, data)` tuples for multi-mode streams, so indexing `event["type"]` raises a `TypeError`.
 
@@ -245,9 +245,9 @@ For most applications, the `stream_mode` approach covered in this post is cleane
 The `astream_events()` API is worth reaching for when you need deep observability, such as building a custom tracing dashboard or monitoring tool that needs to see every internal event.
 
 If you inherit a codebase using the v1 event format, migrating is straightforward.
-Update the `version` argument to `"v2"`, which still yields `StreamEvent` dictionaries rather than tuples.
+Update the `version` argument to `"v2"`, which still yields [`StreamEvent`](https://reference.langchain.com/python/langchain-core/runnables/schema/StreamEvent) dictionaries rather than tuples.
 
-Under `v2`, `parent_ids` is populated with the ordered list of ancestor run IDs rather than an empty list, and failed runs emit `on_*_error` events with `data["error"]` instead of ending with `on_*_end`.
+Under `v2`, child events populate `parent_ids` with the ordered list of ancestor run IDs (while root events still have `[]`), and failed runs emit `on_*_error` events with `data["error"]` instead of ending with `on_*_end`.
 Output shapes in `data["output"]` are also standardised: `on_chat_model_end` returns a message object consistently, and `on_retriever_end` always returns a list of documents.
 Removed events such as `on_retriever_stream` and `on_tool_stream` are replaced by their corresponding `*_end` events.
 
