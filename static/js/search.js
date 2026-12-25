@@ -181,8 +181,11 @@ document.onkeyup = function (event) {
         if (window.innerWidth >= 768) {
           document.getElementById("search")?.focus();
         } else {
-          showMobileNavbar();
-          document.getElementById("search-mobile")?.focus();
+          const mobileSearch = document.getElementById("search-mobile");
+          if (mobileSearch) {
+            showMobileNavbar();
+            mobileSearch.focus();
+          }
         }
       }
       break;
@@ -190,7 +193,11 @@ document.onkeyup = function (event) {
 };
 
 window.addEventListener("keydown", function (e) {
-  if (e.keyCode === 75 && e.ctrlKey) {
+  if (
+    e.keyCode === 75 &&
+    e.ctrlKey &&
+    document.querySelector(SEARCH_INPUT_SELECTOR)
+  ) {
     e.preventDefault();
   }
 });
