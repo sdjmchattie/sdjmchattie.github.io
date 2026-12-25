@@ -26,7 +26,6 @@ Part 1 treats each vertical stack as a single problem using ordinary number form
 The solution uses a tiny data model and a shared evaluator that applies either addition or multiplication across the numbers in each problem and then sums over all problems.
 
 ```python
-from collections.abc import Callable
 from dataclasses import dataclass
 from functools import reduce
 import operator
@@ -38,8 +37,8 @@ OPERATORS = {
 
 @dataclass
 class MathsProblem:
-    values: tuple[int, ...]
-    operator: Callable[[int, int], int]
+    values: tuple[int]
+    operator: callable
 
 def _solve(maths_problems: list[MathsProblem]):
     results = []
