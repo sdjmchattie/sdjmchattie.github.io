@@ -16,8 +16,8 @@ Up until now in the [Sudoku Series]({{< ref "/tags/sudoku-series" >}}) we've imp
 I had been trying to remember the name of an old iPhone Sudoku app I used to enjoy.
 The reason I wanted to find it was that it used to be good at reviewing a puzzle and telling you what the next logical technique should be.
 
-I finally found the app — [Enjoy Sudoku](http://www.enjoysudoku.com).
-Sadly, it no longer appears to be available, but the web version does mention the source of the solving techniques, which we can use as a reference while building our Sudoku solver — [Sudopedia](https://www.sudopedia.org).
+I finally found the app: [Enjoy Sudoku](http://www.enjoysudoku.com).
+Sadly, it no longer appears to be available, but the web version does mention the source of the solving techniques, which we can use as a reference while building our Sudoku solver: [Sudopedia](https://www.sudopedia.org).
 The following rules have been implemented from Sudopedia's solving techniques library:
 
 - The single candidate rule, also known as a [Naked Single](https://www.sudopedia.org/wiki/Naked_Single).

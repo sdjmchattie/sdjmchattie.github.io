@@ -171,46 +171,46 @@ You can inspect the full code in [gemini/day07.py on GitHub](https://github.com/
 
 For Part 1, Gemini avoids scanning unrelated instructions by running an iterative post-order [depth-first search](https://en.wikipedia.org/wiki/Depth-first_search) (DFS) starting directly at `"SHOVEL"`, using an explicit stack, a `visiting` set for cycle detection, and a `resolved` [memoisation](https://en.wikipedia.org/wiki/Memoization) dictionary.
 
-For Part 2, Gemini's `_resolve_bidirectionally` treats every rule as a two-way constraint before falling back to Gaussian elimination only on the unsolved [connected component](https://en.wikipedia.org/wiki/Component_(graph_theory)) containing `"X"`:
+For Part 2, Gemini's `_resolve_bidirectionally` uses bidirectional [constraint propagation](https://en.wikipedia.org/wiki/Constraint_satisfaction), treating every rule as a two-way constraint before falling back to Gaussian elimination only on the unsolved [connected component](https://en.wikipedia.org/wiki/Component_(graph_theory)) containing `"X"`:
 
 ```python
-    queue: deque[str] = deque(resolved.keys())
-    while queue and target not in resolved:
-        var = queue.popleft()
-        for eq_idx in dependents[var]:
-            eq_name, instr = instructions[eq_idx]
-            kind = instr[0]
-            if kind == "from":
-                _, dx, dy, src = instr  # type: ignore[misc]
-                src_s = str(src)
-                dx_i, dy_i = int(dx), int(dy)
-                if src_s in resolved and eq_name not in resolved:
-                    p = resolved[src_s]
-                    resolved[eq_name] = Point2D(p.x + dx_i, p.y + dy_i)
+queue: deque[str] = deque(resolved.keys())
+while queue and target not in resolved:
+    var = queue.popleft()
+    for eq_idx in dependents[var]:
+        eq_name, instr = instructions[eq_idx]
+        kind = instr[0]
+        if kind == "from":
+            _, dx, dy, src = instr  # type: ignore[misc]
+            src_s = str(src)
+            dx_i, dy_i = int(dx), int(dy)
+            if src_s in resolved and eq_name not in resolved:
+                p = resolved[src_s]
+                resolved[eq_name] = Point2D(p.x + dx_i, p.y + dy_i)
+                queue.append(eq_name)
+            elif eq_name in resolved and src_s not in resolved:
+                p = resolved[eq_name]
+                resolved[src_s] = Point2D(p.x - dx_i, p.y - dy_i)
+                queue.append(src_s)
+        elif kind == "between":
+            _, left, right = instr  # type: ignore[misc]
+            l_s, r_s = str(left), str(right)
+            known = (eq_name in resolved) + (l_s in resolved) + (r_s in resolved)
+            if known == 2:
+                if eq_name not in resolved:
+                    pl, pr = resolved[l_s], resolved[r_s]
+                    resolved[eq_name] = Point2D(
+                        (pl.x + pr.x) // 2, (pl.y + pr.y) // 2
+                    )
                     queue.append(eq_name)
-                elif eq_name in resolved and src_s not in resolved:
-                    p = resolved[eq_name]
-                    resolved[src_s] = Point2D(p.x - dx_i, p.y - dy_i)
-                    queue.append(src_s)
-            elif kind == "between":
-                _, left, right = instr  # type: ignore[misc]
-                l_s, r_s = str(left), str(right)
-                known = (eq_name in resolved) + (l_s in resolved) + (r_s in resolved)
-                if known == 2:
-                    if eq_name not in resolved:
-                        pl, pr = resolved[l_s], resolved[r_s]
-                        resolved[eq_name] = Point2D(
-                            (pl.x + pr.x) // 2, (pl.y + pr.y) // 2
-                        )
-                        queue.append(eq_name)
-                    elif l_s not in resolved:
-                        pe, pr = resolved[eq_name], resolved[r_s]
-                        resolved[l_s] = Point2D(2 * pe.x - pr.x, 2 * pe.y - pr.y)
-                        queue.append(l_s)
-                    else:
-                        pe, pl = resolved[eq_name], resolved[l_s]
-                        resolved[r_s] = Point2D(2 * pe.x - pl.x, 2 * pe.y - pl.y)
-                        queue.append(r_s)
+                elif l_s not in resolved:
+                    pe, pr = resolved[eq_name], resolved[r_s]
+                    resolved[l_s] = Point2D(2 * pe.x - pr.x, 2 * pe.y - pr.y)
+                    queue.append(l_s)
+                else:
+                    pe, pl = resolved[eq_name], resolved[l_s]
+                    resolved[r_s] = Point2D(2 * pe.x - pl.x, 2 * pe.y - pl.y)
+                    queue.append(r_s)
 ```
 
 Notice how Gemini handles `"between"` in reverse: if `eq_name` and one endpoint are known, it rearranges $2A = B + C$ into $B = 2A - C$ and pushes the newly solved variable onto a [`collections.deque`](https://docs.python.org/3/library/collections.html#collections.deque).

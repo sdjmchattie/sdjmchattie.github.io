@@ -12,7 +12,7 @@ tags:
   - Puzzles
 ---
 
-In the last [Sudoku Series blog post]({{< relref "08-02-sudoku-solver-single-candidate-rule" >}}) we implemented the single candidate rule.
+In the last [Sudoku Series blog post]({{< ref "08-02-sudoku-solver-single-candidate-rule" >}}) we implemented the single candidate rule.
 In this post, we will look at implementing both the naked pair rule and the naked triple rule.
 These are documented alongside more advanced rules on a [Mastering Sudoku website](https://masteringsudoku.com/sudoku-solving-techniques/).
 
@@ -210,8 +210,8 @@ We will need more advanced rules for those!
 
 So we've now got the ability to solve naked pairs and naked triples in puzzles.
 For a lot of puzzles you might find in newspapers, this may be all that's needed.
-But there is still one more simple rule set to apply before we get onto anything more complicated — the hidden pair and hidden triple.
+But there is still one more simple rule set to apply before we get onto anything more complicated: the hidden pair and hidden triple.
 
 Like the naked pair and naked triple we've worked on here, the hidden pair and hidden triple are effectively the same rule applied with different scope.
 We'll talk about it more when the next post comes out about it and see how we can implement it in our solver.
-Until then, I hope you're enjoying the series and please feel free to message me if you're building your own solver — I'd love to hear about it.
+Until then, I hope you're enjoying the series and please feel free to message me if you're building your own solver; I'd love to hear about it.

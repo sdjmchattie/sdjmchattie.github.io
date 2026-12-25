@@ -19,7 +19,7 @@ When your data stops fitting neatly into rows and tables, however, [document](ht
 - **Stay with relational SQL as your default:** [PostgreSQL](https://www.postgresql.org/), [MySQL](https://www.mysql.com/), and [Microsoft SQL Server](https://www.microsoft.com/en-us/sql-server) give you flexible joins, [ACID](https://en.wikipedia.org/wiki/ACID) reliability, and `jsonb` columns for occasional unstructured fields.
 - **Try a document store for nested objects:** [MongoDB](https://www.mongodb.com/), [Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/introduction), and [Amazon DocumentDB](https://aws.amazon.com/documentdb/) let you store and fetch a whole product or profile in one JSON document.
 - **Use a key-value store for instant temporary state:** [Valkey](https://valkey.io/), [Redis](https://redis.io/), and [Memcached](https://memcached.org/) keep caches, sessions, and counters in memory for sub-millisecond lookups.
-- **Pick a wide-column store for massive predictable feeds:** [Amazon DynamoDB](https://aws.amazon.com/dynamodb/), [Apache Cassandra](https://cassandra.apache.org/), and [ScyllaDB](https://www.scylladb.com/) handle huge write traffic when you always look up data by the same key.
+- **Pick a wide-column or predictable-key store for massive feeds:** [Apache Cassandra](https://cassandra.apache.org/) and [ScyllaDB](https://www.scylladb.com/) are true wide-column engines, whilst [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) (classified by AWS as a key-value and document store) shares the same predictable-key write-scaling trade-offs.
 - **Reach for a time-series database for streams of readings:** [TimescaleDB](https://www.timescale.com/), [InfluxDB](https://www.influxdata.com/), and [QuestDB](https://questdb.io/) compress timestamped metrics and clear out old history cleanly.
 {{< /tldr >}}
 
@@ -105,16 +105,18 @@ EXPIRE session:9f82a 1800
 
 # Add 25 points to a player's score and fetch the top three
 ZINCRBY leaderboard:daily 25 "usr_412"
-ZREVRANGE leaderboard:daily 0 2 WITHSCORES
+ZRANGE leaderboard:daily 0 2 REV WITHSCORES
 ```
 
+The [`ZRANGE ... REV WITHSCORES`](https://redis.io/docs/latest/commands/zrange/) syntax replaced the older `ZREVRANGE` command, which has been deprecated since Redis 6.2.
 Automatic expiry removes the need for a scheduled SQL `DELETE` job to clean up stale sessions.
 Keeping the leaderboard in an in-memory sorted set means fetching the top players stays instant without sorting a whole database table.
 
 ### Comparing the options: Redis, Valkey, and Memcached
 
 **[Redis](https://redis.io/)** made in-memory key-value stores famous by supporting helpful data structures (hashes, lists, sets, and sorted sets) alongside optional disk persistence.
-Its main caveat today is licensing: Redis moved away from its traditional permissive open-source licence in 2024, prompting many teams to check alternatives.
+Its main caveat today is licensing: Redis dropped its traditional permissive BSD licence in 2024, then added the copyleft [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html) as a third option alongside source-available terms in Redis 8 (May 2025), as detailed on the [Redis legal and licensing page](https://redis.io/legal/).
+That move restored an OSI-approved open-source option, though many teams still check permissive alternatives due to AGPLv3's network copyleft terms.
 
 **[Valkey](https://valkey.io/)** is the community-backed open-source fork of Redis created under the Linux Foundation with support from AWS, Google Cloud, and others.
 It works with existing Redis libraries out of the box whilst keeping an open-source BSD licence, making it a straightforward choice on managed platforms and self-hosted servers alike.
@@ -132,31 +134,33 @@ Because memory is far pricier than disk and you can't run ad-hoc searches across
 Imagine an application where millions of customers generate activity events all day long.
 Your main SQL database starts buckling under constant writes, yet your application only ever runs one query: "give me the 20 latest events for customer X".
 
-A [wide-column store](https://en.wikipedia.org/wiki/Wide-column_store) is built for exactly that trade-off.
+A [wide-column store](https://en.wikipedia.org/wiki/Wide-column_store) is built for exactly that trade-off (and I include key-value/document engines like DynamoDB here because they share the same predictable-key access pattern).
 Instead of letting you query any column freely like SQL, it organises data physically around the exact lookup key and sort order you specify up front, as shown in this Cassandra table:
 
 ```sql
 CREATE TABLE activity_feed (
     customer_id uuid,
-    created_at timestamp,
+    event_id timeuuid,
     action text,
     details text,
-    PRIMARY KEY (customer_id, created_at)
-) WITH CLUSTERING ORDER BY (created_at DESC);
+    PRIMARY KEY (customer_id, event_id)
+) WITH CLUSTERING ORDER BY (event_id DESC);
 
 -- Fetch the 20 most recent events for one customer
-SELECT created_at, action, details
+SELECT toTimestamp(event_id) AS created_at, action, details
 FROM activity_feed
 WHERE customer_id = 550e8400-e29b-41d4-a716-446655440000
 LIMIT 20;
 ```
 
+Using a [`timeuuid`](https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html) clustering key instead of a plain `timestamp` keeps events time-ordered whilst preventing silent overwrites when two events land in the same millisecond, and [`toTimestamp()`](https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html) extracts the embedded time on read.
+For very busy customers, you'll also want to add a time bucket (such as `event_month`) to the partition key so a single partition cannot grow without bound.
 Because every event for a customer sits together on disk sorted newest-first, this lookup stays consistently fast whether you have ten thousand rows or ten billion.
 The catch is rigidity: if someone later asks for "all customers who clicked `checkout` yesterday", you can't easily run that query without adding another table shaped for that access pattern.
 
 ### Comparing the options: Amazon DynamoDB, Apache Cassandra, and ScyllaDB
 
-**[Amazon DynamoDB](https://aws.amazon.com/dynamodb/)** offers this predictable-key scaling as a serverless AWS service with zero server management.
+**[Amazon DynamoDB](https://aws.amazon.com/dynamodb/)** offers this predictable-key scaling as a serverless AWS service with zero server management (though AWS officially classifies DynamoDB as a key-value and document database rather than a wide-column store).
 As I covered in [Why DynamoDB Feels Magical Until You Learn the Trade-Offs]({{< ref "05-09-choosing-dynamodb-in-aws" >}}), it delivers single-digit millisecond speed at virtually any scale, provided you commit to your query patterns early and accept tight AWS coupling.
 
 **[Apache Cassandra](https://cassandra.apache.org/)** is an open-source distributed database built so no single server is a bottleneck or single point of failure.
@@ -221,7 +225,7 @@ Here's a quick rule of thumb when weighing your options:
 - **Stick with relational SQL** (`PostgreSQL`, `MySQL`, `SQL Server`) for core business records, multi-table joins, transactions, and evolving reporting needs.
 - **Choose a document store** (`MongoDB`, `Cosmos DB`, `DocumentDB`) when records are self-contained nested objects read and saved as one unit.
 - **Add a key-value store** (`Valkey`, `Redis`, `Memcached`) when you need sub-millisecond in-memory speed for caches, sessions, locks, or counters.
-- **Choose a wide-column store** (`DynamoDB`, `Cassandra`, `ScyllaDB`) when massive write scale matters more than flexible queries and you already know your lookup keys.
+- **Choose a wide-column or predictable-key store** (`Cassandra`, `ScyllaDB`, or key-value/document `DynamoDB`) when massive write scale matters more than flexible queries and you already know your lookup keys.
 - **Choose a time-series database** (`TimescaleDB`, `InfluxDB`, `QuestDB`) when endless streams of timestamped readings need heavy compression, time-window rollups, and fast expiry.
 
 Most teams get surprisingly far with one solid SQL database and an in-memory cache, adding specialist engines only once a concrete bottleneck appears.

@@ -23,11 +23,11 @@ Claude delivered a delightful, authentic retro game in a single monolithic scrip
 {{< /tldr >}}
 
 If you grew up with a DOS machine in the early 1990s, there is a good chance you remember Gorillas.
-Two apes perched on rooftops, hurling explosive bananas across a city skyline — it shipped free with QBasic and it was many people's first taste of programming a game, or at least playing one they could peek inside.
+Two apes perched on rooftops, hurling explosive bananas across a city skyline: it shipped free with QBasic and it was many people's first taste of programming a game, or at least playing one they could peek inside.
 I thought it would make the perfect test for a question I have been wanting to answer: what happens when you hand two of the most capable agentic coding tools the exact same brief and step back?
 
-In my recent [Sudoku solver post]({{< relref "02-21-sudoku-solver-nishio-rule" >}}) I mentioned that I had been using Claude Code and planned to write about it.
-And in my [Advent of Code 2025 retrospective]({{< relref "12-18-aoc-2025-python-retrospective" >}}) I speculated about OpenAI's Codex as a tool for writing whole applications.
+In my recent [Sudoku solver post]({{< ref "02-21-sudoku-solver-nishio-rule" >}}) I mentioned that I had been using Claude Code and planned to write about it.
+And in my [Advent of Code 2025 retrospective]({{< ref "12-18-aoc-2025-python-retrospective" >}}) I speculated about OpenAI's Codex as a tool for writing whole applications.
 This post delivers on both of those promises.
 
 ## What Is The Gorillas Game?
@@ -39,7 +39,7 @@ Wind affects the trajectory, buildings get destroyed on impact, and the first pl
 If you have never played it, or if you just want a hit of nostalgia, you can [play the original in your browser](https://classicreload.com/play/qbasic-gorillas.html).
 
 It makes a surprisingly good benchmark for agentic coding tools.
-The scope is well defined, but the implementation touches physics, collision detection, procedural generation, turn-based game logic, and user input — enough complexity to reveal how each tool thinks without being an open-ended project.
+The scope is well defined, but the implementation touches physics, collision detection, procedural generation, turn-based game logic, and user input: enough complexity to reveal how each tool thinks without being an open-ended project.
 
 ## The Experiment
 
@@ -63,7 +63,7 @@ You can find the full session transcripts and all source code in the [comparison
 - [Codex's Gorillas](https://stuart.mchattie.net/claude-code-vs-codex/codex/)
 - [Claude Code's Gorillas](https://stuart.mchattie.net/claude-code-vs-codex/claude-code/)
 
-I would encourage you to try both before reading on — it is interesting to form your own impressions first.
+I would encourage you to try both before reading on; it is interesting to form your own impressions first.
 
 ## How Each Tool Approached Clarification
 
@@ -81,7 +81,7 @@ The trade-off is that Codex's later questions may have been influenced by assump
 
 Claude Code presented all nine of its clarifying questions in a single batch.
 You answer everything up front, and then the tool goes away and builds.
-It is efficient — there is minimal back-and-forth — but it also means you are committing to a full specification before seeing any output.
+It is efficient (there is minimal back-and-forth), but it also means you are committing to a full specification before seeing any output.
 
 ## Architectural Choices
 
@@ -103,7 +103,7 @@ Claude Code's monolith is simpler to read and debug.
 Codex used Godot's `RigidBody2D` node with wind applied as a continuous physical force.
 This gets wind behaviour for free from the engine, but the projectile moves much faster than the original game and the arc feels less deliberate.
 
-Claude Code used parametric equations to calculate the banana's trajectory — essentially hand-rolled physics that produces a smooth, deterministic arc.
+Claude Code used parametric equations to calculate the banana's trajectory, essentially hand-rolled physics that produces a smooth, deterministic arc.
 
 ### Collision detection
 
@@ -138,7 +138,7 @@ Both were fixed after I pointed them out to Codex, and to its credit it resolved
 
 Claude Code's game worked on the first run.
 One bug did surface later: when a gorilla is hit, it disappears as part of the win screen but never reappears.
-The invisible gorilla can still throw bananas and be struck in the next round — you just cannot see where it is.
+The invisible gorilla can still throw bananas and be struck in the next round; you just cannot see where it is.
 That makes aiming in subsequent rounds a guessing game, which is a genuine gameplay problem even if the mechanics still work underneath.
 
 More moving parts means more surface area for bugs.
@@ -172,7 +172,7 @@ It captures the nostalgia of the original in a way that Codex's version simply d
 
 For this particular experiment, Claude Code was the more impressive result.
 It delivered a faithful, playable recreation from fewer inputs, with the retro look and feel nailed from the start.
-The monolithic approach suited a project of this scope perfectly — there was no need for the architectural overhead that Codex introduced.
+The monolithic approach suited a project of this scope perfectly; there was no need for the architectural overhead that Codex introduced.
 
 Codex's architecture was more sophisticated and production-minded, and in a larger project that modularity would be valuable.
 But the actual game experience fell short of the original.
@@ -184,16 +184,16 @@ It did not narrate every decision, but by the time it finished I felt I understo
 With Codex, I spent a long time studying the output before I could get to grips with how the project was structured, and I had to explicitly ask it to explain parts of what it had built.
 When you are the one responsible for the code, that clarity matters.
 
-Both tools were running their respective providers' latest models — Opus 4.6 for Claude Code and gpt-5.3-codex for Codex — at a medium effort level, so this was a fair head-to-head.
+Both tools were running their respective providers' latest models (Opus 4.6 for Claude Code and gpt-5.3-codex for Codex) at a medium effort level, so this was a fair head-to-head.
 Based on that comparison, Claude Code's approach of getting it right the first time was more valuable than Codex's approach of building for the future.
 
 ## Wrapping Up
 
 The fact that both tools produced a fully playable game from a single natural-language prompt is remarkable, regardless of the differences between them.
-We are at a point where you can describe a game you remember from 1991 and have working code in minutes.
-The question is no longer whether these tools can build software — it is how they build it, and which trade-offs suit your needs.
+These tools have reached a point where you can describe a game you remember from 1991 and have working code in minutes.
+The question is no longer whether these tools can build software: it is how they build it, and which trade-offs suit your needs.
 
-If you would like to get started with Claude Code yourself, I will be publishing a tips and tricks post soon — keep an eye on the [Agentic AI]({{< ref "/tags/agentic-ai" >}}) tag.
+If you would like to get started with Claude Code yourself, I will be publishing a tips and tricks post soon; keep an eye on the [Agentic AI]({{< ref "/tags/agentic-ai" >}}) tag.
 In the meantime, I would encourage you to [play both versions](https://github.com/sdjmchattie/claude-code-vs-codex) and see which one brings back the nostalgia for you.
 
 Happy coding!
