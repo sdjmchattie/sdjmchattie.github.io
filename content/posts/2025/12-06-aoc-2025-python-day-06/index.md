@@ -143,7 +143,7 @@ def part2(input: PuzzleInput) -> None:
 - `"".join(line[:-1]).strip()` takes the full column except the last row which could contain the operator, and strips padding to produce the column’s numeric string.
 - If that string is empty, we have reached a separator column, so the current problem is finalised.
 - If the bottom cell of a column is not a space, it must be the operator for the current problem, so we capture it.
-- Otherwise, the assembled `val_str` is a valid integer column and is appended to the list of values for the current problem.
+- For every non-empty column, including the one containing the operator, the assembled `val_str` is parsed as an integer and appended to `values`.
 - A trailing blank column was added in line 2 and forces the final problem to be flushed without special-casing the loop end.
 
 The same `_solve` function then evaluates each reconstructed problem and sums the results.
