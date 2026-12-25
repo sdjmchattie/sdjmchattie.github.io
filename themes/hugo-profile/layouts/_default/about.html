@@ -1,9 +1,6 @@
 {{ define "head" }}
 <meta name="description" content="{{ .Description }}">
 <link rel="stylesheet" href="{{.Site.Params.staticPath}}/css/about.css">
-
-<!-- fontawesome -->
-<script defer src="{{.Site.Params.staticPath}}/fontawesome-6/all-6.4.2.js"></script>
 {{ end }}
 
 {{ define "title" }}
@@ -32,7 +29,7 @@
                                 {{ range .Params.socialLinks.fontAwesomeIcons }}
                                 <li class="list-inline-item text-center">
                                     <a href="{{ .url }}" target="_blank">
-                                        <i class="{{ .icon }}"></i>
+                                        {{ partial "icon.html" .icon }}
                                     </a>
                                 </li>
                                 {{ end }}
@@ -60,8 +57,8 @@
             </div>
         </div>
     </div>
-    <button class="p-2 px-3" onclick="topFunction()" id="topScroll">
-        <i class="fas fa-angle-up"></i>
+    <button class="p-2 px-3" onclick="topFunction()" id="topScroll" aria-label="Scroll to top">
+        {{ partial "icon.html" "fas fa-angle-up" }}
     </button>
 </section>
 
