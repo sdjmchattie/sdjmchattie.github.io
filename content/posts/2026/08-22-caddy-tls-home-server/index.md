@@ -74,7 +74,8 @@ Forward WAN Port 80 to LAN Port 80 on your Raspberry Pi.
 Forward WAN Port 443 to LAN Port 443 on your Raspberry Pi.
 
 Port 80 is essential because Caddy uses it to complete [Let's Encrypt HTTP-01 challenge](https://letsencrypt.org/docs/challenge-types/#http-01-challenge) checks, which automatically prove domain ownership.
-Port 443 handles your encrypted HTTPS traffic and allows Caddy to redirect plain HTTP attempts to secure connections seamlessly.
+It also lets Caddy redirect plain HTTP requests to secure HTTPS connections seamlessly.
+Port 443 handles your encrypted HTTPS traffic.
 
 ## Step 4: Configure the Caddyfile
 
