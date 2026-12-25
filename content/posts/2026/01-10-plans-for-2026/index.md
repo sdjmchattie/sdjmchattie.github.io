@@ -67,7 +67,7 @@ Mostly they should be simple updates of what I've done and how it's going.
 
 I have a vast board game collection and feel it would be good to cover a quick how-to-play guide on some of the best ones.
 Alongside this guide, I will write about my own experiences with the game and how I rate it.
-It's worth noting that my preferences for games may not align with yours, but if you're reading my blog because of my technical content, I expect our preferences align.
+It's worth noting that my preferences for games may not align with yours, but if you're reading my blog because of my technical content, I expect your preferences match mine.
 
 ### Playing card game guides
 
@@ -78,7 +78,7 @@ I will be covering one, two and multi-player games as I learn and try them out.
 
 ## Technical Roadmap
 
-### Writing Up The Apple Reminders Plugin For TRMNL
+### Writing up the Apple Reminders plugin for TRMNL
 
 When TRMNL was a new piece of hardware, the ecosystem was new and they were looking for people to build plugins for the device.
 I ordered a TRMNL, but later cancelled my order because I was impatient.

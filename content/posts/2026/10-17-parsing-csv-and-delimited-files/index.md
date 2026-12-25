@@ -21,7 +21,7 @@ Rolling your own CSV parser almost always introduces silent data corruption and 
 - **Pass file streams directly:** Avoid reading line-by-line before parsing; quoted fields often span multiple physical lines, and pre-splitting shatters row boundaries.
 - **Strip invisible byte order marks:** Use Python's `utf-8-sig` encoding to prevent hidden [byte order marks](https://en.wikipedia.org/wiki/Byte_order_mark) (`\ufeff`) from corrupting your first column header.
 - **Sniff external dialects:** Do not assume commas; continental European tools export semicolon delimiters to avoid clashing with decimal commas.
-- **Sanitise against formula injection:** Prefix cells beginning with `=`, `+`, `-`, `@`, or `|` with a single quote before exporting to spreadsheet users to protect against [formula injection](https://owasp.org/www-community/attacks/CSV_Injection).
+- **Sanitise against formula injection:** Prefix untrusted string cells beginning with `=`, `+`, `-`, `@`, `|`, `\t`, or `\r` with a single quote before exporting to spreadsheet users to protect against [formula injection](https://owasp.org/www-community/attacks/CSV_Injection).
 {{< /tldr >}}
 
 Every software engineer has, at some point, written a CSV parser in a single line of code.
@@ -78,7 +78,7 @@ id,comment,author
 42,"The customer said, ""Please expedite this order immediately.""","Support Team"
 ```
 
-If you attempt to parse this line using standard string manipulation or simple regular expressions, the doubled quotes will confuse your logic:
+A regular expression can split that single line into three tokens, because doubled quotes remain balanced inside the quoted field:
 
 ```python
 import re
@@ -88,9 +88,10 @@ raw_line = '42,"The customer said, ""Please expedite this order immediately.""",
 # Naive regex attempting to split on commas outside quotes
 naive_tokens = re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)', raw_line)
 print(naive_tokens)
+# Result: ['42', '"The customer said, ""Please expedite this order immediately."""', '"Support Team"']
 ```
 
-While regular expressions can theoretically tokenise simple cases, they quickly degrade into unreadable, fragile patterns when dealing with escaped quotes at field boundaries.
+However, it leaves the surrounding quotation marks and doubled quotes (`""`) untouched, fails on multiline quoted fields because it operates on one line at a time, and quickly degrades into fragile logic on malformed inputs.
 Rather than crafting complex regular expressions, rely on Python's built-in [`csv` module](https://docs.python.org/3/library/csv.html), which implements an RFC 4180-compliant state machine:
 
 ```python
@@ -141,13 +142,13 @@ The parser operates as a character-level stream, consuming physical lines until 
 import csv
 
 # Robust handling of multiline records
-with open("feedback.csv", "r", encoding="utf-8") as handle:
+with open("feedback.csv", "r", encoding="utf-8", newline="") as handle:
     reader = csv.reader(handle)
     for record in reader:
         print(f"Record ID: {record[0]}, Column Count: {len(record)}")
 ```
 
-By allowing the parser to control stream reading, multiline fields remain intact, and record boundaries are preserved.
+By passing `newline=""` as required by Python's [`csv` module documentation](https://docs.python.org/3/library/csv.html#id3), the file object leaves embedded newlines untouched so the CSV parser can preserve multiline fields and record boundaries.
 
 ## The Ghost in the Header: Byte Order Marks
 
@@ -190,7 +191,7 @@ Whenever you ingest CSV files that might originate from Windows or spreadsheet s
 
 ```python
 # The 'utf-8-sig' codec automatically detects and removes the BOM
-with open("excel_export.csv", "r", encoding="utf-8-sig") as handle:
+with open("excel_export.csv", "r", encoding="utf-8-sig", newline="") as handle:
     reader = csv.DictReader(handle)
     for row in reader:
         print(row["id"], row["name"])
@@ -215,13 +216,13 @@ If your ingestion service must accept arbitrary delimited files from external cl
 import csv
 
 def inspect_and_parse(file_path: str):
-    with open(file_path, "r", encoding="utf-8-sig") as handle:
+    with open(file_path, "r", encoding="utf-8-sig", newline="") as handle:
         # Read a representative sample of the file to determine its dialect
         sample = handle.read(4096)
         handle.seek(0)
         
         try:
-            dialect = csv.Sniffer().sniff(sample, delimiters=[",", ";", "\t", "|"])
+            dialect = csv.Sniffer().sniff(sample, delimiters=",;\t|")
             has_header = csv.Sniffer().has_header(sample)
         except csv.Error:
             # Fall back to standard Excel RFC 4180 format if sniffing fails
@@ -247,7 +248,7 @@ import csv
 import logging
 
 def parse_safely(file_path: str):
-    with open(file_path, "r", encoding="utf-8-sig") as handle:
+    with open(file_path, "r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.reader(handle)
         header = next(reader, None)
         if not header:
@@ -278,7 +279,7 @@ While parsing bugs cause operational headaches, exporting CSV files introduces a
 
 Many business applications allow users to export data to CSV so that managers can analyse results in Microsoft Excel, LibreOffice Calc, or Google Sheets.
 Spreadsheet software does not merely display text; it actively evaluates formulas.
-If any cell starts with certain operational characters, specifically `=`, `+`, `-`, `@`, or a pipe (`|`), the spreadsheet interpreter treats the cell content as executable code upon opening.
+If any cell starts with certain operational characters, specifically `=`, `+`, `-`, `@`, a pipe (`|`), a tab (`\t`), or a carriage return (`\r`), the spreadsheet interpreter can treat the cell content as executable code upon opening.
 
 Consider an application where a malicious user registers an account with the following username:
 
@@ -304,22 +305,29 @@ To prevent spreadsheet tools from interpreting untrusted cell data as executable
 
 ```python
 import csv
+import re
+from typing import Any
 
-DANGEROUS_PREFIXES = ("=", "+", "-", "@", "|", "\t")
+DANGEROUS_PREFIXES = ("=", "+", "-", "@", "|", "\t", "\r")
+NUMERIC_PATTERN = re.compile(r"^-?\d+(?:\.\d+)?$")
 
-def sanitise_for_csv(value: str) -> str:
+def sanitise_for_csv(value: Any) -> Any:
     """Prepend a single quote to neutralise spreadsheet formula triggers."""
     if not isinstance(value, str):
         return value
-        
+
+    # Preserve plain negative numeric strings (such as "-42.50") as numbers
+    if NUMERIC_PATTERN.fullmatch(value):
+        return value
+
     # Check if the text starts with a formula trigger
     if value.startswith(DANGEROUS_PREFIXES):
         # Prepending an apostrophe forces spreadsheet tools to treat the cell as raw text
         return f"'{value}"
-        
+
     return value
 
-def export_users_safely(output_path: str, users: list[dict]):
+def export_users_safely(output_path: str, users: list[dict[str, Any]]) -> None:
     fieldnames = ["id", "username", "email"]
     
     with open(output_path, "w", newline="", encoding="utf-8-sig") as handle:
@@ -334,6 +342,7 @@ def export_users_safely(output_path: str, users: list[dict]):
 ```
 
 Prepending a single quote (`'`) instructs Excel and Calc to render the remaining text as an invariant string literal, completely disarming the formula parser.
+Including `\r` catches carriage-return-prefixed payloads, whilst exempting plain numeric strings stops negative values like `"-42.50"` from being turned into text cells.
 
 ## Memory Safety: Streaming Large Datasets
 
@@ -358,7 +367,7 @@ import csv
 
 def stream_records(file_path: str):
     """Process files of arbitrary size with constant memory overhead."""
-    with open(file_path, "r", encoding="utf-8-sig") as handle:
+    with open(file_path, "r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         for row in reader:
             # Each row is yielded, processed, and garbage-collected in turn

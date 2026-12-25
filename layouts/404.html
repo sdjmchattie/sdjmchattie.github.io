@@ -1,0 +1,19 @@
+{{ define "head" }}
+<meta name="description" content="{{ .Site.Params.description }}">
+{{ end }}
+
+{{ define "title" }}
+{{ .Site.Title }} | {{ .Site.Params.terms.pageNotFound | default "404 page not found" }}
+{{ end }}
+
+{{ define "main" }}
+<div class="container py-5 text-center">
+    <img src="{{ .Site.Params.staticPath }}/404.png" alt='{{ .Site.Params.terms.pageNotFound | default "404 page not found" }}' class="img-fluid" width="40%">
+    <h1>{{ .Site.Params.terms.pageNotFound | default "404 page not found" }}</h1>
+    <p class="mt-3">Sorry, the page you are looking for could not be found.</p>
+    <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+        <a href="{{ "/" | relURL }}" class="btn btn-outline-primary">Back to Home</a>
+        <a href="{{ "/posts/" | relURL }}" class="btn btn-outline-secondary">Browse Blog Posts</a>
+    </div>
+</div>
+{{ end }}

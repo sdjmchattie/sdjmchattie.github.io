@@ -46,7 +46,7 @@ In this guide, I explore the layers of complexity behind building an in-memory c
 To see why rolling your own cache is hazardous, consider the classic implementation that many developers write early in their careers.
 
 ```python
-_cache: dict[tuple, object] = {}
+_cache: dict[int, dict] = {}
 
 def fetch_user_profile(user_id: int) -> dict:
     if user_id not in _cache:
@@ -81,7 +81,7 @@ However, implementing an LRU policy introduces strict algorithmic constraints: l
 
 ## Building an LRU Cache from Scratch
 
-When developers first attempt to implement an LRU cache, they often reach for a familiar data structure: a standard list.
+When developers first attempt to implement an LRU cache, they often reach for a familiar data structure: a standard [list](https://docs.python.org/3/tutorial/datastructures.html).
 
 ### The linear scan trap
 
@@ -118,7 +118,7 @@ Each node tracks its key, its stored value, and pointers to its preceding and su
 
 To eliminate fiddly `None` pointer checks when updating the list boundaries, you establish two sentinel nodes: a dummy `head` and a dummy `tail`.
 
-```
+```text
   [Head Sentinel] <---> [Most Recent Node] <---> [Least Recent Node] <---> [Tail Sentinel]
 ```
 
@@ -221,8 +221,9 @@ hash(1) == hash(1.0) == hash(True)  # Evaluates to True
 1 == 1.0 == True                    # Evaluates to True
 ```
 
-If your cache key is derived naively from function arguments, calling `fetch_report(1)` will produce an entry that is immediately overwritten by `fetch_report(1.0)` or `fetch_report(True)`.
-Unless your cache key includes explicit type metadata alongside values, one data type will silently corrupt the cached result for another.
+If your cache key is derived naively from function arguments, calling `fetch_report(1)` caches an entry that later triggers a cache hit for `fetch_report(1.0)` or `fetch_report(True)`.
+Instead of running the function again or overwriting the entry, the cache silently returns the wrong type's cached result.
+Unless your cache key includes explicit type metadata alongside values, one argument type will silently serve the wrong cached result for another.
 
 ### Argument ordering and unhashable parameters
 
@@ -237,7 +238,7 @@ Generating a reliable cache key requires sorting keyword arguments, canonicalisi
 ### Concurrency and thread safety
 
 Modern web frameworks handle requests across multiple threads or asynchronous worker pools.
-Our `ManualLRUCache` class is completely unsafe in a multithreaded environment.
+This `ManualLRUCache` class is completely unsafe in a multithreaded environment.
 
 Consider what happens when Thread A and Thread B call `put()` at the exact same millisecond:
 
@@ -329,7 +330,7 @@ As detailed in the official [`functools.lru_cache` documentation](https://docs.p
 Setting `maxsize=128` (the default) bounds memory predictably.
 In Python 3.9+, if you genuinely want unbounded caching without eviction overhead, you can use [`functools.cache`](https://docs.python.org/3/library/functools.html#functools.cache), which is equivalent to `lru_cache(maxsize=None)`.
 - **`typed=False`:** By default, arguments of different types with equal values are treated as the same key (e.g., `3` and `3.0`).
-Setting `typed=True` forces the cache to categorise arguments of different types separately, neatly solving the type confusion bug we explored earlier.
+Setting `typed=True` forces the cache to categorise arguments of different types separately, neatly solving the type confusion bug explored earlier.
 
 ```python
 @functools.lru_cache(maxsize=256, typed=True)

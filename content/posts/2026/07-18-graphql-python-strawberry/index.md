@@ -23,7 +23,7 @@ Strawberry brings modern Python type hints and dataclasses to GraphQL schemas, d
 {{< /tldr >}}
 
 Connecting client applications to database records requires a clear, reliable communication contract.
-For years, Representative State Transfer (REST) has served as the default architecture for modern web applications.
+For years, Representational State Transfer (REST) has served as the default architecture for modern web applications.
 If you read my previous guide, [Building Modern APIs with FastAPI and Python]({{< ref "06-13-building-apis-with-fastapi" >}}), you saw how easy it is to define clear routes and return structured Pydantic models.
 However, as client interfaces grow more complex, the rigid response shapes of REST can introduce development friction and performance bottlenecks.
 

@@ -25,7 +25,7 @@ Executing independent LLM tasks sequentially introduces unnecessary latency into
 Real-world agents rarely do one thing at a time.
 They fetch data from multiple sources, run independent checks in parallel, and combine the results before moving on.
 [LangGraph](https://www.langchain.com/langgraph) supports this natively with concurrent nodes, but there is a subtle catch when those nodes all write to the same piece of state.
-In this post we will explore how concurrency works, what goes wrong when you are not careful, and how reducers fix it.
+In this post, I'll explore how concurrency works, what goes wrong when you're not careful, and how reducers fix it.
 
 This is part of a series of posts on LangGraph.
 If you are new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
@@ -79,8 +79,8 @@ If a node has multiple outgoing edges to nodes that have no dependency on each o
 
 ## The Problem: Overwriting State Keys
 
-Let's build a concrete example to see what can go wrong.
-We will create two concurrent nodes that each write a summary string to the same state key.
+Here's a concrete example showing what can go wrong.
+You'll create two concurrent nodes that each write a summary string to the same state key.
 
 ```python
 from typing import TypedDict
@@ -142,7 +142,7 @@ With this definition, when a node returns `{"summaries": ["some text"]}`, LangGr
 Instead it calls `operator.add(existing_list, new_list)` to concatenate the new items onto the existing ones.
 Both concurrent nodes can now write to `summaries` and both results will be preserved.
 
-Let's update our earlier example to use a reducer:
+Update the earlier example to use a reducer:
 
 ```python
 import operator
@@ -186,7 +186,7 @@ For example, you could write a custom reducer that deduplicates items, merges di
 
 ## A Practical Example
 
-Let's bring everything together with a more realistic graph.
+Here's everything brought together in a more realistic graph.
 An agent takes a city name, concurrently fetches a weather summary and a tourist attractions summary, then a final node combines them into a travel brief.
 
 ```python

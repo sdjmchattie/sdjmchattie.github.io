@@ -174,9 +174,14 @@ function applyRemoteDeltas(localStore, remoteDeltas):
         existing = localStore.findById(delta.entity_id)
 
         if not existing:
-            # If the record is unknown and the delta is not a deletion, insert it
-            if delta.op != "tombstone":
+            if delta.op == "tombstone":
+                # Persist unknown tombstones so late inserts cannot resurrect deleted records
+                localStore.insertTombstone(delta.entity_id, delta.version)
+            elif delta.op == "insert":
                 localStore.insert(delta.entity_id, delta.data, delta.version)
+            elif delta.op == "update":
+                # Buffer or request a full snapshot, since update deltas only carry a patch
+                localStore.queuePendingPatch(delta.entity_id, delta.patch, delta.version)
             continue
 
         # If incoming change is older than or equal to local version, ignore it
@@ -192,7 +197,7 @@ function applyRemoteDeltas(localStore, remoteDeltas):
             localStore.update(delta.entity_id, mergedData, delta.version)
 ```
 
-By applying granular field-level patches and checking monotonic version numbers, clients merge concurrent changes without overwriting sibling records or losing updates.
+By persisting tombstones even for unseen records, handling `"insert"` (`delta.data`) and `"update"` (`delta.patch`) separately, and checking monotonic version numbers, clients merge concurrent changes without resurrecting deletions or losing updates.
 
 ## Food for Thought: Two Distributed Puzzles
 

@@ -190,7 +190,7 @@ Based on that comparison, Claude Code's approach of getting it right the first t
 ## Wrapping Up
 
 The fact that both tools produced a fully playable game from a single natural-language prompt is remarkable, regardless of the differences between them.
-We are at a point where you can describe a game you remember from 1991 and have working code in minutes.
+These tools have reached a point where you can describe a game you remember from 1991 and have working code in minutes.
 The question is no longer whether these tools can build software: it is how they build it, and which trade-offs suit your needs.
 
 If you would like to get started with Claude Code yourself, I will be publishing a tips and tricks post soon; keep an eye on the [Agentic AI]({{< ref "/tags/agentic-ai" >}}) tag.

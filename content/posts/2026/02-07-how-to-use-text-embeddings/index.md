@@ -22,14 +22,14 @@ Generating and comparing embeddings locally with open Python libraries unlocks p
 {{< /tldr >}}
 
 Embeddings let software work with meaning rather than just matching words, so you can search by intent, find related content, and give LLMs the right context to answer questions.
-In this post we will start from first principles, show what these vectors actually are, explain their useful properties, and then generate and search them locally in Python using small open models, with a worked cosine similarity example you can turn into a graphic.
+In this post, I'll start from first principles, show what these vectors actually are, explain their useful properties, and then generate and search them locally in Python using small open models, with a worked cosine similarity example you can turn into a graphic.
 
 ## What Are Text Embeddings?
 
 A text embedding is a piece of text projected into a high-dimensional latent space and represented as a vector of numbers.
 Texts with similar meaning end up close together in this space, which unlocks similarity search, clustering, and retrieval.
 Transformers make this possible by processing whole sequences with attention and adding a positional encoding vector to each token embedding so that order still matters.
-The encoder returns a vector per token and we pool those into a single sentence or document embedding for tasks like search and retrieval.
+The encoder returns a vector per token, and those are pooled into a single sentence or document embedding for tasks like search and retrieval.
 Models like GPT use this Transformer attention system when processing user requests, and the T in GPT refers to the Transformer architecture.
 
 ### What features do these vectors have?
@@ -123,7 +123,7 @@ You should see plant biology sentences rise to the top because the query and tho
 
 ## How Cosine Similarity Compares Vectors
 
-If we think of vectors as high-dimensional arrows, each one starts at a common origin and points in a particular direction.
+If you think of vectors as high-dimensional arrows, each one starts at a common origin and points in a particular direction.
 The arrow’s length (its magnitude) mostly reflects how big or wordy a message is, while the direction carries the meaning captured by the embeddings model.
 Cosine similarity deliberately downplays length and focuses almost entirely on direction.
 Two arrows of very different lengths can still be considered highly similar if they point the same way, because they’re expressing the same idea.
@@ -150,4 +150,4 @@ That’s why cosine similarity works so well for text and embeddings: it compare
 Embeddings map text into a vector space where meaning is measurable, which lets you retrieve relevant content by intent rather than keywords.
 You have seen what these vectors are, why they are useful, and how to generate and search them locally with a couple of small models.
 Try the examples with your own sentences, swap in the multilingual model when needed, and experiment with different queries to see how the space behaves.
-In an upcoming post we will add data to a vector database for a RAG system over a document and we will use an [OpenAI](https://openai.com/) embeddings model for that.
+In an upcoming post, I'll add data to a vector database for a RAG system over a document and use an [OpenAI](https://openai.com/) embeddings model for that.

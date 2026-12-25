@@ -139,7 +139,7 @@ You can switch to a pre-made theme after this is set up by looking for it on the
 The default theme contains some content in the `content` directory.
 Basically, think of themes as a base level of content and layouts etc for your site and then you put your real content outside your theme.
 
-When you run `hugo server --buildDrafts`, a new site will be served on your local machine and you can access it by going to [http://localhost:1313](http://localhost:1313).
+When you run `hugo server --buildDrafts`, a new site will be served on your local machine and you can access it by going to `http://localhost:1313`.
 It won't look pretty just yet as we've not used a proper theme for this process and you should pick a theme you like and apply it by placing it in the `themes` folder then setting its name in the `hugo.toml` config file.
 
 ### Get GitHub hosting your new site
@@ -259,7 +259,7 @@ git push origin main
 ```
 
 Assuming all went well, you can also now see your files on the GitHub webpage for your repository under the Code tab.
-The action you defined will be running and, when it finishes, your website will be visible at [https://your_username.github.io](https://your_username.github.io).
+The action you defined will be running and, when it finishes, your website will be visible at `https://your_username.github.io`.
 
 ## Wrapping up
 

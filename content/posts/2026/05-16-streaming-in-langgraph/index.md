@@ -84,7 +84,7 @@ app = builder.compile()
 
 Notice that the LLM is initialised with `streaming=True`.
 That flag tells the model provider to send tokens incrementally rather than waiting for the full response.
-It doesn't change how `invoke()` behaves at the graph level, but it's essential for the `messages` streaming mode we'll use later.
+It doesn't change how `invoke()` behaves at the graph level, but it's essential for the `messages` streaming mode coming up next.
 
 If you call `app.invoke({"topic": "LangGraph streaming"})`, you get back the completed state with both `research` and `summary` filled in.
 Nothing appears until the entire graph finishes.
@@ -96,7 +96,7 @@ LangGraph supports several streaming modes that you select by passing `stream_mo
 The three you'll use most often are `updates`, `messages`, and `custom`.
 There are also modes called `values`, `debug`, and others, but these three cover the vast majority of real applications.
 
-Here's a quick summary before we dive into each one.
+Here's a quick summary before diving into each one.
 
 - **`updates`**: yields the state changes produced by each node as it finishes.
 - **`messages`**: yields LLM tokens one at a time as the model generates them.
@@ -123,7 +123,7 @@ for chunk in app.stream(
 
 Running this, you'd see something like:
 
-```
+```text
 --- Node 'research_topic' finished ---
   research: LangGraph is a framework built on top of LangChain that enables developers to create stateful, multi-actor ...
 
@@ -160,11 +160,11 @@ First, the stream yields a tuple of `(message_chunk, metadata)` rather than a pl
 The `message_chunk` is an `AIMessageChunk` object whose `.content` attribute holds the text fragment.
 The `metadata` dictionary tells you which node produced the token via the `langgraph_node` key, plus other context like the LLM invocation ID.
 
-Second, we filter on `metadata["langgraph_node"]` to only print tokens from the `write_summary` node.
+Second, you filter on `metadata["langgraph_node"]` to only print tokens from the `write_summary` node.
 Without this filter, you'd see tokens from both the research node and the summary node interleaved in the output.
 In a real application, you might want to show research tokens in a collapsible panel and summary tokens in the main chat area.
 
-Third, we check `message_chunk.content` because the stream occasionally emits metadata chunks with empty content.
+Third, you check `message_chunk.content` because the stream occasionally emits metadata chunks with empty content.
 Skipping those avoids printing blank lines.
 
 This mode only works when the underlying LLM is configured for streaming.

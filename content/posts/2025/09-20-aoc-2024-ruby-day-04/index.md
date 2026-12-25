@@ -15,11 +15,11 @@ tags:
 Day 4 of Advent of Code 2024 turns a simple word search into a neat grid‑traversal exercise, and my Ruby solution keeps it readable, fast, and precise.
 This post explains the requirements for both parts, then walks through how the code solves them, including how diagonals and boundaries are handled.
 If you want to browse the rest of my Advent of Code write‑ups, head over to the tag page at [Advent of Code]({{< ref "/tags/advent-of-code" >}}).
-You can also dive straight into the full source for every day at https://github.com/sdjmchattie/AdventOfCode2024.
+You can also dive straight into the full source for every day at [AdventOfCode2024 on GitHub](https://github.com/sdjmchattie/AdventOfCode2024).
 
 ## Part 1: Counting every “XMAS” in the grid
 
-The first half asks you to count every straight‑line occurrence of the string XMAS in a rectangular grid, covering all eight directions and both orientations, and you can read the full brief here for flavour and examples: https://adventofcode.com/2024/day/4.
+The first half asks you to count every straight‑line occurrence of the string XMAS in a rectangular grid, covering all eight directions and both orientations, and you can read the full brief for flavour and examples on [Advent of Code 2024 Day 4](https://adventofcode.com/2024/day/4).
 My approach is to scan every coordinate, begin directional checks only when the current character is `X`, and then look ahead along each direction for the next three characters to see if they form `MAS`.
 Because we search all eight directions, reversed words are covered by looking “the other way” without any extra branching.
 
@@ -47,7 +47,7 @@ end
 
 ## Part 2: Detecting “X‑MAS” crosses
 
-The second half pivots to finding an X shape made from two diagonal instances of `MAS` that cross at their shared centre, with each diagonal allowing either orientation (`MAS` or `SAM`), and only the diagonals matter this time, and the full description is here: https://adventofcode.com/2024/day/4.
+The second half pivots to finding an X shape made from two diagonal instances of `MAS` that cross at their shared centre, with each diagonal allowing either orientation (`MAS` or `SAM`), and only the diagonals matter this time, and the full description is on [Advent of Code 2024 Day 4](https://adventofcode.com/2024/day/4).
 A valid X looks like this, where the diagonals are each a `MAS` in either direction and the centre is the shared `A`.
 
 ```text
@@ -97,4 +97,4 @@ This small abstraction keeps the puzzle logic tidy while centralising boundary h
 
 Part 1 reduces neatly to scanning from each `X` in eight directions and checking for `MAS` ahead, while Part 2 locks two diagonals together to recognise X‑shaped `MAS` pairs with either orientation.
 The `Grid::Grid2D` helper makes traversal intent clear, keeps the loops compact, and lets boundary cases fall out naturally from the prefix checks.
-If you enjoyed this, browse the rest of the write‑ups at [Advent of Code]({{< ref "/tags/advent-of-code" >}}), or explore the full source for every day in my repo at https://github.com/sdjmchattie/AdventOfCode2024.
+If you enjoyed this, browse the rest of the write‑ups at [Advent of Code]({{< ref "/tags/advent-of-code" >}}), or explore the full source for every day in my repo at [AdventOfCode2024 on GitHub](https://github.com/sdjmchattie/AdventOfCode2024).

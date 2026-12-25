@@ -31,7 +31,7 @@ If you fan out too much work without limits, you can still overload an API.
 And if you forget where concurrency is actually happening, your graph can look elegant while quietly behaving synchronously.
 
 This post is the LangGraph version of that earlier article.
-We'll keep the core async lessons, then layer on the LangGraph-specific parts that matter today: async nodes, `ainvoke()`, async tools, reducers, and one important note about durable execution.
+I'll keep the core async lessons, then layer on the LangGraph-specific parts that matter today: async nodes, `ainvoke()`, async tools, reducers, and one important note about durable execution.
 I'll mention streaming where it matters, but save the full walkthrough for a near-future post in this series.
 
 This is part of a series of posts on LangGraph.
@@ -64,7 +64,7 @@ If a node is just formatting data or joining strings, a plain synchronous functi
 At the graph boundary, the current Python API gives you the async entry points you'd expect.
 Use `app.ainvoke(...)` when you want the final result asynchronously.
 LangGraph also supports `app.astream(...)` when you want updates while the graph is still running, and in LangGraph v1.1 the streaming docs use `version="v2"` for that event format.
-That's an important capability to know exists, but I'll leave the full streaming walkthrough for a near-future post so we can keep this one focused on the async foundations.
+That's an important capability to know exists, but I'll leave the full streaming walkthrough for a near-future post to keep this one focused on the async foundations.
 
 LangGraph also has an opinionated tool story.
 If the LLM is deciding which actions to take, `ToolNode` can execute multiple requested tools in parallel automatically.
@@ -80,9 +80,9 @@ It just makes it easier to hide the risky call inside a larger function if you'r
 
 ## A Practical Async LangGraph Example
 
-Let's build a small graph that gathers information from several URLs concurrently, then writes a short summary.
+You'll build a small graph that gathers information from several URLs concurrently, then writes a short summary.
 This is the kind of pattern where async fits LangGraph very naturally.
-The graph is I/O-bound and each fetch is independent, so we can overlap the waiting time efficiently.
+The graph is I/O-bound and each fetch is independent, so you can overlap the waiting time efficiently.
 
 ```python
 import asyncio
@@ -143,8 +143,8 @@ app = builder.compile()
 
 There are a few important details hiding in this short example.
 The `collect_documents` node is async because it spends most of its time waiting on network I/O.
-Inside that node we still use [`asyncio.gather()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather) because LangGraph doesn't remove the need to structure concurrency within a node.
-And we wrap the work in a semaphore because unbounded fan-out is still a fast route to timeouts and rate limits.
+Inside that node, it still uses [`asyncio.gather()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather) because LangGraph doesn't remove the need to structure concurrency within a node.
+It also wraps the work in a semaphore because unbounded fan-out is still a fast route to timeouts and rate limits.
 
 To run the graph asynchronously, call `ainvoke()` instead of `invoke()`:
 
@@ -168,8 +168,8 @@ print(result["summary"])
 LangGraph also supports async streaming with `astream()`, which is especially useful when you want progress updates or token-level output.
 That deserves its own treatment though, so I'll cover it properly in the near future rather than squeezing it into this post.
 
-Notice what we didn't do here.
-We didn't use `ToolNode`, because the LLM isn't choosing actions in this example.
+Notice what this example doesn't do.
+It doesn't use `ToolNode`, because the LLM isn't choosing actions here.
 The graph itself already knows it should fetch every URL in `state["urls"]`.
 If the LLM needs to decide which lookups to perform, then the better fit is the tool-calling pattern from [Using Tools in LangGraph]({{< ref "03-14-using-tools-in-langgraph" >}}), ideally with async tools where the underlying work is also I/O-bound.
 

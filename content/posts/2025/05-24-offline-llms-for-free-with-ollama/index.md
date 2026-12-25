@@ -121,7 +121,7 @@ Responses will be displayed inline to allow you to try different models before c
 Ollama exposes a local API to facilitate automation and integration with tools like AutoGen, CrewAI, and LangGraph.
 This turns your machine into a powerful AI development hub.
 
-Ollama should already be running on your machine, and if so you can visit [http://localhost:11434](http://localhost:11434) in your local browser and it will tell you "Ollama is running".
+Ollama should already be running on your machine, and if so you can visit `http://localhost:11434` in your local browser and it will tell you "Ollama is running".
 If it turns out to not be running, you can start it in a terminal using the following command:
 
 ```bash
