@@ -99,7 +99,7 @@ In Lazygit, you toggle between the commits and reflog tabs within the commits pa
 ## Wrapping Up
 
 The commits panel in Lazygit is a powerful tool for exploring and managing your Git commit history.
-Its intuitive interface offers a way to inspect commits, switch between different commit states, and rewrite history with ease — all without leaving your terminal.
+Its intuitive interface offers a way to inspect commits, switch between different commit states, and rewrite history with ease, all without leaving your terminal.
 Whether you want to amend a commit, revert changes, or reset your branch, the commits panel streamlines these workflows.
 
 If you haven’t already, give it a try to experience how Lazygit can speed up your Git management.

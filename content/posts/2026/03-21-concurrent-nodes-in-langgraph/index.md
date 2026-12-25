@@ -14,21 +14,21 @@ tags:
 
 {{< tldr >}}
 Executing independent LLM tasks sequentially introduces unnecessary latency into complex agentic workflows.
-LangGraph enables parallel execution through fan-out and fan-in patterns, using state reducers to merge concurrent node outputs cleanly.
+[LangGraph](https://www.langchain.com/langgraph) enables parallel execution through fan-out and fan-in patterns, using state reducers to merge concurrent node outputs cleanly.
 
 - **Fan-out / Fan-in:** Trigger multiple downstream nodes simultaneously from a single parent node to perform work in parallel.
 - **State collision trap:** When concurrent nodes write to the same state key, LangGraph will fail unless a reducer is defined.
-- **Reducer functions:** Use `Annotated[list, operator.add]` or custom merger functions to combine parallel outputs safely.
+- **Reducer functions:** Use [`Annotated`](https://docs.python.org/3/library/typing.html#typing.Annotated)`[list, `[`operator.add`](https://docs.python.org/3/library/operator.html#operator.add)`]` or custom merger functions to combine parallel outputs safely.
 - **Latency reduction:** Substantially cut total agent execution time for multi-source research, search, and synthesis pipelines.
 {{< /tldr >}}
 
 Real-world agents rarely do one thing at a time.
 They fetch data from multiple sources, run independent checks in parallel, and combine the results before moving on.
-LangGraph supports this natively with concurrent nodes, but there is a subtle catch when those nodes all write to the same piece of state.
-In this post we will explore how concurrency works, what goes wrong when you are not careful, and how reducers fix it.
+[LangGraph](https://www.langchain.com/langgraph) supports this natively with concurrent nodes, but there is a subtle catch when those nodes all write to the same piece of state.
+In this post, I'll explore how concurrency works, what goes wrong when you're not careful, and how reducers fix it.
 
 This is part of a series of posts on LangGraph.
-If you are new to the series, start with [A Primer in LangGraph]({{< relref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
+If you are new to the series, start with [A Primer in LangGraph]({{< ref "10-18-a-primer-in-langgraph" >}}) which covers the basics, before working through the later posts.
 
 ## When to Reach for Concurrency
 
@@ -79,8 +79,8 @@ If a node has multiple outgoing edges to nodes that have no dependency on each o
 
 ## The Problem: Overwriting State Keys
 
-Let's build a concrete example to see what can go wrong.
-We will create two concurrent nodes that each write a summary string to the same state key.
+Here's a concrete example showing what can go wrong.
+You'll create two concurrent nodes that each write a summary string to the same state key.
 
 ```python
 from typing import TypedDict
@@ -125,9 +125,9 @@ Your graph will happily return half the information without telling you.
 ## The Solution: Reducers
 
 A reducer tells LangGraph how to combine values when multiple nodes write to the same state key, instead of letting one overwrite the other.
-You define a reducer by wrapping the type annotation with `Annotated` and providing a function that merges the old and new values.
+You define a reducer by wrapping the type annotation with [`Annotated`](https://docs.python.org/3/library/typing.html#typing.Annotated) and providing a function that merges the old and new values.
 
-The most common pattern is collecting results into a list using `operator.add`:
+The most common pattern is collecting results into a list using [`operator.add`](https://docs.python.org/3/library/operator.html#operator.add):
 
 ```python
 import operator
@@ -142,7 +142,7 @@ With this definition, when a node returns `{"summaries": ["some text"]}`, LangGr
 Instead it calls `operator.add(existing_list, new_list)` to concatenate the new items onto the existing ones.
 Both concurrent nodes can now write to `summaries` and both results will be preserved.
 
-Let's update our earlier example to use a reducer:
+Update the earlier example to use a reducer:
 
 ```python
 import operator
@@ -186,7 +186,7 @@ For example, you could write a custom reducer that deduplicates items, merges di
 
 ## A Practical Example
 
-Let's bring everything together with a more realistic graph.
+Here's everything brought together in a more realistic graph.
 An agent takes a city name, concurrently fetches a weather summary and a tourist attractions summary, then a final node combines them into a travel brief.
 
 ```python

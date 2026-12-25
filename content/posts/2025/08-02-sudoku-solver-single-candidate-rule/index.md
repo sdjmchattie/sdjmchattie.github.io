@@ -2,7 +2,7 @@
 date: 2025-08-02
 title: "Sudoku Series: Implementing the Single Candidate Rule"
 description: |-
-  In this post we explore the simplest rule for Sudoku solving — the single candidate rule.
+  In this post we explore the simplest rule for Sudoku solving: the single candidate rule.
   By implementing this rule in code, we can solve the easiest Sudoku puzzles with the solver we've been working on.
 slug: sudoku-solver-single-candidate-rule
 image: /images/posts/2025/08-02-sudoku-solver-single-candidate-rule.jpg
@@ -13,7 +13,7 @@ tags:
   - Puzzles
 ---
 
-This week, we hit a major milestone: our solver can now complete very easy Sudoku puzzles, thanks to the simplest rule of all — the single candidate rule.
+This week, we hit a major milestone: our solver can now complete very easy Sudoku puzzles, thanks to the simplest rule of all, the single candidate rule.
 By writing code that parses the grid repeatedly and looks for opportunities to apply this rule, we're able to solve some of the simplest Sudoku puzzles and our app is finally achieving its goal for those puzzles.
 
 The current code at the time of writing can be found [on GitHub](https://github.com/sdjmchattie/sudoku-solver/tree/blog/2025-08-02) where you can also see the [pull request](https://github.com/sdjmchattie/sudoku-solver/pull/1/files) for the changes in this post.
@@ -35,7 +35,7 @@ You can add the value to the cell to make it solved, and must also remove that v
 Immediately after creating the grid from the inputs, we can work out the candidates for every unsolved cell.
 Since we already built the methods that pull out the set of neighbours for a given cell, that makes this process surprisingly simple.
 
-Here’s the method that initializes candidates for each unsolved cell, based on its neighbours:
+Here’s the method that initialises candidates for each unsolved cell, based on its neighbours:
 
 ```python
 for cell in self:

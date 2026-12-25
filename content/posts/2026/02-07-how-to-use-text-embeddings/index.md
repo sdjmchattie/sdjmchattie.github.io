@@ -16,26 +16,26 @@ Text embeddings convert unstructured prose into dense mathematical vectors that 
 Generating and comparing embeddings locally with open Python libraries unlocks powerful semantic search and retrieval workflows.
 
 - **Semantic understanding:** Embeddings map words with similar meanings to nearby coordinates in multi-dimensional space.
-- **Cosine similarity:** Measure semantic relevance by calculating the cosine angle between query and document vectors.
-- **Local execution:** Use lightweight models like `sentence-transformers` to generate vectors offline with zero API latency or cost.
+- **[Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity):** Measure semantic relevance by calculating the cosine angle between query and document vectors.
+- **Local execution:** Use lightweight models like [`sentence-transformers`](https://www.sbert.net) to generate vectors offline with zero API latency or cost.
 - **RAG foundation:** Use embedding search to retrieve relevant chunks of documentation before injecting them into an LLM prompt.
 {{< /tldr >}}
 
 Embeddings let software work with meaning rather than just matching words, so you can search by intent, find related content, and give LLMs the right context to answer questions.
-In this post we will start from first principles, show what these vectors actually are, explain their useful properties, and then generate and search them locally in Python using small open models, with a worked cosine similarity example you can turn into a graphic.
+In this post, I'll start from first principles, show what these vectors actually are, explain their useful properties, and then generate and search them locally in Python using small open models, with a worked cosine similarity example you can turn into a graphic.
 
 ## What Are Text Embeddings?
 
 A text embedding is a piece of text projected into a high-dimensional latent space and represented as a vector of numbers.
 Texts with similar meaning end up close together in this space, which unlocks similarity search, clustering, and retrieval.
 Transformers make this possible by processing whole sequences with attention and adding a positional encoding vector to each token embedding so that order still matters.
-The encoder returns a vector per token and we pool those into a single sentence or document embedding for tasks like search and retrieval.
+The encoder returns a vector per token, and those are pooled into a single sentence or document embedding for tasks like search and retrieval.
 Models like GPT use this Transformer attention system when processing user requests, and the T in GPT refers to the Transformer architecture.
 
 ### What features do these vectors have?
 
 - **Dimensionality:** models map text to a fixed-size vector such as 384 dimensions for `sentence-transformers/all-MiniLM-L6-v2`.
-- **Similarity:** cosine similarity between two vectors is a strong proxy for semantic similarity.
+- **Similarity:** [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) between two vectors is a strong proxy for semantic similarity.
 - **Structure:** related texts form clusters in the space, which you can visualise to spot themes and topics.
 - **Trainability:** many models are trained with a contrastive objective on large sentence-pair datasets so semantically similar pairs are pulled together.
 
@@ -43,8 +43,8 @@ Models like GPT use this Transformer attention system when processing user reque
 
 Once you have an embedding for each item in your data, you can embed a user’s query and compare it to everything you have.
 The closest vectors are the most semantically related items, which means you can search by meaning rather than matching keywords.
-This same pattern powers semantic search, recommendations, and retrieval-augmented generation by quickly finding relevant passages to feed into an LLM.
-Specialised vector stores and engines such as FAISS use Approximate Nearest Neighbour techniques like HNSW and IVF-PQ to make similarity search fast at scale.
+This same pattern powers semantic search, recommendations, and [retrieval-augmented generation](https://en.wikipedia.org/wiki/Retrieval-augmented_generation) by quickly finding relevant passages to feed into an LLM.
+Specialised vector stores and engines such as [FAISS](https://github.com/facebookresearch/faiss) use Approximate Nearest Neighbour techniques like HNSW and IVF-PQ to make similarity search fast at scale.
 
 ## A Few Embedding Models To Explore
 
@@ -54,7 +54,7 @@ Specialised vector stores and engines such as FAISS use Approximate Nearest Neig
 
 ## Hands-On: Generate Embeddings Locally In Python
 
-The two examples below use the Sentence Transformers library to create embeddings on your machine and compare them with cosine similarity.
+The two examples below use the [Sentence Transformers](https://www.sbert.net) library to create embeddings on your machine and compare them with cosine similarity.
 
 ### Encode sentences and measure similarity
 
@@ -123,7 +123,7 @@ You should see plant biology sentences rise to the top because the query and tho
 
 ## How Cosine Similarity Compares Vectors
 
-If we think of vectors as high-dimensional arrows, each one starts at a common origin and points in a particular direction.
+If you think of vectors as high-dimensional arrows, each one starts at a common origin and points in a particular direction.
 The arrow’s length (its magnitude) mostly reflects how big or wordy a message is, while the direction carries the meaning captured by the embeddings model.
 Cosine similarity deliberately downplays length and focuses almost entirely on direction.
 Two arrows of very different lengths can still be considered highly similar if they point the same way, because they’re expressing the same idea.
@@ -150,4 +150,4 @@ That’s why cosine similarity works so well for text and embeddings: it compare
 Embeddings map text into a vector space where meaning is measurable, which lets you retrieve relevant content by intent rather than keywords.
 You have seen what these vectors are, why they are useful, and how to generate and search them locally with a couple of small models.
 Try the examples with your own sentences, swap in the multilingual model when needed, and experiment with different queries to see how the space behaves.
-In an upcoming post we will add data to a vector database for a RAG system over a document and we will use an OpenAI embeddings model for that.
+In an upcoming post, I'll add data to a vector database for a RAG system over a document and use an [OpenAI](https://openai.com/) embeddings model for that.

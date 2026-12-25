@@ -119,7 +119,7 @@ Every post must have a complete YAML front matter block:
 - [ ] Date, slug, and directory name match (e.g., `2026-02-28` in both front matter and directory).
 - [ ] TL;DR block (`{{< tldr >}}...{{< /tldr >}}`) is present at the start of the body before the opening paragraph with a summary and bulleted takeaways.
 - [ ] Featured image placeholder exists at `static/images/posts/YYYY/MM-DD-slug.jpg` (copied from `static/images/placeholder.jpg`).
-- [ ] Featured image is compressed to around 512KB or smaller (using `jpegoptim` or `pngquant` if needed).
+- [ ] Featured image is compressed to ~300KB or smaller for JPEGs using `jpegoptim` (automatically enforced for staged post JPEGs by `.githooks/pre-commit`), or around 512KB or smaller for PNGs using `pngquant`.
 - [ ] All cross-references and tag links use correct syntax and resolve properly (test with `hugo server --renderToMemory`).
 - [ ] Technical concepts, libraries, frameworks, protocols, and APIs are comprehensively hyperlinked on first mention to authoritative documentation or specifications.
 - [ ] Heading formatting follows conventions (Title Case for ##, Sentence case for ###/####) and hierarchy is flat.

@@ -149,7 +149,7 @@ While this post focused on branch creation, switching, merging, rebasing, and sy
 
 Lazygit’s branches panel is a powerful, efficient way to manage your project’s Git branches without leaving the terminal.
 
-You can create, rename, delete, checkout (including forced checkout), merge, rebase, and sync branches with remotes — all using simple keyboard shortcuts.
+You can create, rename, delete, checkout (including forced checkout), merge, rebase, and sync branches with remotes, all using simple keyboard shortcuts.
 
 The ability to explore commits without switching branches, switch between local, remote, and tag views, and even open pull requests in your browser streamlines your workflow significantly.
 
