@@ -48,7 +48,7 @@ ollama run gemma4:31b
 Alternatively, to test the 26 billion parameter Mixture of Experts model, you would use:
 
 ```bash
-ollama run gemma4:26b-moe
+ollama run gemma4:26b
 ```
 
 When you run these commands for the first time, Ollama will automatically download the multi-gigabyte weight files to your local storage.
@@ -129,8 +129,8 @@ This perfectly explains why the heavily compressed Gemma 4 models struggled so m
 ### Choosing the right tool for the job
 
 For complex tasks like writing code, I highly recommend using smaller, highly optimised models.
-Models like [Llama 3](https://llama.meta.com/) 8B or [Phi-3 Mini](https://azure.microsoft.com/products/phi/) easily fit into 8GB of RAM, leaving plenty of overhead for a massive context window.
-Because they are physically smaller, you can run them at much higher precision levels (like 8-bit) without hitting your memory ceiling.
+Models like [Gemma 4 E4B](https://ollama.com/library/gemma4) (`gemma4:e4b`), [Phi-4-mini](https://ollama.com/library/phi4-mini) (`phi4-mini`), [Qwen3 8B](https://ollama.com/library/qwen3) (`qwen3:8b`), or [Llama 3.1 8B](https://ollama.com/library/llama3.1) (`llama3.1:8b`) have far smaller memory footprints, leaving plenty of overhead for a larger context window.
+Because they are physically smaller, you can run them at higher precision levels (such as 8-bit on a 16GB or 32GB machine) without hitting your memory ceiling.
 They run incredibly fast, maintain high logical precision, and will not cause your fanless laptop to overheat.
 You can reserve local models for tasks where privacy is paramount, such as summarising confidential documents or drafting emails offline.
 

@@ -230,7 +230,7 @@ The core pattern is:
 - Use `ToolNode` to handle execution, parallel calls, and optionally errors gracefully.
 - Use `tools_condition` and a loop edge to let the LLM call tools as many times as it needs.
 
-If you want a quick start without wiring the graph manually, LangGraph's `create_react_agent` helper builds the same structure in a single line.
+If you want a quick start without wiring the graph manually, [`create_agent`](https://docs.langchain.com/oss/python/langchain/agents) from `langchain.agents` builds the same structure in a single line (replacing `create_react_agent` from `langgraph.prebuilt`, which was deprecated in LangGraph v1.0).
 But understanding each piece means you can extend it, add human-in-the-loop steps like those covered in the [human feedback post]({{< ref "11-29-human-feedback-in-langgraph" >}}), or swap in custom routing logic as your needs grow.
 
 Browse the [LangGraph]({{< ref "/tags/langgraph" >}}) tag for more posts in this series.

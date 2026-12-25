@@ -75,7 +75,7 @@ If the routing needs to adapt based on the content of the conversation, `AgentTo
 If you've ever tried to debug a complex LangGraph execution, you know it can involve a lot of log-diving or reliance on external tracing tools like [LangSmith](https://docs.smith.langchain.com/).
 ADK simplifies this with its built-in **Dev UI**, launched via [`adk web`](https://adk.dev/runtime/web-interface/).
 
-The Dev UI provides a local website (served on port 4200) where you can have a direct conversation with your agents.
+The Dev UI provides a local website (served by default on port 8000 at `http://127.0.0.1:8000`) where you can have a direct conversation with your agents.
 But it's more than just a chat interface.
 As the process runs, the UI shows you:
 
