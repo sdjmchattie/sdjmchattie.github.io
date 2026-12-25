@@ -294,10 +294,10 @@ Query = merge_types("Query", (BookQuery, UserQuery))
 ```
 
 Under the hood, Strawberry checks the fields of each input class for duplicate names and dynamically creates a new, unified type using the supplied classes as its bases.
-It doesn't raise a validation error if two classes define fields with identical names.
-Instead, `merge_types` emits a [`UserWarning`](https://docs.python.org/3/library/exceptions.html#UserWarning) (`"<Name> has overridden fields: ..."`) and overrides duplicate fields following Python's MRO, so the class listed first in the tuple takes precedence.
+For ordinary duplicate fields, `merge_types` doesn't raise a validation error: it emits a [`UserWarning`](https://docs.python.org/3/library/exceptions.html#UserWarning) (`"<Name> has overridden fields: ..."`) and overrides duplicates following Python's MRO, so the class listed first in the tuple takes precedence.
 
-If you want duplicate field names to fail startup rather than just emit a warning, you can promote warnings to exceptions with Python's `-W error` flag or [`warnings.filterwarnings("error", category=UserWarning)`](https://docs.python.org/3/library/warnings.html#warnings.filterwarnings).
+From Strawberry 0.343 onwards, there is an important security exception: if merged classes declare the same field with different `permission_classes` or `extensions`, Strawberry raises `ConflictingInheritedFieldsError` rather than silently letting the first base win (see [Strawberry's 0.343.0 breaking-change notes](https://strawberry.rocks/docs/breaking-changes/0.343.0)).
+If you want all other duplicate field names to fail startup as well, you can promote warnings to exceptions with Python's `-W error` flag or [`warnings.filterwarnings("error", category=UserWarning)`](https://docs.python.org/3/library/warnings.html#warnings.filterwarnings).
 Once you've generated your merged query and mutation classes, you pass them directly to `strawberry.Schema` to initialise your endpoint.
 
 By using these scaling techniques, you ensure your codebase remains highly modular.
