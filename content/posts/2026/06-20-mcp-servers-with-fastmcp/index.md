@@ -14,13 +14,13 @@ tags:
 ---
 
 {{< tldr >}}
-The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) standardises how AI assistants connect to external tools, databases, and local system resources.
-[FastMCP](https://gofastmcp.com/) makes building and deploying custom [Python](https://www.python.org/) MCP servers straightforward with decorator-driven syntax and built-in SSE transports.
+The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) standardises how AI assistants connect to external tools, internal databases, and local system utilities.
+[FastMCP](https://gofastmcp.com/) lets you build [Python](https://www.python.org/) MCP servers quickly using type hints, docstrings, and decorator-driven syntax instead of hand-crafted JSON schemas.
 
-- **Standardised tool exposure:** Expose custom Python functions to LLMs through standard MCP tool declarations.
-- **FastMCP simplicity:** Decorate standard Python functions with `@mcp.tool()` for effortless parameter validation.
-- **Transport options:** Run locally via `stdio` for desktop clients or deploy via Server-Sent Events (SSE) for remote services.
-- **Context augmentation:** Use resources and prompts to stream live domain data directly into agent context windows.
+- **Auto-generated schemas:** Decorate typed Python functions with [`@mcp.tool()`](https://gofastmcp.com/docs/servers/tools) so FastMCP derives the [JSON Schema](https://json-schema.org/) from type hints and docstrings.
+- **Resources and prompts:** Expose readable data sources via [`@mcp.resource()`](https://gofastmcp.com/docs/servers/resources) URI schemes and reusable prompt templates with [`@mcp.prompt()`](https://gofastmcp.com/docs/servers/prompts).
+- **Async context utilities:** Inject [`Context`](https://gofastmcp.com/docs/servers/context) into async tools to emit logs and send real-time progress updates to connected clients.
+- **Built-in developer tooling:** Launch the interactive [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) with [`fastmcp dev`](https://gofastmcp.com/docs/cli/running#development-with-the-inspector) or audit registered capabilities with [`fastmcp inspect`](https://gofastmcp.com/docs/cli/inspecting).
 {{< /tldr >}}
 
 If you have spent any time building agentic systems recently, you have likely encountered the integration bottleneck.
@@ -42,7 +42,7 @@ If you have used [FastAPI](https://fastapi.tiangolo.com/) or [Flask](https://fla
 
 Normally, describing a tool to an LLM requires writing complex JSON schemas specifying parameter names, types, and descriptions.
 With FastMCP, you simply write a standard Python function and decorate it.
-FastMCP inspects your function's type hints (like `a: int`) and parses the docstring to dynamically build the [JSON-RPC](https://www.jsonrpc.org/specification) schemas.
+FastMCP inspects your function's type hints (like `a: int`) and parses the docstring to dynamically build the [JSON Schema](https://json-schema.org/) definitions.
 This means your code remains clean, readable, and self-documenting.
 
 ## Setting Up Your First Server
@@ -71,7 +71,7 @@ With this single instance, you're ready to register tools, resources, and prompt
 ## Feature 1: Exposing Tools with Ease
 
 Tools are executable functions that the LLM agent can call to perform actions or run computations.
-In FastMCP, registering a tool is as simple as adding the `@mcp.tool()` decorator to a function.
+In FastMCP, registering a tool is as simple as adding the [`@mcp.tool()`](https://gofastmcp.com/docs/servers/tools) decorator to a function.
 
 You'll write a simple tool to add two numbers together.
 
@@ -89,14 +89,14 @@ def add(a: int, b: int) -> int:
 
 When an LLM client connects to your server, FastMCP exposes this function as an available tool.
 The client's model will read the docstring and arguments, understand what the tool does, and generate the correct parameters to call it.
-FastMCP handles the underlying JSON-RPC communication and execution automatically.
+FastMCP handles the underlying [JSON-RPC](https://www.jsonrpc.org/specification) communication and execution automatically.
 
 ## Feature 2: Sharing Static Resources
 
 Resources are readable data sources that act similarly to `GET` endpoints in traditional web APIs.
 Unlike tools, which perform active operations, resources allow the LLM to read raw files, system configurations, or real-time statuses.
 
-You'll register a simple static resource to expose the server's configuration status.
+You'll register a simple static resource with [`@mcp.resource()`](https://gofastmcp.com/docs/servers/resources) to expose the server's configuration status.
 
 ```python
 @mcp.resource("config://status")
@@ -112,7 +112,7 @@ The resource path uses a custom URI scheme (`config://status`), allowing the cli
 Prompts are predefined, parameterised templates that help guide how the LLM interacts with the user.
 They are excellent for creating standard diagnostic helpers, code reviewers, or specialised agent personas.
 
-You'll define a dynamic greeting template.
+You'll define a dynamic greeting template with [`@mcp.prompt()`](https://gofastmcp.com/docs/servers/prompts).
 
 ```python
 @mcp.prompt()
@@ -130,7 +130,7 @@ This registers a template that the client can request, filling in the `name` arg
 ## Going Deeper with the Context Object
 
 For real-world agentic workflows, your tools will often perform operations that take time or require logging.
-FastMCP provides a powerful **`Context`** utility that can be dynamically injected into any of your functions.
+FastMCP provides a powerful **[`Context`](https://gofastmcp.com/docs/servers/context)** utility that can be dynamically injected into any of your functions.
 By adding a parameter type-annotated with `Context`, you gain access to rich session capabilities.
 
 You'll build a tool that demonstrates logging and progress reporting.
@@ -161,9 +161,9 @@ FastMCP automatically detects this and executes it within the server's async loo
 
 One of the best parts of the FastMCP developer experience is its built-in tooling.
 You do not need to set up a complex LLM client just to test your server.
-FastMCP comes with a CLI that launches the interactive **[MCP Inspector](https://github.com/modelcontextprotocol/inspector)** web interface.
+FastMCP comes with a CLI that launches the interactive **[MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector)** web interface.
 
-To start your server in development mode:
+To start your server in development mode with [`fastmcp dev`](https://gofastmcp.com/docs/cli/running#development-with-the-inspector):
 
 ```bash
 fastmcp dev server.py
@@ -172,7 +172,7 @@ fastmcp dev server.py
 This will run your server and automatically open a web browser pointing to `http://127.0.0.1:6274`.
 From this dashboard, you can view your generated schemas, interactively trigger your tools, inspect resource contents, and test prompt templates in real-time.
 
-Additionally, to quickly audit your server's metadata and schemas from the terminal, you can run:
+Additionally, to quickly audit your server's metadata and schemas from the terminal, you can run [`fastmcp inspect`](https://gofastmcp.com/docs/cli/inspecting):
 
 ```bash
 fastmcp inspect server.py
