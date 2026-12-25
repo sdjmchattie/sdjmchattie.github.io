@@ -9,7 +9,21 @@
 define "main" }}
 <div class="container pt-5" id="list-page">
   <h2 class="text-center pb-2">{{.Title}}</h2>
-  <h6 class="text-center">{{.Content}}</h6>
+  <h6 class="text-center">
+    {{.Content}}
+    {{ with .Sections }}
+      {{ $nonEmptyYears := slice }}
+      {{ range sort . "RelPermalink" "desc" }}
+        {{ if gt (len .RegularPagesRecursive) 0 }}
+          {{ $nonEmptyYears = $nonEmptyYears | append . }}
+        {{ end }}
+      {{ end }}
+      <p>
+        You may also find the following links useful:<br />
+        {{ range $nonEmptyYears }}<a href="{{ .RelPermalink }}">{{ path.Base (strings.TrimSuffix "/" .RelPermalink) }}</a> • {{ end }}<a href="{{ relref $ "/tags/" }}">Tags</a>
+      </p>
+    {{ end }}
+  </h6>
   <div class="row">
     {{ $allPages := .RegularPagesRecursive }}
     {{ if $allPages }}

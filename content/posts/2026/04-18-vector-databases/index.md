@@ -2,9 +2,8 @@
 date: 2026-04-18
 title: "Vector Databases: What They Are and How To Use Them"
 description: |-
-  Once your embedding collection grows beyond a few thousand entries, searching it with a simple loop stops being practical.
-  Vector databases solve that scaling problem by indexing your vectors for fast, approximate nearest-neighbour search.
-  This post explains what they are, which options are worth knowing, and how to use one alongside OpenAI embeddings to search a document corpus.
+  Vector databases index embeddings for fast, approximate nearest-neighbour search at scale.
+  Compare popular options and build semantic search with Chroma and OpenAI.
 slug: vector-databases
 image: /images/posts/2026/04-18-vector-databases.jpg
 tags:

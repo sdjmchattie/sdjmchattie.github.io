@@ -13,16 +13,16 @@ tags:
 ---
 
 {{< tldr >}}
-FastAPI leverages Python type hints and Pydantic to deliver high-performance, asynchronous REST APIs with automatic OpenAPI documentation.
+[FastAPI](https://fastapi.tiangolo.com/) leverages [Python](https://www.python.org/) type hints and [Pydantic](https://docs.pydantic.dev/) to deliver high-performance, asynchronous REST APIs with automatic OpenAPI documentation.
 It eliminates boilerplate validation while ensuring robust error handling across your microservices.
 
 - **Type-driven validation:** Use Pydantic schemas to validate request payloads and serialise responses automatically.
 - **Asynchronous throughput:** Use `async def` endpoints for non-blocking I/O operations and database queries.
-- **Automatic documentation:** Benefit from interactive Swagger UI (`/docs`) and ReDoc endpoints generated without extra code.
+- **Automatic documentation:** Benefit from interactive [Swagger UI](https://swagger.io/tools/swagger-ui/) (`/docs`) and ReDoc endpoints generated without extra code.
 - **Dependency injection:** Modularise authentication, database sessions, and configuration using `Depends()`.
 {{< /tldr >}}
 
-If you're starting a new Python backend project today, you're almost certainly going to use FastAPI.
+If you're starting a new [Python](https://www.python.org/) backend project today, you're almost certainly going to use [FastAPI](https://fastapi.tiangolo.com/).
 It has rapidly displaced older frameworks to become the industry standard for API development.
 The reasons are simple: it's fast, it embraces modern Python type hints, and it does a lot of the heavy lifting for you.
 
@@ -33,19 +33,19 @@ I'll walk through building a simple Books API to see how it all fits together, f
 ## Core Concepts to Think About
 
 Before writing any code, it's worth understanding the design philosophy behind FastAPI.
-It relies heavily on Pydantic, which means your data models are the source of truth.
+It relies heavily on [Pydantic](https://docs.pydantic.dev/), which means your data models are the source of truth.
 You define your data structures using standard Python types, and FastAPI handles the validation and parsing automatically.
 
 You also need to think about asynchronous execution.
-FastAPI is built on ASGI (Asynchronous Server Gateway Interface), which means it can handle high concurrency gracefully.
+FastAPI is built on [ASGI](https://asgi.readthedocs.io/) (Asynchronous Server Gateway Interface), which means it can handle high concurrency gracefully.
 If your API makes database calls or talks to other services, you should be using `async def` for your endpoints.
 If you're doing heavy CPU-bound work, a standard `def` is better because FastAPI will automatically run it in a separate thread pool.
 
 ## Setting Up Your First Endpoints
 
 Start by building a basic API to manage a collection of books.
-First, you'll need to install FastAPI and an ASGI server like Uvicorn.
-Instead of using `pip` directly, you'll use `uv`, an extremely fast Python package and project manager.
+First, you'll need to install FastAPI and an ASGI server like [Uvicorn](https://www.uvicorn.org/).
+Instead of using [`pip`](https://pip.pypa.io/) directly, you'll use [`uv`](https://docs.astral.sh/uv/), an extremely fast Python package and project manager.
 
 ```bash
 uv pip install "fastapi[standard]" uvicorn
@@ -91,8 +91,8 @@ This powers the automatic documentation and ensures you don't leak sensitive fie
 ## Adding Authentication
 
 Security is a critical part of any backend service.
-FastAPI has extensive support for complex authentication schemes like OAuth2 with JWT (JSON Web Tokens).
-Because OAuth2 is so popular, the official documentation covers it in great detail, showing how to handle password hashing and token generation.
+FastAPI has extensive support for complex authentication schemes like [OAuth2](https://datatracker.ietf.org/doc/html/rfc6749) with [JWT](https://datatracker.ietf.org/doc/html/rfc7519) (JSON Web Tokens).
+Because OAuth2 is so popular, the [official documentation](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/) covers it in great detail, showing how to handle password hashing and token generation.
 However, for some services, a full OAuth2 flow can be overkill.
 
 ### Implementing API key headers
@@ -139,7 +139,7 @@ fastapi dev main.py
 
 This will spin up a local server with auto-reload enabled, usually at `http://127.0.0.1:8000`.
 The best part of FastAPI is what happens when you visit `http://127.0.0.1:8000/docs`.
-You'll see a fully interactive Swagger UI where you can test your endpoints, view your Pydantic schemas, and even input your API key to test the secured delete route.
+You'll see a fully interactive [Swagger UI](https://swagger.io/tools/swagger-ui/) where you can test your endpoints, view your Pydantic schemas, and even input your API key to test the secured delete route.
 
 ## Wrapping Up
 

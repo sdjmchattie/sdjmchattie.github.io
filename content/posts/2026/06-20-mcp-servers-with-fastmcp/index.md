@@ -2,7 +2,7 @@
 date: 2026-06-20
 title: "Building Agentic System Tools with FastMCP and Python"
 description: |-
-  Model Context Protocol (MCP) is revolutionizing how LLM agents interact with local environments and tools.
+  Model Context Protocol (MCP) is revolutionising how LLM agents interact with local environments and tools.
   In this guide, I explore FastMCP, a high-level framework that makes building MCP servers in Python incredibly fast.
   Learn how to expose tools, resources, and dynamic prompts to your AI assistant with minimal boilerplate.
 slug: mcp-servers-with-fastmcp
@@ -14,8 +14,8 @@ tags:
 ---
 
 {{< tldr >}}
-The Model Context Protocol (MCP) standardises how AI assistants connect to external tools, databases, and local system resources.
-FastMCP makes building and deploying custom Python MCP servers straightforward with decorator-driven syntax and built-in SSE transports.
+The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) standardises how AI assistants connect to external tools, databases, and local system resources.
+[FastMCP](https://gofastmcp.com/) makes building and deploying custom [Python](https://www.python.org/) MCP servers straightforward with decorator-driven syntax and built-in SSE transports.
 
 - **Standardised tool exposure:** Expose custom Python functions to LLMs through standard MCP tool declarations.
 - **FastMCP simplicity:** Decorate standard Python functions with `@mcp.tool()` for effortless parameter validation.
@@ -27,28 +27,28 @@ If you have spent any time building agentic systems recently, you have likely en
 Connecting large language models (LLMs) to local tools, internal databases, or system utilities has historically meant writing custom APIs for every single integration.
 This fragmentation makes agentic workflows fragile and difficult to scale.
 
-Enter the Model Context Protocol (MCP), an open standard developed to serve as the universal "USB-C port" for AI agents.
+Enter the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/), an open standard developed to serve as the universal "USB-C port" for AI agents.
 Instead of building custom pipes for each tool, MCP provides a standard way for clients to discover and execute capabilities.
-To make building these servers as fast and Pythonic as possible, the high-level framework FastMCP was created.
-I'll show you how you can use FastMCP to turn standard Python functions into powerful tools for your AI assistant.
+To make building these servers as fast and Pythonic as possible, the high-level framework [FastMCP](https://gofastmcp.com/) was created.
+I'll show you how you can use FastMCP to turn standard [Python](https://www.python.org/) functions into powerful tools for your AI assistant.
 
 ## The Magic of Python Type Hints and Decorators
 
 Before you write any code, it is worth understanding the design philosophy that makes FastMCP so elegant.
 At its core, FastMCP leverages modern Python type hints and function decorators to automate the hardest parts of API design.
-If you have used FastAPI or Flask, this pattern will feel instantly familiar.
+If you have used [FastAPI](https://fastapi.tiangolo.com/) or [Flask](https://flask.palletsprojects.com/), this pattern will feel instantly familiar.
 
 ### Understanding how schemas are auto-generated
 
 Normally, describing a tool to an LLM requires writing complex JSON schemas specifying parameter names, types, and descriptions.
 With FastMCP, you simply write a standard Python function and decorate it.
-FastMCP inspects your function's type hints (like `a: int`) and parses the docstring to dynamically build the JSON-RPC schemas.
+FastMCP inspects your function's type hints (like `a: int`) and parses the docstring to dynamically build the [JSON-RPC](https://www.jsonrpc.org/specification) schemas.
 This means your code remains clean, readable, and self-documenting.
 
 ## Setting Up Your First Server
 
 To get started, you will need to install the FastMCP library.
-I recommend using `uv`, the fast Python package manager, to manage your dependencies.
+I recommend using [`uv`](https://docs.astral.sh/uv/), the fast Python package manager, to manage your dependencies.
 
 To install FastMCP:
 
@@ -62,7 +62,7 @@ You'll create a file named `server.py` and set up the foundation.
 ```python
 from fastmcp import FastMCP
 
-# Initialize a new server instance
+# Initialise a new server instance
 mcp = FastMCP("Developer Helper")
 ```
 
@@ -109,8 +109,8 @@ The resource path uses a custom URI scheme (`config://status`), allowing the cli
 
 ## Feature 3: Designing Reusable Prompts
 
-Prompts are predefined, parameterized templates that help guide how the LLM interacts with the user.
-They are excellent for creating standard diagnostic helpers, code reviewers, or specialized agent personas.
+Prompts are predefined, parameterised templates that help guide how the LLM interacts with the user.
+They are excellent for creating standard diagnostic helpers, code reviewers, or specialised agent personas.
 
 You'll define a dynamic greeting template.
 
@@ -161,7 +161,7 @@ FastMCP automatically detects this and executes it within the server's async loo
 
 One of the best parts of the FastMCP developer experience is its built-in tooling.
 You do not need to set up a complex LLM client just to test your server.
-FastMCP comes with a CLI that launches the interactive **MCP Inspector** web interface.
+FastMCP comes with a CLI that launches the interactive **[MCP Inspector](https://github.com/modelcontextprotocol/inspector)** web interface.
 
 To start your server in development mode:
 
