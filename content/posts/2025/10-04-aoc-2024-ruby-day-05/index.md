@@ -126,9 +126,9 @@ def part2(rules, print_jobs)
 end
 ```
 
-There's a subtle bug in `fix_order` as written: `sort_by(&:last)` sorts in ascending order, placing pages with the fewest dependents first and producing the exact reverse of a valid sequence (which would fail `pages_valid`).
-It didn't affect accuracy on my puzzle input because every update has an odd length, and reversing an odd-length sequence leaves its middle element unchanged.
-To produce a genuinely valid ordering, `fix_order` should sort in descending order instead (for example, `sort_by { |_, count| -count }`) so the page with the most remaining dependents comes first.
+There's a subtle bug in `fix_order` as written: `sort_by(&:last)` sorts in ascending order, placing pages with the fewest dependents first.
+On the AoC puzzle input, where every pair of pages in an update has a direct ordering rule between them, that produces the exact reverse of the valid sequence (which fails `pages_valid`), yet still yields the right answer because reversing an odd-length update leaves its middle element unchanged.
+On those complete pairwise inputs, sorting in descending order (`sort_by { |_, count| -count }`) produces the valid sequence, whereas a general solution for arbitrary partial orders would need a true [topological sort](https://en.wikipedia.org/wiki/Topological_sorting).
 
 ## Notes on Approach
 
