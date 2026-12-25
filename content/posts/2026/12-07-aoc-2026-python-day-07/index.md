@@ -171,7 +171,7 @@ You can inspect the full code in [gemini/day07.py on GitHub](https://github.com/
 
 For Part 1, Gemini avoids scanning unrelated instructions by running an iterative post-order [depth-first search](https://en.wikipedia.org/wiki/Depth-first_search) (DFS) starting directly at `"SHOVEL"`, using an explicit stack, a `visiting` set for cycle detection, and a `resolved` [memoisation](https://en.wikipedia.org/wiki/Memoization) dictionary.
 
-For Part 2, Gemini's `_resolve_bidirectionally` treats every rule as a two-way constraint before falling back to Gaussian elimination only on the unsolved [connected component](https://en.wikipedia.org/wiki/Component_(graph_theory)) containing `"X"`:
+For Part 2, Gemini's `_resolve_bidirectionally` uses bidirectional [constraint propagation](https://en.wikipedia.org/wiki/Constraint_satisfaction), treating every rule as a two-way constraint before falling back to Gaussian elimination only on the unsolved [connected component](https://en.wikipedia.org/wiki/Component_(graph_theory)) containing `"X"`:
 
 ```python
     queue: deque[str] = deque(resolved.keys())
