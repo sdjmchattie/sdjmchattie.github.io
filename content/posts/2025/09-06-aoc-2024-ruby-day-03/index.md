@@ -100,22 +100,24 @@ It would be possible to walk the entire input, tracking enable/disable state, bu
 
 ```ruby
 def part2(input)
-  disabled = input.scan(/don't\(\).*?(?:do\(\)|\z)/m).reduce("", &:+)
+  disabled = input.scan(/don't\(\).*?do\(\)/).reduce("", &:+)
   get_mul(input) - get_mul(disabled)
 end
 ```
 
 Here’s what this does:
 
-- The pattern `don't\(\).*?(?:do\(\)|\z)` with the `/m` flag matches every section starting with `don't()` and ending at the immediately following `do()`, or at the end of the string (`\z`) if there's no closing `do()`.
-  The `/m` flag lets `.` match newlines so disabled spans across multiple lines are included, and `(?:...)` is a non-capturing group so `scan` still returns full-match strings.
-  Everything in those sections, including any `mul` instructions, should be ignored for scoring.
+- The pattern `don't\(\).*?do\(\)` matches every section starting with `don't()` and ending at the immediately following `do()`.
+  Everything in those sections—including any `mul` instructions—should be ignored for scoring.
 - All disabled chunks are gathered, merged together as one block (`disabled`).
 - First, compute the total sum for all `mul` instructions in the full input.
 - Next, compute the sum for all `mul` instructions found inside those disabled blocks.
 - The correct answer for part two is then the total sum minus the disabled sum.
 
 This technique is both succinct and effective, sidestepping the need for manual input processing by letting regular expressions exclude everything that shouldn’t count.
+
+There are two subtle regex bugs in `part2` as written: without Ruby's multiline `/m` flag, `.` doesn't match newlines across multi-line disabled spans, and without matching the end of the string (`\z`), a trailing `don't()` with no closing `do()` goes unmatched.
+Neither edge case affected accuracy on my puzzle input, but to handle arbitrary inputs reliably the pattern should be `/don't\(\).*?(?:do\(\)|\z)/m` (using a non-capturing group so `scan` still returns full match strings).
 
 ## Wrapping Up
 
