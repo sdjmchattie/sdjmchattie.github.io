@@ -92,7 +92,7 @@ Now we can create a custom script to run our solver by adding the following to o
 sudoku-solver = "solver:run"
 ```
 
-At the same time, I've renamed the awkwardly named `__main__.py` file to `runner.py` and renamed the `main()` method to `run()` to match this script definition.
+At the same time, I've renamed the awkwardly named `__main__.py` file to `src/solver.py` and renamed the `main()` method to `run()` to match this script definition.
 
 This allows us to build and run the application using the simple command:
 
@@ -118,7 +118,8 @@ uvx ruff check
 uvx ruff format
 ```
 
-These run `ruff` in an isolated tool environment, which avoids unexpected side effects from project-level configuration.
+These run `ruff` in an isolated tool environment, which keeps Ruff's runtime and dependencies separate from the project's virtual environment.
+Ruff still discovers and applies project-level configuration (such as `pyproject.toml` or `ruff.toml`) in the working directory unless you pass `--isolated`.
 
 You cannot use the `uvx` command for `mypy` because, without the project environment, you cannot parse the imports and other Python specific features.
 A separate environment for `mypy` causes the analysis to fail.
@@ -138,8 +139,8 @@ We are greeted with a full suite of passing tests, which means we can rest easy 
 configfile: pyproject.toml
 collected 21 items
 
-tests/model/test_cell.py ..............                   [ 66%]
-tests/model/test_grid.py .......                          [100%]
+test/model/test_cell.py ..............                   [ 66%]
+test/model/test_grid.py .......                          [100%]
 
 ====================== 21 passed in 0.01s ======================
 ```
