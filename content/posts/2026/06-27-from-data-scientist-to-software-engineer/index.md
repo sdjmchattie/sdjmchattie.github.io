@@ -59,7 +59,7 @@ Inside `src/data_pipeline/clean.py`, you'll define a clean, modularised function
 # clean.py
 
 def clean_dataset(data_path: str) -> list[str]:
-    """Clean the raw text dataset by removing whitespace and special characters.
+    """Clean the raw text dataset by stripping whitespace, lowercasing text, and removing empty lines.
 
     Args:
         data_path: The path to the raw dataset file.
@@ -198,6 +198,7 @@ To initialise a new project with `uv` and add dependencies:
 ```bash
 # Create a new uv python project
 uv init my-project
+cd my-project
 
 # Add pandas and scikit-learn
 uv add pandas scikit-learn
