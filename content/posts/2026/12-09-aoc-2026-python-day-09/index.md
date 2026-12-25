@@ -113,11 +113,7 @@ def _apply_loop_rule(circuit: Grid2D[Segment]) -> bool:
     # Check for horizontal loop end pairs
     for x in range(circuit.width - 1):
         for y in range(circuit.height):
-            if (
-                (left := circuit[x, y]) is None
-                or (right := circuit[x + 1, y]) is None
-                or left.edges[Direction.E] != State.UNKNOWN
-            ):
+            if (left := circuit[x, y]) is None or (right := circuit[x + 1, y]) is None:
                 continue
 
             left_loop = _find_loop(circuit, x, y)
@@ -130,11 +126,7 @@ def _apply_loop_rule(circuit: Grid2D[Segment]) -> bool:
     # Check for vertical loop end pairs
     for x in range(circuit.width):
         for y in range(circuit.height - 1):
-            if (
-                (top := circuit[x, y]) is None
-                or (bottom := circuit[x, y + 1]) is None
-                or top.edges[Direction.S] != State.UNKNOWN
-            ):
+            if (top := circuit[x, y]) is None or (bottom := circuit[x, y + 1]) is None:
                 continue
 
             top_loop = _find_loop(circuit, x, y)
@@ -162,9 +154,13 @@ def _solve(circuit: Grid2D[Segment], short_loop_rule: bool = False):
 In `_apply_pair_rules`, you repeatedly sweep the grid looking for unresolved segments where exactly two edges are already `State.ON` or `State.OFF`.
 Because every valid trace tile has degree 2, finding two `ON` edges forces the remaining two edges `OFF`, and finding two `OFF` edges forces the remaining two `ON`, mirroring each update onto the neighbouring cell's opposite edge.
 
-For Part 2, `_apply_loop_rule` brute-forces every horizontal and vertical pair of adjacent cells on the board, skipping pairs whose shared edge is already known.
+For Part 2, `_apply_loop_rule` brute-forces every horizontal and vertical pair of adjacent cells on the board.
 Using `_find_loop`, you walk along `State.ON` edges from each endpoint with [`next`](https://docs.python.org/3/library/functions.html#next) and [`iter`](https://docs.python.org/3/library/functions.html#iter) over a [`set`](https://docs.python.org/3/library/stdtypes.html#set) difference to gather its current connected chain.
 If both adjacent cells already belong to the same chain, connecting them would seal off a premature sub-loop, so you turn their shared edge `State.OFF` and hand control back to `_apply_pair_rules` until the whole board resolves.
+
+There's a subtle bug in `_apply_loop_rule` as written: it doesn't skip pairs whose shared edge is already known (`left.edges[Direction.E] != State.UNKNOWN` or `top.edges[Direction.S] != State.UNKNOWN`).
+It didn't stop my puzzle input from solving accurately, but in general an unguarded check can overwrite an already-`State.ON` shared edge with `State.OFF`, or repeatedly set `return_val = True` on an already-`State.OFF` edge and loop indefinitely.
+To be strictly correct, both `if` guards should also check that the shared edge is still `State.UNKNOWN` before comparing the two chains.
 
 ## Gemini 4 Hydrogen's Solution
 
@@ -296,7 +292,7 @@ Both solutions express the exact same logical deduction rules, so the massive ru
 In [Big-O notation](https://en.wikipedia.org/wiki/Big_O_notation), let $N = R \times C$ be the number of cells on the grid:
 
 - **Worklist versus full-grid scans in Part 1:** My `_apply_pair_rules` loops across every cell on every pass until nothing changes, allocating temporary sets (`two_edges` and `ORTHOGONAL_DIRS - two_edges`) along the way. Gemini's `deque` worklist only visits a cell when one of its four incident edges actually changes, keeping propagation linear at $O(N)$ and avoiding redundant checks in [CPython](https://www.python.org/).
-- **Disjoint-set union versus repeated traversals in Part 2:** My `_apply_loop_rule` iterates over every adjacent pair on the grid (skipping edges that are already resolved, though still scanning past them on each pass) and runs `_find_loop` from scratch on both endpoints, computing a fresh `loop - processed` set difference on every step of the walk. Gemini's DSU answers each connectivity check in amortised $O(\alpha(N))$ time (where $\alpha$ is the [inverse Ackermann function](https://en.wikipedia.org/wiki/Ackermann_function#Inverse)) while pruning `unknown_v` and `unknown_h` so already-solved edges are never revisited.
+- **Disjoint-set union versus repeated traversals in Part 2:** My `_apply_loop_rule` checks every adjacent pair on the grid (including edges that are already resolved) and runs `_find_loop` from scratch on both endpoints, computing a fresh `loop - processed` set difference on every step of the walk. Gemini's DSU answers each connectivity check in amortised $O(\alpha(N))$ time (where $\alpha$ is the [inverse Ackermann function](https://en.wikipedia.org/wiki/Ackermann_function#Inverse)) while pruning `unknown_v` and `unknown_h` so already-solved edges are never revisited.
 - **Maintainability trade-off:** Looking at the code side by side, I'd much rather maintain my `by_hand/day09.py`. Separating `Segment`, `_apply_pair_rules`, `_find_loop`, and `_apply_loop_rule` makes the logic immediately obvious (and `Segment.__str__` even renders the board with Unicode box-drawing characters for debugging), whereas Gemini's single `_solve_grid` function mixes raw coordinate maths, duplicated vertical/horizontal loops, and four nested closures into a dense wall of code.
 
 Even though 11.5 seconds is sluggish next to Gemini's 31 milliseconds, it's fast enough to get the gold star on a very tough puzzle.
