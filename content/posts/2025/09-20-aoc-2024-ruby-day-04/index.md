@@ -56,7 +56,7 @@ M.S
 M.S
 ```
 
-Rather than scan every direction from every cell, the solution treats each `(x, y)` as the potential upper‑left of the 3×3 window that could contain an X and then checks the two diagonals that would form that X.
+Rather than scan every direction from every cell, the solution treats each `(x, y)` as the potential lower‑left of the 3×3 window that could contain an X and then checks the two diagonals that would form that X.
 
 ```ruby
 def part2(input)
