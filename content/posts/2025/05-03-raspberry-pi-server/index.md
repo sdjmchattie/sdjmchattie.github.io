@@ -17,7 +17,7 @@ Here's how you can set one up with ease.
 If you like this post, check out more in the [IoT]({{< ref "/tags/iot" >}}) and [Self Hosting]({{< ref "/tags/self-hosting" >}}) tags.
 
 Running a server at home may seem like unnecessary work to some, but it opens up a world of possibilities.
-From network-wide ad-blocking, to home automation, to self-hosting applications — a Raspberry Pi can handle it all.
+From network-wide ad-blocking, to home automation, to self-hosting applications, a Raspberry Pi can handle it all.
 
 In this post, we'll walk through the basics of setting up a home server with a Raspberry Pi.
 We'll cover hardware recommendations, installation of the operating system, network configuration, and installing useful services like Pi-Hole, Home Assistant, and Docker.
@@ -28,7 +28,7 @@ Let’s get started.
 
 ## Choosing Your Raspberry Pi and Accessories
 
-You don't need the latest hardware for a home server — a Raspberry Pi 3B or newer is a good starting point.
+You don't need the latest hardware for a home server; a Raspberry Pi 3B or newer is a good starting point.
 We won't be running the graphical interface, so the requirements are quite low.
 
 The 3B is a particularly attractive choice because it uses much less power than newer models, making it cheaper to run and easier to power reliably.

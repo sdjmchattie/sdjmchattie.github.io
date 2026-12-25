@@ -14,7 +14,7 @@ tags:
 
 In software engineering, it's typically very good to have a retrospective after a sprint of work.
 The goal isn’t just to celebrate successes or catalogue frustrations, but to step back and deliberately reflect: what worked well, what didn’t, and what lessons are worth carrying forward?
-Advent of Code makes for a surprisingly good candidate for this kind of reflection — it’s time-boxed, mentally demanding, and full of small design decisions that add up over the 12 days we had this year.
+Advent of Code makes for a surprisingly good candidate for this kind of reflection: it’s time-boxed, mentally demanding, and full of small design decisions that add up over the 12 days we had this year.
 With Advent of Code 2025 now complete, this post is a retrospective on how it went for me.
 
 If you want to follow the whole series, check out the tag page at [Advent of Code]({{< ref "/tags/advent-of-code" >}}), and you can browse the full code for 2025 in [my 2025 solutions repository](https://github.com/sdjmchattie/AdventOfCode2025).

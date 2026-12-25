@@ -37,7 +37,8 @@ There is one event loop, running in one thread, executing one task at a time.
 The key to concurrency is that tasks cooperate.
 When a task hits an `await`, it voluntarily pauses and hands control back to the event loop, which can then run a different task.
 When the awaited operation is ready, the event loop resumes the original task.
-Nothing runs in parallel. The concurrency comes from overlapping the waiting.
+Nothing runs in parallel.
+The concurrency comes from overlapping the waiting.
 
 A useful analogy: a chef preparing multiple dishes.
 They don't clone themselves to cook several things simultaneously.
@@ -71,7 +72,8 @@ async def main():
 ```
 
 Even though [`gather()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather) is used here (see Tip 4), the requests are not concurrent.
-`requests.get()` is a synchronous blocking call. It holds the event loop hostage until the response arrives, so the second fetch doesn't start until the first finishes.
+`requests.get()` is a synchronous blocking call.
+It holds the event loop hostage until the response arrives, so the second fetch doesn't start until the first finishes.
 
 The fix is to use a library written for async, like [`aiohttp`](https://docs.aiohttp.org/en/stable/):
 
@@ -201,7 +203,8 @@ async def main():
 ```
 
 If each fetch takes one second, `main()` takes two seconds total.
-Async adds no benefit. This is behaviourally identical to synchronous code.
+Async adds no benefit.
+This is behaviourally identical to synchronous code.
 
 [`asyncio.gather()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather) runs multiple coroutines concurrently:
 

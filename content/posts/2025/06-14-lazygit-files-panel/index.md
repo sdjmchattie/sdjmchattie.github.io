@@ -31,7 +31,7 @@ From here, you can stage and unstage files and interact with their changes direc
 
 ### The Worktrees Tab
 
-The Worktrees tab allows you to manage multiple Git worktrees — essentially having multiple branches checked out simultaneously in separate directories.
+The Worktrees tab allows you to manage multiple Git worktrees, essentially having multiple branches checked out simultaneously in separate directories.
 This feature is useful when you want to work on several branches without constantly switching branches in a single workspace.
 
 ### The Submodules Tab
@@ -93,7 +93,7 @@ Your new commit will then appear in the Commits panel (press `4` to switch to it
 After committing, you may want to push your changes to the remote repository.
 
 From any panel, including the Files panel, press `P` to push your current branch to its remote counterpart.
-Be sure to use the uppercase character to push — lowercase `p` is used for pulling changes in.
+Be sure to use the uppercase character to push, as lowercase `p` is used for pulling changes in.
 
 Lazygit will show you the progress and any errors in the interface, saving you from typing out the git push command manually.
 
@@ -104,10 +104,10 @@ This context-sensitive help is an invaluable resource when you’re getting star
 
 ## Wrapping Up
 
-In this post, we explored the Files panel of Lazygit — a central hub for viewing file changes, staging files or specific lines, and committing your work.
+In this post, we explored the Files panel of Lazygit: a central hub for viewing file changes, staging files or specific lines, and committing your work.
 We touched on the visual markers that indicate file status and showed you the key shortcuts to stage, commit, and push with ease.
 Additionally, we briefly introduced the Worktrees and Submodules tabs, which add powerful Git features for managing multiple work contexts and nested repositories.
 
 Try out these features next time you’re managing a Git repository and experience how Lazygit speeds up your workflow without needing to remember complex commands.
 
-Look out for the next post in this series, where we will explore Lazygit’s branches panel — a tool for separating your work on different features of your application.
+Look out for the next post in this series, where we will explore Lazygit’s branches panel, a tool for separating your work on different features of your application.

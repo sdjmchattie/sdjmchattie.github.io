@@ -111,7 +111,7 @@ func log(level string, messages ...string) {
 }
 ```
 
-This is valid — a fixed level parameter followed by a variadic messages parameter.
+This is valid: a fixed level parameter followed by a variadic messages parameter.
 But the reverse wouldn't compile:
 
 ```go

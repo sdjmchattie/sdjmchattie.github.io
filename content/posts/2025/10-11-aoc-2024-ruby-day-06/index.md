@@ -18,7 +18,7 @@ I will try to get something more substantial out in the following weeks.
 
 Day 6 of Advent of Code 2024 turned out to be trickier than it first looked, but it becomes easier when you can lean on a Grid implementation I built previously.
 I'm also able to use a jump-based simulator to keep part two fast and tidy.
-You can read the puzzle on [Advent of Code — Day 6](https://adventofcode.com/2024/day/6).
+You can read the puzzle on [Advent of Code: Day 6](https://adventofcode.com/2024/day/6).
 This post explains what each part needs from a solution, then walks through how my Ruby code solves it step by step.
 
 If you want to see the whole series, check out the tag [Advent of Code]({{< ref "/tags/advent-of-code" >}}).

@@ -427,7 +427,7 @@ Each Python package manager we’ve explored offers different strengths dependin
 - **Poetry** shines in Python-centric projects with clean dependency resolution, packaging, and publishing workflows.
 - **UV** is a promising newcomer focused on speed and simplicity, great for lightweight development and fast installs.
 
-Choosing the right tool depends on your project requirements — whether you need fast installs, cross-language support, ease of packaging, or compatibility with legacy tooling.
+Choosing the right tool depends on your project requirements: whether you need fast installs, cross-language support, ease of packaging, or compatibility with legacy tooling.
 
 ## Wrapping Up
 
@@ -435,6 +435,6 @@ Python continues to thrive in 2025, and the ecosystem of tools around it keeps e
 Package managers play a crucial role in project setup, development, and deployment, and knowing the trade-offs of each tool helps you make smarter choices.
 
 Whether you're building a quick prototype, deploying a web application, or managing a complex data pipeline, there's a tool that fits your workflow.
-Experiment with a few and find the one that aligns with your priorities — speed, simplicity, cross-language support, or full-featured dependency management.
+Experiment with a few and find the one that aligns with your priorities: speed, simplicity, cross-language support, or full-featured dependency management.
 
 Happy coding!
