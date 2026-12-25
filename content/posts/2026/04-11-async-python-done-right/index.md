@@ -163,9 +163,9 @@ Here's the easy mistake to make:
 async def send_notification(user_id: int) -> None:
     await some_http_call(user_id)
 
-async def process_order(order_id: int) -> None:
+async def process_order(order_id: int, user_id: int) -> None:
     await save_order(order_id)
-    send_notification(order_id)  # Coroutine created but never run
+    send_notification(user_id)  # Coroutine created but never run
 ```
 
 `send_notification` is called but not awaited.
@@ -174,7 +174,7 @@ Python will emit a `RuntimeWarning: coroutine 'send_notification' was never awai
 The fix is to either await it immediately:
 
 ```python
-await send_notification(order_id)
+await send_notification(user_id)
 ```
 
 Or, if you want it to run concurrently without blocking the current function, schedule it as a task:
@@ -182,7 +182,7 @@ Or, if you want it to run concurrently without blocking the current function, sc
 ```python
 background_tasks: set[asyncio.Task] = set()
 
-task = asyncio.create_task(send_notification(order_id))
+task = asyncio.create_task(send_notification(user_id))
 background_tasks.add(task)
 task.add_done_callback(background_tasks.discard)
 ```
