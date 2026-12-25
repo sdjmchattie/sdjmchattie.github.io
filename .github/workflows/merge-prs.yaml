@@ -17,7 +17,10 @@ on:
 
 jobs:
   merge_schedule:
-    permissions: write-all
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
     runs-on: ubuntu-latest
     steps:
       - name: Do merge checks
