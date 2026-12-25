@@ -33,7 +33,7 @@ Nishio is described as a last-resort approach [on Sudopedia](https://www.sudoped
 Effectively you employ this technique when you've exhausted all your other rules and you need to find another way to make progress.
 
 The rule considers candidates for cells that haven't been solved yet, with a particular focus on those with fewer candidates remaining.
-After selecting one, you start solving the puzzle again with that candidate removed.
+After selecting one, you start solving the puzzle again with that candidate placed as the cell's value.
 If the puzzle reaches an invalid state, you know that candidate was not correct and can go back to the puzzle before this analysis and remove the candidate.
 
 Clearly this is easier for a computer to do than when doing a puzzle by hand.
@@ -83,7 +83,7 @@ Here's how this works:
 - Line 14 applies the candidate as a final value on the cell.
 - Lines 16–17 continue the solving process with Nishio turned off.
   This will result in either a solved grid or a new blocked state.
-- Lines 19–21 validate that the trial didn't end up with an invalid grid, and return `True` after the candidate is removed from the original grid.
+- Lines 19–21 check whether the trial solve produced an invalid grid; if so, the candidate is removed from the original grid and `True` is returned.
 - If execution reaches line 23, Nishio can't be used for this solve.
   This shouldn't happen, so returning `False` avoids an infinite loop.
 
@@ -118,7 +118,7 @@ def apply(grid: Grid, include_nishio: bool = True) -> bool:
     return applied
 ```
 
-The key lines are 15 through 21.
+The key lines are 17 through 21.
 Note that the rule isn't just applied at the end of the existing rules, as it involves extra checks.
 First, I don't want to use the rule if others were applied.
 Second, I don't want to apply the rule if `include_nishio` was `False`.
