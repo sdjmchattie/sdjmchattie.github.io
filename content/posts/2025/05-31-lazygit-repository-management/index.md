@@ -139,7 +139,7 @@ It guides you through resolving conflicts by showing markers and offering comman
 
 Lazygit can be tailored to your workflow:
 
-- **Bindings:** Change key shortcuts in `~/.config/lazygit/config.yml`.
+- **Bindings:** Change key shortcuts in your [Lazygit `config.yml`](https://lazygit.dev/docs/configuration/) (`~/.config/lazygit/config.yml` on Linux, `~/Library/Application Support/lazygit/config.yml` on macOS, or `%LOCALAPPDATA%\lazygit\config.yml` on Windows).
 - **Commands & Aliases:** Automate recurring tasks.
 - **Theme & layout:** Adjust colours and layout for personal comfort.
 
