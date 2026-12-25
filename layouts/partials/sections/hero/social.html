@@ -19,7 +19,7 @@
             aria-label="{{ $label }}"
             class="btn social-icon"
         >
-            <i class="{{ .icon }}" aria-hidden="true"></i>
+            {{ partial "icon.html" .icon }}
         </a>
     </span>
     {{ end }}
