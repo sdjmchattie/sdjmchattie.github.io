@@ -134,8 +134,8 @@ delta = timedelta(weeks=2, days=3)
 delta = timedelta(months=1)  # TypeError: 'months' is an invalid keyword argument
 ```
 
-Keep in mind that while a `timedelta(weeks=1)` value itself represents 604,800 seconds, adding it directly to a timezone-aware `datetime` performs wall-time arithmetic with no timezone adjustment (as noted in Python's [`datetime` arithmetic documentation](https://docs.python.org/3/library/datetime.html#datetime-objects)), so crossing a one-hour DST transition still spans 167 or 169 elapsed hours.
-When you need an exact elapsed interval of 168 hours, convert to UTC first (`start.astimezone(timezone.utc) + timedelta(weeks=1)`) and convert back afterwards.
+Keep in mind that adding any `timedelta` to a timezone-aware `datetime` performs wall-time arithmetic with no timezone adjustment (as noted in Python's [`datetime` arithmetic documentation](https://docs.python.org/3/library/datetime.html#datetime-objects)), so even `start + timedelta(hours=168)` spans 167 or 169 elapsed hours across a one-hour DST transition.
+Whenever you want exact elapsed-time arithmetic with a `timedelta` rather than wall-time arithmetic, convert to UTC first (`start.astimezone(timezone.utc) + delta`) and convert back afterwards.
 
 Because a month is a relational coordinate shift rather than a physical duration, calendar arithmetic is neither linear, commutative, nor reversible.
 Consider a subscription billing service where an invoice recurs on the final day of each month.
