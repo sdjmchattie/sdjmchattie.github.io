@@ -5,7 +5,7 @@ description: |-
   Discover why floating-point arithmetic is hazardous when currency accuracy is paramount.
   Explore binary float drift, statistical bias in rounding modes, the limits of integer cents, remainder allocation algorithms, and robust database storage patterns.
 slug: handling-currency-calculations
-image: /images/posts/2026/10-03-handling-currency-calculations.png
+image: /images/posts/2026/10-03-handling-currency-calculations.jpg
 tags:
   - Software Pitfalls
   - Python
@@ -213,16 +213,20 @@ from decimal import Decimal, ROUND_HALF_EVEN
 CURRENCY_EXPONENTS = {"JPY": 0, "KWD": 3}
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class Money:
     """An immutable Money value object using exact decimal representation."""
 
     amount: Decimal
     currency: str = "GBP"
 
-    def __post_init__(self) -> None:
-        object.__setattr__(self, "amount", Decimal(str(self.amount)))
-        object.__setattr__(self, "currency", self.currency.upper())
+    def __init__(self, amount: Decimal | str | int, currency: str = "GBP") -> None:
+        if isinstance(amount, (bool, float)):
+            raise TypeError(
+                "Money amount must be a Decimal, str, or int, not float or bool"
+            )
+        object.__setattr__(self, "amount", Decimal(str(amount)))
+        object.__setattr__(self, "currency", currency.upper())
 
     def __repr__(self) -> str:
         exp = CURRENCY_EXPONENTS.get(self.currency, 2)
@@ -236,6 +240,9 @@ class Money:
 
     def allocate(self, ratios: list[int]) -> list["Money"]:
         """Apportions money according to ratios, distributing remainders deterministically."""
+        if any(weight < 0 for weight in ratios):
+            raise ValueError("Ratio weights cannot be negative")
+
         total_weight = sum(ratios)
         if total_weight <= 0:
             raise ValueError("Total ratio weight must be positive")
@@ -250,9 +257,13 @@ class Money:
             shares.append(share)
             remainder -= share
 
-        # Distribute leftover minor units one by one to earliest recipients
-        for i in range(remainder):
-            shares[i] += 1
+        # Distribute leftover minor units only to recipients with a positive weight
+        for i, weight in enumerate(ratios):
+            if remainder == 0:
+                break
+            if weight > 0:
+                shares[i] += 1
+                remainder -= 1
 
         return [Money(Decimal(val) / factor, self.currency) for val in shares]
 ```
@@ -277,8 +288,8 @@ print(split_shares)
 assert sum(s.amount for s in split_shares) == Decimal("100.00")
 ```
 
-This design prevents accidental operations between different currencies.
-Crucially, allocating across ratios guarantees that the sum of the shares always equals the original whole.
+This design prevents accidental operations between different currencies and rejects imprecise `float` inputs (as well as booleans, which subclass `int` in Python) before they can silently corrupt an amount.
+Crucially, rejecting negative weights and skipping zero-weight recipients during remainder distribution guarantees that every leftover penny goes to a legitimate recipient and the shares always sum to the original whole.
 
 ## Database Persistence and API Design
 

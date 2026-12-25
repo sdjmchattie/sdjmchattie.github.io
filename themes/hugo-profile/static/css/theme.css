@@ -74,6 +74,21 @@ body.dark *::selection {
     background-color: var(--primary-color) !important;
 }
 
+/* inline SVG icons */
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    overflow: visible;
+    vertical-align: -0.125em;
+    fill: currentColor;
+}
+
+.icon-xs {
+    font-size: 0.75em;
+    vertical-align: 0.125em;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -5,7 +5,7 @@ description: |-
   Explore the biggest features introduced in Python 3.14 and get a sneak peek at what is coming in Python 3.15.
   From the removal of the Global Interpreter Lock (GIL) to explicit lazy imports, here is what you need to know.
 slug: "new-in-python-3-14-and-3-15"
-image: "/images/posts/2026/08-08-new-in-python-3-14-and-3-15.png"
+image: "/images/posts/2026/08-08-new-in-python-3-14-and-3-15.jpg"
 tags:
   - "Python"
 ---
@@ -32,7 +32,7 @@ Specifically, I'll be covering:
 
 Released in October 2025, Python 3.14 is the current stable release.
 It will receive official support and security updates for five years, until October 2030.
-As we are well into its patch lifecycle (currently around version 3.14.6), the ecosystem has fully caught up, making right now the perfect time to adopt it for any new, production-ready work.
+Now that it's well into its patch lifecycle (currently around version 3.14.6), the ecosystem has fully caught up, making right now the perfect time to adopt it for any new, production-ready work.
 It brings several massive architectural changes that you can start leveraging today.
 
 ### The end of the GIL

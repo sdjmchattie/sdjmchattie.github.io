@@ -5,7 +5,7 @@ description: |-
   Discover lesser-known but incredibly useful Python packages like Loguru and diskcache.
   Learn modern design patterns including structural matching and memory optimisation techniques.
 slug: "python-hidden-gems"
-image: "/images/posts/2026/08-15-python-hidden-gems.png"
+image: "/images/posts/2026/08-15-python-hidden-gems.jpg"
 tags:
   - "Python"
 ---

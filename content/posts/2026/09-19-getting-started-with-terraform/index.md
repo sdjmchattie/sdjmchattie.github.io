@@ -5,7 +5,7 @@ description: |-
   Discover the power of Infrastructure as Code and how Terraform revolutionises cloud provisioning.
   Learn the core concepts, compare alternatives like Ansible and cloud-native templates, and build your first configuration.
 slug: getting-started-with-terraform
-image: /images/posts/2026/09-19-getting-started-with-terraform.png
+image: /images/posts/2026/09-19-getting-started-with-terraform.jpg
 tags:
   - Cloud Computing
   - Developer Tools
@@ -84,7 +84,7 @@ Major cloud vendors provide their own proprietary IaC solutions:
 
 - **[AWS CloudFormation](https://aws.amazon.com/cloudformation/) & AWS CDK**: Purpose-built for Amazon Web Services.
 - **Azure Resource Manager (ARM) & [Azure Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/)**: Tailored exclusively for Microsoft Azure.
-- **Google Cloud Deployment Manager**: Designed solely for Google Cloud Platform.
+- **Google Cloud Deployment Manager (legacy) & [Infrastructure Manager](https://cloud.google.com/infrastructure-manager/docs/overview)**: Deployment Manager was Google's proprietary GCP-only tool, but it reached end of support on 31 March 2026 (full shutdown scheduled for 30 June 2027) and has been replaced by Infrastructure Manager, a managed service built on Terraform.
 
 These vendor-specific tools work well within their respective walled gardens, but they tie your workflows to a single cloud provider.
 Learning Azure Bicep does not help you when you need to provision resources on AWS or manage DNS records on Cloudflare.
@@ -230,7 +230,7 @@ terraform destroy
 As you adopt Terraform across your team, keeping a few critical principles in mind will save you from major headaches:
 
 - **Store state remotely with locking**: Never store your production `terraform.tfstate` file on your local machine or commit it to Git.
-  Use a remote backend such as an AWS S3 bucket paired with DynamoDB for state locking, or a dedicated platform like Terraform Cloud.
+  Use a remote backend such as an AWS S3 bucket with [native S3 state locking](https://developer.hashicorp.com/terraform/language/backend/s3#use_lockfile) (`use_lockfile = true`, available since Terraform 1.10 and replacing the deprecated `dynamodb_table` option from Terraform 1.11), or a dedicated platform like [HCP Terraform](https://developer.hashicorp.com/terraform/cloud-docs) (formerly Terraform Cloud).
   This prevents team members from overwriting each other's concurrent runs.
 - **Never commit secrets**: State files and variable files can contain sensitive tokens or database passwords in plain text.
   Always add `*.tfstate`, `*.tfstate.backup`, and `*.tfvars` to your `.gitignore` file.

@@ -73,7 +73,7 @@ A naive integer addition has no awareness of this nuance.
 
 ### 1 year != 365 days
 
-You might think: *"OK, so we've handled DST transitions by operating on calendar dates instead of raw seconds, but at least we know that a year is always 365 days, or 366 every four years ... right?"*
+You might think: *"OK, so I've handled DST transitions by operating on calendar dates instead of raw seconds, but at least I know that a year is always 365 days, or 366 every four years ... right?"*
 
 Unfortunately, the solar year does not divide neatly into Earth's rotation.
 The actual solar cycle lasts roughly 365.2422 days.
@@ -108,7 +108,7 @@ If you ever copy unformatted date serials between older Mac and Windows spreadsh
 
 ### 1 month is not a duration
 
-You might think: *"OK, so we've handled Gregorian leap years and Excel's ghost date, but at least we know that 'one month' is a reliable calendar offset ... right?"*
+You might think: *"OK, so I've handled Gregorian leap years and Excel's ghost date, but at least I know that 'one month' is a reliable calendar offset ... right?"*
 
 A month is not a duration of time; it is a symbolic calendar coordinate.
 A true duration, such as 3,600 seconds or two hours, exists independently of context and can be measured anywhere in the universe.
@@ -118,20 +118,24 @@ Does "one month" mean 28, 29, 30, or 31 days?
 Does it mean 2,419,200 seconds or 2,678,400 seconds?
 You cannot answer that question without knowing the specific starting date and calendar year.
 
-In fact, a week is the largest unit of time that possesses an unambiguous, fixed duration (exactly seven days, or 604,800 seconds).
-The moment you step higher into months or years, fixed durations cease to exist.
+In fixed elapsed-time conventions, a week is the largest unit treated as having a constant length (seven 24-hour days, or 604,800 seconds).
+On a civil calendar, however, a week spanning a typical one-hour Daylight Saving Time transition lasts 167 hours in spring or 169 hours in autumn (or 167.5 and 168.5 hours where the offset changes by 30 minutes, as on Lord Howe Island).
+The moment you step higher into months or years, even that fixed-duration convention breaks down.
 
-This design reality explains why Python's standard `timedelta` tops out at `weeks`, deliberately omitting `months` and `years`:
+This design reality explains why Python's standard [`timedelta`](https://docs.python.org/3/library/datetime.html#timedelta-objects) tops out at `weeks`, deliberately omitting `months` and `years`:
 
 ```python
 from datetime import timedelta
 
-# A week is the largest unit supported by timedelta:
+# A week is the largest fixed-size unit supported by timedelta (stored as 7 days / 604,800 seconds):
 delta = timedelta(weeks=2, days=3)
 
 # Python rejects this because a month has no fixed duration:
 delta = timedelta(months=1)  # TypeError: 'months' is an invalid keyword argument
 ```
+
+Keep in mind that adding any `timedelta` to a timezone-aware `datetime` performs wall-time arithmetic with no timezone adjustment (as noted in Python's [`datetime` arithmetic documentation](https://docs.python.org/3/library/datetime.html#datetime-objects)), so even `start + timedelta(hours=168)` spans 167 or 169 elapsed hours across a one-hour DST transition.
+Whenever you want exact elapsed-time arithmetic with a `timedelta` rather than wall-time arithmetic, convert to UTC first (`start.astimezone(timezone.utc) + delta`) and convert back afterwards.
 
 Because a month is a relational coordinate shift rather than a physical duration, calendar arithmetic is neither linear, commutative, nor reversible.
 Consider a subscription billing service where an invoice recurs on the final day of each month.
@@ -157,7 +161,7 @@ A proper calendar library handles this through explicit policies, such as end-of
 
 ### Timezones move
 
-You might think: *"OK, so we've handled calendar arithmetic and month clamping, but at least we know that timezones are fixed geographical offsets ... right?"*
+You might think: *"OK, so I've handled calendar arithmetic and month clamping, but at least I know that timezones are fixed geographical offsets ... right?"*
 
 Timezones are legal and political declarations rather than scientific coordinates.
 Governments change their timezone definitions, offsets, and DST start dates on remarkably short notice.
@@ -179,7 +183,7 @@ Maintained by a global community of volunteers, this database releases multiple 
 
 ### 1 minute != 60 seconds
 
-You might think: *"OK, so we've handled geopolitics and dynamic timezone databases, but at least we know that a minute is always exactly 60 seconds ... right?"*
+You might think: *"OK, so I've handled geopolitics and dynamic timezone databases, but at least I know that a minute is always exactly 60 seconds ... right?"*
 
 Astronomical reality once again disagrees with basic arithmetic.
 Earth's rotation is not a precision timepiece; tidal friction from oceans and shifting molten rock in Earth's core cause planetary rotation to fluctuate and gradually slow down.
@@ -222,7 +226,7 @@ If you built custom date libraries with hardcoded leap-second schedules or bespo
 
 ### System time jumps around
 
-You might think: *"OK, so we've handled 61-second minutes and leap smearing, but at least we know that time always moves forward ... right?"*
+You might think: *"OK, so I've handled 61-second minutes and leap smearing, but at least I know that time always moves forward ... right?"*
 
 If you are measuring code performance or calculating job duration, you might be tempted to capture start and end points using the system wall clock:
 
